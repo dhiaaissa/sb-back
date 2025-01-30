@@ -109,6 +109,8 @@ springdoc:
     path: /swagger-ui.html
     operationsSorter: method
     display-request-duration: true
+  default-produces-media-type: application/json
+
 
 server:
   port: 8081
