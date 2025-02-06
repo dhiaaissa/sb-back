@@ -1,8 +1,6 @@
 package com.inspark.sabeel.users.infrastructure.adapter.specifications;
 
-import com.inspark.sabeel.auth.domain.enums.RoleType;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
-import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
 /**
@@ -20,23 +18,14 @@ public class UserSpecifications {
    * @param criteria the search criteria
    * @return a specification for finding users by criteria
    */
-  public static Specification<UserEntity> hasCriteria(String criteria, RoleType role) {
+  public static Specification<UserEntity> hasCriteria(String criteria) {
     return (root, query, cb) -> {
-      Predicate search =
-          cb.or(
-              cb.like(cb.lower(root.get("email")), "%" + criteria.toLowerCase() + "%"),
-              cb.like(cb.lower(root.get("firstName")), "%" + criteria.toLowerCase() + "%"),
-              cb.like(cb.lower(root.get("lastName")), "%" + criteria.toLowerCase() + "%"),
-              cb.like(
-                  cb.lower(root.get("phoneNumber").get("number")),
-                  "%" + criteria.toLowerCase() + "%"));
-
-      if (role == null) {
-        return search;
-      } else {
-        Predicate roles = cb.equal(root.join("roles").get("name"), role.name());
-        return cb.and(roles, search);
-      }
+      return cb.or(
+          cb.like(cb.lower(root.get("email")), "%" + criteria.toLowerCase() + "%"),
+          cb.like(cb.lower(root.get("firstName")), "%" + criteria.toLowerCase() + "%"),
+          cb.like(cb.lower(root.get("lastName")), "%" + criteria.toLowerCase() + "%"),
+          cb.like(
+              cb.lower(root.get("phoneNumber").get("number")), "%" + criteria.toLowerCase() + "%"));
     };
   }
 }

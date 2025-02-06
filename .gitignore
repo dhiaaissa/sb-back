@@ -34,5 +34,5 @@ build/
 
 .env
 
-src/main/resources/logback-spring.xml
+#src/main/resources/logback-spring.xml
 

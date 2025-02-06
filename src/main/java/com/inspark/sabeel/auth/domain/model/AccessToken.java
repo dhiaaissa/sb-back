@@ -1,14 +1,14 @@
 package com.inspark.sabeel.auth.domain.model;
 
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
 
-@Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
+@Getter
 public class AccessToken {
 
-  protected String accessToken;
+  protected String token;
+  protected long expiresIn;
+  protected long refreshExpiresIn;
   protected String refreshToken;
 }

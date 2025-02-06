@@ -30,14 +30,6 @@ public class UserService implements UserUseCases {
   }
 
   @Override
-  public User findByIdForProfile(UUID id) {
-    return users
-        .findByIdForProfile(id)
-        .orElseThrow(
-            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-  }
-
-  @Override
   public User updateProfile(UUID id, UpdateProfileRequest updateProfileRequest) {
     if (!id.equals(updateProfileRequest.id())) {
       throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
@@ -76,8 +68,6 @@ public class UserService implements UserUseCases {
       throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
     }
   }
-
-
 
   @Override
   public void updateNotificationPreference(UUID id, NotificationPreference notificationPreference) {

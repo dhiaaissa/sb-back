@@ -1,12 +1,13 @@
 package com.inspark.sabeel.config;
 
-import static io.swagger.v3.oas.annotations.enums.SecuritySchemeType.HTTP;
-
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.info.License;
+import io.swagger.v3.oas.annotations.security.OAuthFlow;
+import io.swagger.v3.oas.annotations.security.OAuthFlows;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.servers.Server;
@@ -26,10 +27,17 @@ import io.swagger.v3.oas.annotations.servers.Server;
     },
     security = {@SecurityRequirement(name = "bearerAuth")})
 @SecurityScheme(
-    name = "bearerAuth",
-    description = "JWT auth description",
-    scheme = "bearer",
-    type = HTTP,
+    name = "keycloak",
+    type = SecuritySchemeType.OAUTH2,
     bearerFormat = "JWT",
-    in = SecuritySchemeIn.HEADER)
+    scheme = "bearer",
+    in = SecuritySchemeIn.HEADER,
+    flows =
+        @OAuthFlows(
+            password =
+                @OAuthFlow(
+                    authorizationUrl =
+                        "http://localhost:8082/realms/Sabeel/protocol/openid-connect/auth",
+                    tokenUrl =
+                        "http://localhost:8082/realms/Sabeel/protocol/openid-connect/token")))
 public class OpenApiConfig {}

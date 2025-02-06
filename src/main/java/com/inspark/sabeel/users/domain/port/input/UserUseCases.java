@@ -19,14 +19,6 @@ public interface UserUseCases {
   User findById(UUID id);
 
   /**
-   * Finds a user by their unique identifier for profile.
-   *
-   * @param id the unique identifier of the user
-   * @return the user associated with the given id
-   */
-  User findByIdForProfile(UUID id);
-
-  /**
    * Updates the user's profile information.
    *
    * @param id the unique identifier of the user
