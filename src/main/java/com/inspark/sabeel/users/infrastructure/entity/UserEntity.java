@@ -5,6 +5,7 @@ import static org.springframework.util.StringUtils.capitalize;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.domain.enums.Gender;
+import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
 import java.time.LocalDate;
@@ -43,6 +44,10 @@ public class UserEntity extends AbstractAuditingEntity {
 
   @Column(name = "profilePicture")
   private String profilePicture;
+
+  @Column(name = "locale")
+  @Enumerated(STRING)
+  private Locale locale;
 
   @Column(name = "gender")
   @Enumerated(STRING)

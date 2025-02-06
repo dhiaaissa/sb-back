@@ -25,6 +25,7 @@ CREATE TABLE users
     last_name               VARCHAR(255) NOT NULL,
     email                   VARCHAR(255) NOT NULL,
     profile_picture         VARCHAR(255),
+    locale                  VARCHAR(255),
     gender                  VARCHAR(255),
     notification_preference VARCHAR(255),
     date_of_birth           date,

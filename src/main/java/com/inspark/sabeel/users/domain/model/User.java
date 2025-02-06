@@ -4,6 +4,7 @@ import static org.springframework.util.StringUtils.capitalize;
 
 import com.inspark.sabeel.shared.AbstractAuditingModel;
 import com.inspark.sabeel.users.domain.enums.Gender;
+import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import java.time.LocalDate;
 import java.util.UUID;
@@ -26,6 +27,7 @@ public class User extends AbstractAuditingModel {
   private String phoneNumber;
   private String secondaryPhoneNumber;
   private String profilePicture;
+  private Locale locale;
   private Gender gender;
   private String country;
   private String address;

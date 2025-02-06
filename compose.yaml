@@ -69,6 +69,8 @@ services:
     ports:
       - "1080:1080"
       - "1025:1025"
+    networks:
+      - sabeel-network
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus-sabeel
