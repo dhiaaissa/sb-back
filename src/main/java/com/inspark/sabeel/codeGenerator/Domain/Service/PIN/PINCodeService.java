@@ -38,7 +38,7 @@ public class PINCodeService implements PINCodeUseCase {
         PINCode pinCode = new PINCode(code, LocalDateTime.now().plusDays(1));
 
         PINCode savedPinCodeEntity = pinCodeRepository.save(pinCode);
-        System.out.println("Persisteing Data: " + savedPinCodeEntity.toString()+ "....");
+        System.out.println("Persisteing Data: " + savedPinCodeEntity.toString());
         return savedPinCodeEntity;
     }
 

@@ -9,7 +9,6 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Setter
 @Getter
@@ -17,7 +16,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @SuperBuilder
 public class QRCode extends AbstractAuditingModel {
-    private UUID id;
+    private Long id;
     private PINCode pinCode;
     private LocalDateTime expirationDate;
     private String imageUrl; // File path of the saved image
