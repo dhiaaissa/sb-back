@@ -33,7 +33,7 @@ public class SecurityConfig {
                     SessionCreationPolicy.STATELESS)) // JWT doesn't need sessions
         .authorizeHttpRequests(
             request ->
-                request.requestMatchers(AUTH_WHITE_LIST).permitAll().anyRequest().authenticated())
+                request.requestMatchers(AUTH_WHITE_LIST).permitAll().anyRequest().permitAll())
         .oauth2ResourceServer(
             oauth2 ->
                 oauth2.jwt(

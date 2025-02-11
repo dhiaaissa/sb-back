@@ -22,8 +22,8 @@ import io.swagger.v3.oas.annotations.servers.Server;
             license = @License(name = "Licence name", url = "https://some-url.com"),
             termsOfService = "Terms of service"),
     servers = {
-      @Server(description = "Local ENV", url = "http://localhost:8081/api/v1"),
-      @Server(description = "Production ENV", url = "https://api.sabeel.org/api/v1")
+      @Server(description = "Local ENV", url = "http://localhost:8081"),
+      @Server(description = "Production ENV", url = "https://api.sabeel.org")
     },
     security = {@SecurityRequirement(name = "bearerAuth")})
 @SecurityScheme(
