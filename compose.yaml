@@ -9,7 +9,7 @@ services:
       PGDATA: /var/lib/postgresql/data
       POSTGRES_DB: sabeel
     volumes:
-      - postgres:/data/postgres
+      - postgres:/var/lib/postgresql/data
     #      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "5432:5432"
