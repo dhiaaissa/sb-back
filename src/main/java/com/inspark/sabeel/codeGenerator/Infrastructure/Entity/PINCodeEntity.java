@@ -18,11 +18,8 @@ public class PINCodeEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private Integer code;
-
     private LocalDateTime expirationDate;
-
     private boolean used;
 
 

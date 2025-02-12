@@ -35,7 +35,7 @@ public class PINCodeService implements PINCodeUseCase {
         } while (pinCodeRepository.existsByCode(code));
 
         // Create and save the PINCode (only once)
-        PINCode pinCode = new PINCode(code, LocalDateTime.now().plusDays(1));
+        PINCode pinCode = new PINCode(code, LocalDateTime.now().plusYears(1));
 
         PINCode savedPinCodeEntity = pinCodeRepository.save(pinCode);
         System.out.println("Persisteing Data: " + savedPinCodeEntity.toString());
@@ -43,7 +43,7 @@ public class PINCodeService implements PINCodeUseCase {
     }
 
     private Integer generateRandomPINCode() {
-        return RANDOM.nextInt(900000) + 100000;
+        return RANDOM.nextInt(900000) + 100000; // 6-digit PIN code
     }
 
     /**

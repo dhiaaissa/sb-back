@@ -41,7 +41,7 @@ public class QRCodeService implements QRCodeUseCase {
             // Step 1: Generate a unique PIN code (only once)
             PINCode pinCode = pinCodeService.generateUniquePINCode();
             // Step 3: Generate the QR code image as a BufferedImage
-            BufferedImage qrCodeImage = QRCodeGenerator.generateQRCodeImage(pinCode.getCode());
+            BufferedImage qrCodeImage = QRCodeGenerator.generateQRCodeImage(pinCode.getCode()); //value of code is 123456
             if (qrCodeImage == null) {
                 throw new QRCodeGenerationException("Failed to generate QR code image");
             }
@@ -69,6 +69,7 @@ public class QRCodeService implements QRCodeUseCase {
                     .pinCode(pinCode)
                     .imageUrl(qrCodeUrl)
                     .build();
+
 
             // Step 7: Save the QRCode to the database
             return qrCodeRepository.save(qrCode);
