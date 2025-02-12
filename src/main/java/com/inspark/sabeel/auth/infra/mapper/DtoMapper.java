@@ -1,7 +1,5 @@
 package com.inspark.sabeel.auth.infra.mapper;
 
-import java.util.List;
-
 import com.inspark.sabeel.auth.domain.model.AccessToken;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.infra.dto.request.SignupDto;
@@ -10,6 +8,7 @@ import com.inspark.sabeel.auth.infra.dto.request.UserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.response.AccessTokenDto;
 import com.inspark.sabeel.auth.infra.dto.response.SignUpResponseDto;
 import com.inspark.sabeel.auth.infra.dto.response.UserDto;
+import java.util.List;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")

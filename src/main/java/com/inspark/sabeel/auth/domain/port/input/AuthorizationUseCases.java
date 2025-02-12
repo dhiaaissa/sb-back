@@ -2,7 +2,6 @@ package com.inspark.sabeel.auth.domain.port.input;
 
 import com.inspark.sabeel.auth.domain.model.AccessToken;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -36,39 +35,6 @@ public interface AuthorizationUseCases {
    */
   AccessToken signUp(AuthUser authUser);
 
-  /**
-   * Creates a new user record.
-   *
-   * @param authUser The user details to create.
-   * @return The created user.
-   */
-  AuthUser create(AuthUser authUser);
-
-  /**
-   * Updates an existing user record.
-   *
-   * @param authUser The updated user details.
-   * @return The updated user.
-   */
-  AuthUser update(AuthUser authUser);
-
-  /**
-   * Retrieves a user by their ID.
-   *
-   * @param id The user's ID.
-   * @return The requested user.
-   */
-  AuthUser getById(String id);
-
-  /**
-   * Retrieves all users with specified roles.
-   *
-   * @param roles The roles to filter users by.
-   * @return A list of users with the specified roles.
-   */
-  List<AuthUser> getAll(List<String> roles);
-
-  //
   //  /**
   //   * Resets a user's password.
   //   *
@@ -77,43 +43,38 @@ public interface AuthorizationUseCases {
   //   * @return The user with the reset password.
   //   */
   //  AuthUser resetPassword(String email, String password);
-  //
-  //  /**
-  //   * Changes a user's password.
-  //   *
-  //   * @param token The token to verify the user's identity.
-  //   * @param currentPassword The user's current password.
-  //   * @param newPassword The new password to set.
-  //   * @return The user with the changed password.
-  //   */
-  //  AuthUser changePassword(String token, String currentPassword, String newPassword);
-  //
-  //  /**
-  //   * Sets a new password for a user.
-  //   *
-  //   * @param email The user's email.
-  //   * @param password The new password.
-  //   * @return The user with the new password set.
-  //   */
-  //  AuthUser setPassword(String email, String password);
-  //
-  /**
-   * Toggles a user's active status.
-   *
-   * @param userId The ID of the user to toggle.
-   * @return The user with the toggled status.
-   */
-  AuthUser toggleUserStatus(String userId);
 
-  //
-  //  /**
-  //   * Activates a user's account.
-  //   *
-  //   * @param email The email of the user to activate.
-  //   * @return The activated user.
-  //   */
+  /**
+   * Changes a user's password.
+   *
+   * @param token The token to verify the user's identity.
+   * @param currentPassword The user's current password.
+   * @param newPassword The new password to set.
+   * @return The user with the changed password.
+   */
+  AuthUser changePassword(String token, String currentPassword, String newPassword);
+
+  /**
+   * Sets a new password for a user.
+   *
+   * @param email The user's email.
+   * @param password The new password.
+   * @return The user with the new password set.
+   */
+  //  AuthUser setPassword(String email, String password);
+
+  /**
+   * Activates a user's account.
+   *
+   * @param email The email of the user to activate.
+   * @return The activated user.
+   */
   //  AuthUser activateAccount(String email);
-  //
+
+  void sendVerificationEmail(String email);
+
+  void sendResetPasswordEmail(String email);
+
   /**
    * Logs out a user by invalidating their session.
    *
@@ -129,10 +90,4 @@ public interface AuthorizationUseCases {
   //   */
   //  void requestResetPassword(String email);
 
-  /**
-   * Deletes a user from the system.
-   *
-   * @param userId The ID of the user to delete.
-   */
-  void delete(String userId);
 }

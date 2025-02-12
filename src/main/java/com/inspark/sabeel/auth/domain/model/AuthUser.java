@@ -1,7 +1,9 @@
 package com.inspark.sabeel.auth.domain.model;
 
 import com.inspark.sabeel.auth.domain.enums.Role;
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,5 +18,6 @@ public class AuthUser {
   private String password;
   private boolean enabled;
   private boolean emailVerified;
-  private long lastConnectionTimestamp;
+  private Instant createdAt;
+  private Map<String, List<String>> attributes;
 }

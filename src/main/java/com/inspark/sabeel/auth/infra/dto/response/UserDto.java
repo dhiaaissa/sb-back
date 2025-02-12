@@ -1,7 +1,10 @@
 package com.inspark.sabeel.auth.infra.dto.response;
 
 import com.inspark.sabeel.auth.domain.enums.Role;
+
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 public record UserDto(
     String id,
@@ -11,4 +14,5 @@ public record UserDto(
     List<Role> roles,
     Boolean enabled,
     Boolean emailVerified,
-    long lastConnexion) {}
+    Instant createdAt,
+    Map<String, List<String>> attributes) {}
