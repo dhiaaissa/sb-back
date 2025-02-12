@@ -40,13 +40,13 @@ public class AuthorizationsKeycloakAdapter implements Authorizations {
   private final RealmResource mKeycloak;
   private final AuthMapper authMapper;
 
-  @Value("${keycloak.auth-server-url}")
+  @Value("${keycloak.url}")
   public String serverUrl;
 
   @Value("${keycloak.realm}")
   public String realm;
 
-  @Value("${keycloak.resource}")
+  @Value("${keycloak.client}")
   public String clientId;
 
   @Value("${keycloak.credentials.secret}")
