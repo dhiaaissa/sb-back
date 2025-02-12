@@ -42,7 +42,6 @@ services:
     volumes:
       - ./kc-providers:/opt/keycloak/providers/
       - ./kc-realm/:/opt/keycloak/data/import/
-    restart: unless-stopped
     depends_on:
       - postgres
     command:
