@@ -10,6 +10,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -35,4 +36,12 @@ public class QRCodeRepositoryImpl implements QRCodeRepository {
         Optional<QRCodeEntity> optionalEntity = springDataQRCodeRepository.findById(id);
         return optionalEntity.map(qrCodeMapper::toModel);
     }
+
+    @Override
+    public List<QRCode> findAll() {
+        List<QRCodeEntity> qrCodeEntities = springDataQRCodeRepository.findAll();
+        return qrCodeMapper.toModels(qrCodeEntities);
+    }
+
+
 }

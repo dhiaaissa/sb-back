@@ -9,10 +9,10 @@ import com.inspark.sabeel.codeGenerator.Domain.Port.Input.QRCodeUseCase;
 import com.inspark.sabeel.codeGenerator.Domain.Port.OutPut.PINCodeRepository;
 import com.inspark.sabeel.codeGenerator.Domain.Port.OutPut.QRCodeRepository;
 import com.inspark.sabeel.codeGenerator.Domain.Service.PIN.PINCodeService;
-import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QRCodeExpiredException;
-import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QRCodeGenerationException;
-import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QRCodeNotFoundException;
-import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QRCodeUsedException;
+import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QR.QRCodeExpiredException;
+import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QR.QRCodeGenerationException;
+import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QR.QRCodeNotFoundException;
+import com.inspark.sabeel.codeGenerator.Infrastructure.Exception.QR.QRCodeUsedException;
 import com.inspark.sabeel.codeGenerator.Infrastructure.Utils.CustomMultipartFile;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +23,8 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Transactional
@@ -36,12 +38,12 @@ public class QRCodeService implements QRCodeUseCase {
 
 
     @Override
-    public QRCode createQRCode() {
+    public QRCode createQRCode(int months) {
         try {
             // Step 1: Generate a unique PIN code (only once)
-            PINCode pinCode = pinCodeService.generateUniquePINCode();
+            PINCode pinCode = pinCodeService.generateUniquePINCode(months);
             // Step 3: Generate the QR code image as a BufferedImage
-            BufferedImage qrCodeImage = QRCodeGenerator.generateQRCodeImage(pinCode.getCode()); //value of code is 123456
+            BufferedImage qrCodeImage = QRCodeGenerator.generateQRCodeImage(pinCode.getCode());
             if (qrCodeImage == null) {
                 throw new QRCodeGenerationException("Failed to generate QR code image");
             }
@@ -60,16 +62,16 @@ public class QRCodeService implements QRCodeUseCase {
             );
 
             // Step 5: Upload the image to AWS S3 using the AwsAdapter and get its URL
-            Blob blob = cloudStorage.uploadImage(multipartFile); // Use the existing uploadImage method
-            String qrCodeUrl = blob.getUrl(); // Extract the URL from the Blob object
+            Blob blob = cloudStorage.uploadImage(multipartFile);
+            String qrCodeUrl = blob.getUrl();
 
-            // Step 6: Create a new QRCode object with the S3 URL
+            // Step 6: Create a new QRCode object with the S3 URL and expiration date
+            LocalDateTime expirationDate = (months > 0) ? LocalDateTime.now().plusMonths(months) : LocalDateTime.now().plusYears(1);
             QRCode qrCode = QRCode.builder()
-                    .expirationDate(LocalDateTime.now().plusDays(1))
+                    .expirationDate(expirationDate)
                     .pinCode(pinCode)
                     .imageUrl(qrCodeUrl)
                     .build();
-
 
             // Step 7: Save the QRCode to the database
             return qrCodeRepository.save(qrCode);
@@ -84,6 +86,7 @@ public class QRCodeService implements QRCodeUseCase {
         return qrCodeRepository.findById(id)
                 .orElseThrow(() -> new QRCodeNotFoundException("QR code not found"));
     }
+
 
     @Override
     public QRCode verifyQRCode(Long qrCodeId) {
@@ -104,4 +107,21 @@ public class QRCodeService implements QRCodeUseCase {
         qrCode.setUsed(true);
         return qrCodeRepository.save(qrCode);
     }
+
+
+    @Override
+    public List<QRCode> createAmountOfQRCode(int amount, int months) {
+        List<QRCode> qrCodes = new ArrayList<>();
+        for (int i = 0; i < amount; i++) {
+            QRCode qrCode = createQRCode(months);
+            qrCodes.add(qrCode);
+        }
+        return qrCodes;
+    }
+
+    @Override
+    public List<QRCode> getAllQRCode() {
+        return qrCodeRepository.findAll();
+    }
+
 }

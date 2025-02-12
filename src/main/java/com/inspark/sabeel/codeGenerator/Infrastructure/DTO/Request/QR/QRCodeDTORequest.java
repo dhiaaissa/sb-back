@@ -1,4 +1,4 @@
-package com.inspark.sabeel.codeGenerator.Infrastructure.DTO.Request;
+package com.inspark.sabeel.codeGenerator.Infrastructure.DTO.Request.QR;
 
 import lombok.Getter;
 import lombok.Setter;

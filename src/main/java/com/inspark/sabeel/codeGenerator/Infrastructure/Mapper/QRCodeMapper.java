@@ -10,6 +10,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.mapstruct.factory.Mappers;
 
+import java.util.List;
 import java.util.Optional;
 
 @Mapper(componentModel = "spring", uses = PINCodeMapper.class)
@@ -70,4 +71,6 @@ public interface QRCodeMapper {
     default PINCodeMapper pinCodeMapper() {
         return Mappers.getMapper(PINCodeMapper.class); // Use MapStruct's factory to get the PINCodeMapper instance
     }
+
+    List<QRCode> toModels(List<QRCodeEntity> qrCodeEntities);
 }

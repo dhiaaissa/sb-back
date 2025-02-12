@@ -38,9 +38,9 @@ public class PINCodeRepositoryImpl implements PINCodeRepository {
     }
 
     @Override
-    public PINCode findByCode(Integer pinCode) {
+    public Optional<PINCode> findByCode(Integer pinCode) {
         Optional<PINCodeEntity> optionalEntity = springDataPINCodeRepository.findByCode(pinCode);
-        return optionalEntity.map(pinCodeMapper::toModel).orElse(null);
+        return Optional.ofNullable(optionalEntity.map(pinCodeMapper::toModel).orElse(null));
     }
 }
 
