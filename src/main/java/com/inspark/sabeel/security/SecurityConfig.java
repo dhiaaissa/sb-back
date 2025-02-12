@@ -38,8 +38,7 @@ public class SecurityConfig {
             oauth2 ->
                 oauth2.jwt(
                     token ->
-                        token.jwtAuthenticationConverter(
-                            new KeycloakkJwtAuthenticationConverter())))
+                        token.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter())))
         .addFilterAfter(new RequestLoggingFilter(), UsernamePasswordAuthenticationFilter.class)
         .build();
   }

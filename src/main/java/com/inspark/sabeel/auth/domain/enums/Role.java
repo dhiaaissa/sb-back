@@ -3,9 +3,9 @@ package com.inspark.sabeel.auth.domain.enums;
 import java.util.Optional;
 
 public enum Role {
-  SUPER_ADMIN,
-  ADMIN,
-  USER;
+  super_admin,
+  admin,
+  user;
 
   public static Optional<Role> fromString(String roleStr) {
     for (Role role : Role.values()) {

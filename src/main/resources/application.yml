@@ -39,7 +39,6 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${OAUTH2_ISSUER_URI}
-          jwk-set-uri: ${OAUTH2_JWK_SET_URI}
   mail:
     host: ${MAIL_HOST}
     port: ${MAIL_PORT}
@@ -80,12 +79,11 @@ io:
 
 
 keycloak:
-  realm: Sabeel
-  resource: client-sabeel
-  auth-server-url: http://localhost:8082
+  realm: ${KEYCLOAK_REALM}
+  client: ${KEYCLOAK_CLIENT_ID}
+  url: ${KEYCLOAK_URL}
   credentials:
-    secret: REDACTED_KEYCLOAK_CLIENT_SECRET
-  use-resource-role-mappings: true
+    secret: ${KEYCLOAK_CLIENT_SECRET}
 
 
 application:
@@ -99,14 +97,7 @@ application:
     application-destination-prefix: "/app"
     user-destination-prefix: "/user"
     broker: "/user"
-springdoc:
-  api-docs:
-    path: /api-docs
-  swagger-ui:
-    path: /docs
-    operationsSorter: method
-    display-request-duration: true
-  default-produces-media-type: application/json
+
 
 
 server:

@@ -6,10 +6,7 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.info.License;
-import io.swagger.v3.oas.annotations.security.OAuthFlow;
-import io.swagger.v3.oas.annotations.security.OAuthFlows;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.security.*;
 import io.swagger.v3.oas.annotations.servers.Server;
 
 @OpenAPIDefinition(
@@ -25,19 +22,40 @@ import io.swagger.v3.oas.annotations.servers.Server;
       @Server(description = "Local ENV", url = "http://localhost:8081"),
       @Server(description = "Production ENV", url = "https://api.sabeel.org")
     },
-    security = {@SecurityRequirement(name = "bearerAuth")})
+    security = {@SecurityRequirement(name = "keycloak")})
 @SecurityScheme(
     name = "keycloak",
     type = SecuritySchemeType.OAUTH2,
-    bearerFormat = "JWT",
     scheme = "bearer",
+    bearerFormat = "JWT",
     in = SecuritySchemeIn.HEADER,
     flows =
         @OAuthFlows(
-            password =
+            authorizationCode =
                 @OAuthFlow(
                     authorizationUrl =
                         "http://localhost:8082/realms/Sabeel/protocol/openid-connect/auth",
-                    tokenUrl =
-                        "http://localhost:8082/realms/Sabeel/protocol/openid-connect/token")))
+                    tokenUrl = "http://localhost:8082/realms/Sabeel/protocol/openid-connect/token",
+                    scopes = {
+                      @OAuthScope(name = "openid", description = "OpenID Connect scope"),
+                      @OAuthScope(name = "profile", description = "Profile access")
+                    })))
 public class OpenApiConfig {}
+// @SecurityScheme(
+//        name = "keycloak",
+//        type = SecuritySchemeType.OAUTH2,
+//        scheme = "bearer",
+//        bearerFormat = "JWT",
+//        in = SecuritySchemeIn.HEADER,
+//        flows =
+//        @OAuthFlows(
+//                implicit =
+//                @OAuthFlow(
+//                        authorizationUrl =
+//
+// "http://localhost:8082/realms/Sabeel/protocol/openid-connect/auth",
+//                        scopes = {
+//                                @OAuthScope(name = "openid", description = "OpenID Connect
+// scope"),
+//                                @OAuthScope(name = "profile", description = "Profile access")
+//                        })))

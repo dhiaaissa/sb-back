@@ -1,5 +1,7 @@
-package com.inspark.sabeel.keycloak;
+package com.inspark.sabeel.auth.infra.controller;
 
+import com.inspark.sabeel.auth.domain.service.KcSyncService;
+import com.inspark.sabeel.auth.infra.dto.request.KcUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

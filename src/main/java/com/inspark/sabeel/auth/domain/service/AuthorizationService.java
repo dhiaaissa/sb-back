@@ -3,10 +3,8 @@ package com.inspark.sabeel.auth.domain.service;
 import com.inspark.sabeel.auth.domain.model.AccessToken;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.input.AuthorizationUseCases;
-import com.inspark.sabeel.auth.domain.port.output.Authorizations;
-import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.auth.domain.port.output.OIDCAuthentication;
 import com.inspark.sabeel.shared.annotation.DomainService;
-import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,61 +14,32 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class AuthorizationService implements AuthorizationUseCases {
 
-  private final Authorizations authorizations;
+  private final OIDCAuthentication oidcAuthentication;
 
   @Override
   public AccessToken signIn(String email, String password) {
-    return authorizations.signIn(email, password);
+    return oidcAuthentication.signIn(email, password);
   }
 
   @Override
   public AccessToken refreshToken(String refreshToken) {
-    return authorizations.refreshToken(refreshToken);
+    return oidcAuthentication.refreshToken(refreshToken);
   }
 
   @Override
   public AccessToken signUp(AuthUser authUser) {
-    AuthUser createdAuthUser = authorizations.signUp(authUser);
-    //    sendEmail(createdAuthUser, ACTIVATE_ACCOUNT);
+    oidcAuthentication.signUp(authUser);
     return this.signIn(authUser.getEmail(), authUser.getPassword());
   }
 
   @Override
-  public AuthUser create(AuthUser authUser) {
-    AuthUser createdAuthUser = authorizations.create(authUser);
-    //    sendEmail(createdAuthUser, SET_PASSWORD);
-    return createdAuthUser;
+  public void sendVerificationEmail(String email) {
+    oidcAuthentication.sendVerificationEmail(email);
   }
 
   @Override
-  public AuthUser update(AuthUser authUser) {
-
-    AuthUser existingUser = this.getById(authUser.getId());
-    if (!authUser.getEmail().equalsIgnoreCase(existingUser.getEmail())) {
-      //      sendEmail(existingUser, EMAIL_UPDATED);
-      //      sendEmail(authUser, ACTIVATE_ACCOUNT);
-      authUser.setEmailVerified(false);
-    }
-
-    return authorizations.update(authUser);
-  }
-
-  @Override
-  public AuthUser getById(String id) {
-    return authorizations
-        .getById(id)
-        .orElseThrow(
-            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-  }
-
-  @Override
-  public List<AuthUser> getAll(List<String> roles) {
-    return authorizations.getAll(roles);
-  }
-
-  @Override
-  public AuthUser toggleUserStatus(String userId) {
-    return authorizations.toggle(userId);
+  public void sendResetPasswordEmail(String email) {
+    oidcAuthentication.sendResetPasswordEmail(email);
   }
 
   //
@@ -92,7 +61,7 @@ public class AuthorizationService implements AuthorizationUseCases {
 
   @Override
   public void logout(UUID id) {
-    authorizations.logout(id.toString());
+    oidcAuthentication.logout(id.toString());
   }
 
   //  @Override
@@ -107,10 +76,7 @@ public class AuthorizationService implements AuthorizationUseCases {
   //    sendEmail(authUser, EmailType.RESET_PASSWORD);
   //  }
   //
-  @Override
-  public void delete(String userId) {
-    authorizations.delete(userId);
-  }
+
   //
   //  @Override
   //  public AuthUser resetPassword(String code, String password) {
@@ -128,10 +94,10 @@ public class AuthorizationService implements AuthorizationUseCases {
   //    return authUser;
   //  }
   //
-  //  @Override
-  //  public AuthUser changePassword(String userId, String currentPassword, String newPassword) {
-  //    return authorizations.changePassword(userId, currentPassword, newPassword);
-  //  }
+  @Override
+  public AuthUser changePassword(String userId, String currentPassword, String newPassword) {
+    return oidcAuthentication.changePassword(userId, currentPassword, newPassword);
+  }
   //
   //  @Override
   //  public AuthUser setPassword(String code, String password) {
@@ -181,12 +147,5 @@ public class AuthorizationService implements AuthorizationUseCases {
   //    }
   //  }
   //
-  //  private void checkAndUpdateTemporaryToken(String value, EmailType emailType) {
-  //    CodeModel codeModel = codes.findByEmailAndPurpose(value, emailType);
-  //    if (codeModel == null || Instant.now().isAfter(codeModel.getExpirationDate())) {
-  //      throw new AuthorizationException(
-  //          AuthorizationException.AuthorizationExceptionType.USER_TEMPORARY_TOKEN_INVALID);
-  //    }
-  //    codes.delete(codeModel.getId());
-  //  }
+
 }
