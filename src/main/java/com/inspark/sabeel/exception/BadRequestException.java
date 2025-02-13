@@ -57,6 +57,14 @@ public class BadRequestException extends ApplicationException {
         "error.server.bad-request.invalid-token.title",
         "error.server.bad-request.invalid-token.msg",
         "Invalid token"),
+    INVALID_PIN_CODE(
+        "error.server.bad-request.invalid-pin-code.title",
+        "error.server.bad-request.invalid-pin-code.msg",
+        "Invalid PIN code"),
+    EXPIRED_PIN_CODE(
+        "error.server.bad-request.expired-pin-code.title",
+        "error.server.bad-request.expired-pin-code.msg",
+        "Expired PIN code"),
     NO_PASSWORD(
         "error.server.bad-request.no-password.title",
         "error.server.bad-request.no-password.msg",
