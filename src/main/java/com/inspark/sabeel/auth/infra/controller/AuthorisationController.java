@@ -5,21 +5,17 @@ import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.input.AuthorizationUseCases;
 import com.inspark.sabeel.auth.infra.dto.request.*;
 import com.inspark.sabeel.auth.infra.dto.response.AccessTokenDto;
-import com.inspark.sabeel.auth.infra.dto.response.UserDto;
 import com.inspark.sabeel.auth.infra.mapper.DtoMapper;
 import jakarta.validation.Valid;
-import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 /** REST controller for handling authorization-related requests. */
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthorisationController {
 
@@ -64,54 +60,14 @@ public class AuthorisationController {
     return new ResponseEntity<>(accessTokenDto, HttpStatus.OK);
   }
 
-  /**
-   * Creates a new user.
-   *
-   * @param userRequestDto the user request data
-   * @return the created user
-   */
-  @PostMapping("/add")
-  public ResponseEntity<UserDto> create(@RequestBody @Valid UserRequestDto userRequestDto) {
-    AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.authorizationUseCases.create(authUser);
-    return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
+  @PostMapping("/send-verification-email/{id}")
+  public void sendVerificationEmail(@PathVariable String id) {
+    this.authorizationUseCases.sendVerificationEmail(id);
   }
 
-  /**
-   * Updates an existing user.
-   *
-   * @param userRequestDto the user request data
-   * @return the updated user
-   */
-  @PutMapping("/update")
-  public ResponseEntity<UserDto> update(@RequestBody @Valid UpdateUserRequestDto userRequestDto) {
-    AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.authorizationUseCases.update(authUser);
-    return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
-  }
-
-  /**
-   * Retrieves a user by ID.
-   *
-   * @param userId the user ID
-   * @return the user
-   */
-  @GetMapping("/{userId}")
-  public ResponseEntity<UserDto> getById(@PathVariable("userId") String userId) {
-    AuthUser user = this.authorizationUseCases.getById(userId);
-    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
-  }
-
-  /**
-   * Retrieves all users with specified roles.
-   *
-   * @param roles the roles to filter by
-   * @return the list of users
-   */
-  @PostMapping("/all")
-  public ResponseEntity<List<UserDto>> getAll(@RequestBody GetAllEmployeesDto roles) {
-    List<AuthUser> users = this.authorizationUseCases.getAll(roles.roles());
-    return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
+  @PostMapping("/send-reset-password-email/{id}")
+  public void sendResetPasswordEmail(@PathVariable String id) {
+    this.authorizationUseCases.sendResetPasswordEmail(id);
   }
 
   /**
@@ -126,18 +82,6 @@ public class AuthorisationController {
   //    AuthUser user = this.authorizationUseCases.setPassword(code, password.password());
   //    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   //  }
-
-  /**
-   * Toggles the status of a user.
-   *
-   * @param userId the user ID
-   * @return the updated user
-   */
-  @PutMapping("/status/{userId}")
-  public ResponseEntity<UserDto> toggleStatus(@PathVariable String userId) {
-    AuthUser user = this.authorizationUseCases.toggleUserStatus(userId);
-    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
-  }
 
   /**
    * Activates a user account.
@@ -198,19 +142,9 @@ public class AuthorisationController {
    * @param refreshToken the refresh token provided by the client
    * @return a new access token if the refresh token is valid
    */
-  @PostMapping("/token-refresh")
+  @PostMapping("/refresh-token")
   public ResponseEntity<AccessToken> refreshToken(@RequestParam String refreshToken) {
     return new ResponseEntity<>(
         this.authorizationUseCases.refreshToken(refreshToken), HttpStatus.OK);
-  }
-
-  /**
-   * Deletes a user.
-   *
-   * @param userId the user ID
-   */
-  @DeleteMapping
-  public void delete(String userId) {
-    authorizationUseCases.delete(userId);
   }
 }
