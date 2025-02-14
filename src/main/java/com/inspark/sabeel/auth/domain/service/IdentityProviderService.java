@@ -66,6 +66,11 @@ public class IdentityProviderService implements IdentityProviderUseCases {
   }
 
   @Override
+  public List<AuthUser> findByGroup(String role) {
+    return iamUserRepository.findByGroup(role);
+  }
+
+  @Override
   public List<AuthUser> findAll(List<String> roles) {
     return iamUserRepository.findAll(roles);
   }

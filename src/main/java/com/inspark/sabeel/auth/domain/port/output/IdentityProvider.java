@@ -11,6 +11,8 @@ public interface IdentityProvider {
 
   Optional<AuthUser> findByEmail(String email);
 
+  List<AuthUser> findByGroup(String groupId);
+
   List<AuthUser> findAll(List<String> roles);
 
   AuthUser create(AuthUser user);

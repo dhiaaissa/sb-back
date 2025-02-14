@@ -1,5 +1,6 @@
 package com.inspark.sabeel.auth.infra.adapter;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
@@ -14,16 +15,22 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.keycloak.admin.client.CreatedResponseUtil;
 import org.keycloak.admin.client.Keycloak;
-import org.keycloak.admin.client.resource.UserResource;
+import org.keycloak.representations.idm.GroupRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+/**
+ * Make sure to enable <b>view-realm</b> and <b>manage-users</b> roles for the client service
+ * account in keycloak
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class KeycloakUserAdapter implements IdentityProvider {
+
+  private static final String DEFAULT_LOCALE = "ar";
 
   @Value("${keycloak.realm}")
   public String realm;
@@ -35,13 +42,27 @@ public class KeycloakUserAdapter implements IdentityProvider {
   public Optional<AuthUser> findById(String id) {
     UserRepresentation userRepresentation =
         keycloak.realm(realm).users().get(id).toRepresentation();
+
     if (userRepresentation == null) {
       return Optional.empty();
     }
-    List<Role> roles = getUserRoles(id);
-    AuthUser authUser = authMapper.toAuthUser(userRepresentation);
-    authUser.setRoles(roles);
-    return Optional.of(authUser);
+    return Optional.of(mapUser(userRepresentation));
+  }
+
+  @Override
+  public List<AuthUser> findByGroup(String groupName) {
+
+    List<GroupRepresentation> groups = keycloak.realm(realm).groups().groups();
+    GroupRepresentation group =
+        groups.stream().filter(g -> g.getName().equals(groupName)).findFirst().orElseThrow();
+
+    List<UserRepresentation> users = keycloak.realm(realm).groups().group(group.getId()).members();
+    List<AuthUser> authUsers = new ArrayList<>();
+    for (UserRepresentation user : users) {
+      AuthUser mappedUser = mapUser(user);
+      authUsers.add(mappedUser);
+    }
+    return authUsers;
   }
 
   @Override
@@ -50,19 +71,25 @@ public class KeycloakUserAdapter implements IdentityProvider {
     List<AuthUser> authUsers = new ArrayList<>();
     for (UserRepresentation user : users) {
       List<RoleRepresentation> userRoles =
-          keycloak.realm(realm).users().get(user.getId()).roles().realmLevel().listAll();
-      List<Role> roleEnums =
-          userRoles.stream()
-              .map(role -> Role.fromString(role.getName()))
-              .filter(Optional::isPresent)
-              .map(Optional::get)
-              .toList();
+          keycloak.realm(realm).users().get(user.getId()).roles().realmLevel().listEffective();
+      List<Role> roleEnums = new ArrayList<>();
+      for (RoleRepresentation roleRepresentation : userRoles) {
+        if (roleRepresentation.getName().equals("default-roles-" + realm)) {
+          Set<RoleRepresentation> defaultRoles =
+              keycloak.realm(realm).rolesById().getRoleComposites(roleRepresentation.getId());
+          for (RoleRepresentation defaultRole : defaultRoles) {
+            roleEnums.add(Role.fromString(defaultRole.getName()).orElse(null));
+          }
+        } else {
+          roleEnums.add(Role.fromString(roleRepresentation.getName()).orElse(null));
+        }
+      }
+      roleEnums = roleEnums.stream().filter(Objects::nonNull).toList();
 
       if (!roles.isEmpty()
-          && (roleEnums.stream().anyMatch(role -> roles.contains(role.toString())))) {
-        AuthUser authUser = authMapper.toAuthUser(user);
-        authUser.setRoles(roleEnums);
-        authUsers.add(authUser);
+          && roleEnums.stream().anyMatch(role -> roles.contains(role.toString()))) {
+        AuthUser mappedUser = mapUser(user);
+        authUsers.add(mappedUser);
       }
     }
     return authUsers;
@@ -78,10 +105,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
   private Optional<AuthUser> getAuthUser(List<UserRepresentation> users) {
     if (!users.isEmpty()) {
       var user = users.getFirst();
-      List<Role> roles = getUserRoles(user.getId());
-      AuthUser authUser = authMapper.toAuthUser(user);
-      authUser.setRoles(roles);
-      return Optional.of(authUser);
+      return Optional.of(this.mapUser(user));
     } else {
       return Optional.empty();
     }
@@ -102,24 +126,24 @@ public class KeycloakUserAdapter implements IdentityProvider {
     List<UserRepresentation> users = keycloak.realm(realm).users().searchByAttributes(query);
     List<AuthUser> authUsers = new ArrayList<>();
     for (UserRepresentation user : users) {
-      List<Role> roles = getUserRoles(user.getId());
-      AuthUser authUser = authMapper.toAuthUser(user);
-      authUser.setRoles(roles);
-      authUsers.add(authUser);
+      AuthUser mappedUser = mapUser(user);
+      authUsers.add(mappedUser);
     }
     return authUsers;
   }
 
+  /**
+   * This method requires the role <b>view-realm</b> to be enabled for the client service accounts
+   * roles in keycloak
+   */
   @Override
   public List<AuthUser> findByRole(Role role) {
     List<UserRepresentation> users =
         keycloak.realm(realm).roles().get(role.name()).getUserMembers();
     List<AuthUser> authUsers = new ArrayList<>();
     for (UserRepresentation user : users) {
-      List<Role> roles = getUserRoles(user.getId());
-      AuthUser authUser = authMapper.toAuthUser(user);
-      authUser.setRoles(roles);
-      authUsers.add(authUser);
+      AuthUser mappedUser = mapUser(user);
+      authUsers.add(mappedUser);
     }
     return authUsers;
   }
@@ -172,23 +196,14 @@ public class KeycloakUserAdapter implements IdentityProvider {
   @Override
   public AuthUser update(AuthUser user) {
     UserRepresentation userRepresentation = authMapper.toUserRepresentation(user);
+    userRepresentation.singleAttribute("locale", user.getLocale().name());
+    userRepresentation.singleAttribute("phoneNumber", user.getPhoneNumber());
+    userRepresentation.singleAttribute("profilePicture", user.getProfilePicture());
     keycloak.realm(realm).users().get(user.getId()).update(userRepresentation);
 
-    if (user.getRoles() != null && !user.getRoles().isEmpty()) {
-      UserResource userResource = keycloak.realm(realm).users().get(user.getId());
-      userResource.roles().realmLevel().listEffective().stream()
-          .filter(role -> !role.getName().equals("default-roles-inspark-forge"))
-          .forEach(role -> userResource.roles().realmLevel().remove(List.of(role)));
-      for (Role roleName : user.getRoles()) {
-        RoleRepresentation role =
-            keycloak.realm(realm).roles().get(String.valueOf(roleName)).toRepresentation();
-        userResource.roles().realmLevel().add(Collections.singletonList(role));
-      }
-    }
-
-    UserRepresentation userRepresentationUpdated =
-        keycloak.realm(realm).users().get(user.getId()).toRepresentation();
-    return authMapper.toAuthUser(userRepresentationUpdated);
+    return this.findById(user.getId())
+        .orElseThrow(
+            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
   }
 
   @Override
@@ -210,5 +225,26 @@ public class KeycloakUserAdapter implements IdentityProvider {
         .filter(roleName -> Arrays.asList("admin", "user").contains(roleName))
         .map(Role::valueOf)
         .toList();
+  }
+
+  private AuthUser mapUser(UserRepresentation userRepresentation) {
+    List<Role> roles = getUserRoles(userRepresentation.getId());
+    AuthUser authUser = authMapper.toAuthUser(userRepresentation);
+    String locale =
+        userRepresentation.getAttributes().getOrDefault("locale", List.of(DEFAULT_LOCALE)).stream()
+            .findFirst()
+            .orElse(null);
+    authUser.setLocale(Locale.valueOf(locale));
+    authUser.setPhoneNumber(
+        userRepresentation.getAttributes().getOrDefault("phoneNumber", List.of()).stream()
+            .findFirst()
+            .orElse(null));
+    authUser.setProfilePicture(
+        userRepresentation.getAttributes().getOrDefault("profilePicture", List.of()).stream()
+            .findFirst()
+            .orElse(null));
+
+    authUser.setRoles(roles);
+    return authUser;
   }
 }

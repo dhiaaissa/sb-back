@@ -43,6 +43,8 @@ public interface IdentityProviderUseCases {
 
   List<AuthUser> findByRole(Role role);
 
+  List<AuthUser> findByGroup(String role);
+
   /**
    * Retrieves all users with specified roles.
    *

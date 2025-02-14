@@ -10,8 +10,6 @@ import com.inspark.sabeel.auth.infra.dto.response.UserDto;
 import com.inspark.sabeel.auth.infra.mapper.DtoMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/identity")
+@RequestMapping("/api/v1/idp")
 @RequiredArgsConstructor
 public class IdentityProviderController {
 
@@ -92,6 +90,18 @@ public class IdentityProviderController {
   @GetMapping("/role/{role}")
   public ResponseEntity<List<UserDto>> getByRole(@PathVariable("role") Role role) {
     List<AuthUser> users = this.identityProviderService.findByRole(role);
+    return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
+  }
+
+  /**
+   * Retrieves all users with a specified group.
+   *
+   * @param group the group to filter by
+   * @return the list of users
+   */
+  @GetMapping("/group/{group}")
+  public ResponseEntity<List<UserDto>> getByGroup(@PathVariable("group") String group) {
+    List<AuthUser> users = this.identityProviderService.findByGroup(group);
     return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
   }
 
