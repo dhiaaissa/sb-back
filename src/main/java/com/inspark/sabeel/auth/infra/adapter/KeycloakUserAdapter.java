@@ -138,6 +138,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
    */
   @Override
   public List<AuthUser> findByRole(Role role) {
+    System.out.println("test");
     List<UserRepresentation> users =
         keycloak.realm(realm).roles().get(role.name()).getUserMembers();
     List<AuthUser> authUsers = new ArrayList<>();
