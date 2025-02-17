@@ -12,6 +12,8 @@ public interface Users {
 
   Optional<User> findByEmail(String email);
 
+  void deleteById(UUID id);
+
   User update(User user);
 
   User updateProfile(UpdateProfileRequest updateProfileRequest);

@@ -44,6 +44,11 @@ public class UserJpaAdapter implements Users {
   }
 
   @Override
+  public void deleteById(UUID id) {
+    userRepository.deleteById(id);
+  }
+
+  @Override
   public User update(User user) {
     try {
       UserEntity userEntity = userMapper.toUserEntity(user);
