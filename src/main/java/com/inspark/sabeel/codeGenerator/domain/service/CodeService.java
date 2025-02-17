@@ -4,7 +4,6 @@ import static com.inspark.sabeel.codeGenerator.domain.enums.PinCodeStatus.NOT_US
 import static com.inspark.sabeel.exception.BadRequestException.BadRequestExceptionType.EXPIRED_PIN_CODE;
 import static com.inspark.sabeel.exception.BadRequestException.BadRequestExceptionType.INVALID_PIN_CODE;
 
-import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
 import com.inspark.sabeel.auth.domain.utils.GenerateActivationCode;
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
@@ -40,7 +39,6 @@ public class CodeService implements CodeUseCase {
   private final Codes codes;
   private final CloudStorage cloudStorage;
   private final Users users;
-  private final IdentityProvider identityProvider;
 
   @Override
   public Code generatePINCode() {
@@ -124,14 +122,6 @@ public class CodeService implements CodeUseCase {
   @Override
   public Code linkCode(String code, UUID userId) {
     Code foundCode = verifyCode(code);
-
-    if (foundCode.getUserId() != null) {
-      users.deleteById(foundCode.getUserId());
-      identityProvider.deleteById(String.valueOf(foundCode.getUserId()));
-      throw new BadRequestException(
-          BadRequestException.BadRequestExceptionType.CODE_ALREADY_LINKED);
-    }
-
     User user =
         users
             .findById(userId)
