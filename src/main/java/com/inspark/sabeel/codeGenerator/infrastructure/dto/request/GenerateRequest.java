@@ -1,16 +1,9 @@
 package com.inspark.sabeel.codeGenerator.infrastructure.dto.request;
 
-import com.inspark.sabeel.codeGenerator.infrastructure.validation.ValidAmount;
-import com.inspark.sabeel.codeGenerator.infrastructure.validation.ValidMonth;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public record GenerateRequest(
-        @NotNull
-        @ValidMonth
-        Integer month,
-
-        @NotNull
-        @ValidAmount
-        Integer amount
-) {
-}
+    @NotNull @Min(1) @Max(24) Short validityPeriodInMonths,
+    @NotNull @Min(1) @Max(100) Integer amount) {}

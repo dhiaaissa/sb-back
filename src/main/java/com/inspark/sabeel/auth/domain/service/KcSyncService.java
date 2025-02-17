@@ -1,10 +1,15 @@
 package com.inspark.sabeel.auth.domain.service;
 
+import static com.inspark.sabeel.codeGenerator.domain.enums.PinCodeStatus.USED;
+
 import com.inspark.sabeel.auth.domain.enums.SyncActions;
-import com.inspark.sabeel.auth.infra.dto.request.KcUser;
+import com.inspark.sabeel.auth.infra.dto.request.KcSyncRequest;
+import com.inspark.sabeel.codeGenerator.infrastructure.entity.CodeEntity;
+import com.inspark.sabeel.codeGenerator.infrastructure.repository.CodeRepository;
 import com.inspark.sabeel.exception.ExistsException;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;
+import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,8 +19,9 @@ import org.springframework.stereotype.Service;
 public class KcSyncService {
 
   private final UserRepository userRepository;
+  private final CodeRepository codeRepository;
 
-  public Boolean syncUser(KcUser request) {
+  public Boolean syncUser(KcSyncRequest request) {
 
     if (request.action().equals(SyncActions.DELETE)) {
       userRepository.deleteById(UUID.fromString(request.id()));
@@ -38,6 +44,18 @@ public class KcSyncService {
               .lastName(request.lastName())
               .build();
       userRepository.save(newUser);
+
+      if (request.pincode() != null) {
+        CodeEntity codeEntity = codeRepository.findByCode(request.pincode()).orElse(null);
+
+        if (codeEntity != null) {
+          codeEntity.setUserId(newUser.getId());
+          codeEntity.setStatus(USED);
+          codeEntity.setExpirationDate(
+              LocalDateTime.now().plusMonths(codeEntity.getValidityPeriodInMonths()));
+          codeRepository.save(codeEntity);
+        }
+      }
     }
 
     return true;

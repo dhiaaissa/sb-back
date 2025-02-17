@@ -76,7 +76,11 @@ public class BadRequestException extends ApplicationException {
     INVALID_SCHEDULED_DATE(
         "error.server.bad-request.invalid-scheduled-date.title",
         "error.server.bad-request.invalid-scheduled-date.msg",
-        "Scheduled date is in the past");
+        "Scheduled date is in the past"),
+    CODE_ALREADY_LINKED(
+        "error.server.bad-request.code-already-linked.title",
+        "error.server.bad-request.code-already-linked.msg",
+        "Code is already linked to a user");
 
     private final String messageKey;
     private final String titleKey;
