@@ -21,7 +21,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -94,7 +93,7 @@ public class CodeService implements CodeUseCase {
     @Override
     public Code verifyCode(String code) {
         Code foundCode = codes.findByCode(code).orElseThrow(() -> new BadRequestException(INVALID_PIN_CODE));
-        if (foundCode.getExpirationDate().isBefore(LocalDateTime.now())) {
+        if (foundCode.getPinCodeStatus() == PinCodeStatus.USED) {
             throw new BadRequestException(EXPIRED_PIN_CODE);
         }
         return foundCode;
