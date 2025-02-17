@@ -5,6 +5,8 @@ import com.inspark.sabeel.codeGenerator.domain.service.CodeService;
 import com.inspark.sabeel.codeGenerator.infrastructure.dto.request.GenerateRequest;
 import com.inspark.sabeel.codeGenerator.infrastructure.dto.response.CodeResponse;
 import com.inspark.sabeel.codeGenerator.infrastructure.mapper.CodeMapper;
+import com.inspark.sabeel.codeGenerator.infrastructure.validation.ValidAmount;
+import com.inspark.sabeel.codeGenerator.infrastructure.validation.ValidMonth;
 import com.inspark.sabeel.shared.pagination.CustomPage;
 import com.inspark.sabeel.shared.pagination.PageMapper;
 import lombok.RequiredArgsConstructor;
@@ -26,14 +28,14 @@ public class GeneratorController {
     private final CodeMapper codeMapper;
 
     @PostMapping("/code/{month}")
-    public ResponseEntity<CodeResponse> createCode(@PathVariable Integer month) {
+    public ResponseEntity<CodeResponse> createCode(@PathVariable @ValidMonth Integer month) {
         Code createdCode = codeService.generateQRCode(month);
         CodeResponse response = codeMapper.toDTO(createdCode);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/codes")
-    public ResponseEntity<List<CodeResponse>> createCodes(@RequestBody GenerateRequest request) {
+    public ResponseEntity<List<CodeResponse>> createCodes(@RequestBody @ValidAmount @ValidMonth GenerateRequest request) {
         List<Code> createdCodes = codeService.generateBulk(request.amount(), request.month());
 
         List<CodeResponse> response =
