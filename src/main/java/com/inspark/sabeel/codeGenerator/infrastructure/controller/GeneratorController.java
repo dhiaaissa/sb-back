@@ -1,62 +1,54 @@
 package com.inspark.sabeel.codeGenerator.infrastructure.controller;
 
-import com.inspark.sabeel.codeGenerator.domain.model.PINCode;
-import com.inspark.sabeel.codeGenerator.domain.model.QRCode;
-import com.inspark.sabeel.codeGenerator.domain.service.PINCodeService;
-import com.inspark.sabeel.codeGenerator.domain.service.QRCodeService;
-import com.inspark.sabeel.codeGenerator.infrastructure.dto.Request.GenerateRequest;
-import com.inspark.sabeel.codeGenerator.infrastructure.dto.Response.PINCodeResponse;
-import com.inspark.sabeel.codeGenerator.infrastructure.dto.Response.QRCodeResponse;
-import com.inspark.sabeel.codeGenerator.infrastructure.mapper.PINCodeMapper;
-import com.inspark.sabeel.codeGenerator.infrastructure.mapper.QRCodeMapper;
+import com.inspark.sabeel.codeGenerator.domain.model.Code;
+import com.inspark.sabeel.codeGenerator.domain.service.CodeService;
+import com.inspark.sabeel.codeGenerator.infrastructure.dto.request.GenerateRequest;
+import com.inspark.sabeel.codeGenerator.infrastructure.dto.response.CodeResponse;
+import com.inspark.sabeel.codeGenerator.infrastructure.mapper.CodeMapper;
+import com.inspark.sabeel.shared.pagination.CustomPage;
+import com.inspark.sabeel.shared.pagination.PageMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/generate")
 @RequiredArgsConstructor
 public class GeneratorController {
 
-  private final QRCodeService qrCodeService;
-  private final PINCodeService pinCodeService;
-  private final QRCodeMapper qrCodeMapper;
-  private final PINCodeMapper pinCodeMapper;
+    private final CodeService codeService;
+    private final CodeMapper codeMapper;
 
-  @PostMapping("/qrcode")
-  public ResponseEntity<QRCodeResponse> createQRCode(@RequestBody GenerateRequest request) {
-    QRCode createdQRCode = qrCodeService.create(request.month());
-    QRCodeResponse response = qrCodeMapper.toDTO(createdQRCode);
-    return ResponseEntity.ok(response);
-  }
+    @PostMapping("/code/{month}")
+    public ResponseEntity<CodeResponse> createCode(@PathVariable Integer month) {
+        Code createdCode = codeService.generateQRCode(month);
+        CodeResponse response = codeMapper.toDTO(createdCode);
+        return ResponseEntity.ok(response);
+    }
 
-  @PostMapping("/qrcodes")
-  public ResponseEntity<List<QRCodeResponse>> createQRCodes(@RequestBody GenerateRequest request) {
-    List<QRCode> createdQRCodes = qrCodeService.createBulk(request.amount(), request.month());
+    @PostMapping("/codes")
+    public ResponseEntity<List<CodeResponse>> createCodes(@RequestBody GenerateRequest request) {
+        List<Code> createdCodes = codeService.generateBulk(request.amount(), request.month());
 
-    List<QRCodeResponse> response =
-        createdQRCodes.stream().map(qrCodeMapper::toDTO).collect(Collectors.toList());
+        List<CodeResponse> response =
+                createdCodes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
 
-    return ResponseEntity.ok(response);
-  }
+        return ResponseEntity.ok(response);
+    }
 
-  @PostMapping("/qrcodes/all")
-  public ResponseEntity<List<QRCodeResponse>> getAllQRCodes() {
-    List<QRCode> qrCodes = qrCodeService.findAll();
-    List<QRCodeResponse> response =
-        qrCodes.stream().map(qrCodeMapper::toDTO).collect(Collectors.toList());
-    return ResponseEntity.ok(response);
-  }
-
-  @PostMapping("/pincode")
-  public ResponseEntity<PINCodeResponse> generatePINCode(@RequestBody GenerateRequest request) {
-    PINCode generatedPINCode = pinCodeService.generate(request.month());
-    PINCodeResponse response = pinCodeMapper.toDTO(generatedPINCode);
-    return ResponseEntity.ok(response);
-  }
+    @GetMapping("/codes/all")
+    public ResponseEntity<CustomPage<CodeResponse>> getAllCodes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Code> codes = codeService.findAll(pageable);
+        Page<CodeResponse> response = codes.map(codeMapper::toDTO);
+        return ResponseEntity.ok(PageMapper.toCustomPage(response));
+    }
 }
