@@ -1,7 +1,7 @@
 package com.inspark.sabeel.auth.infra.controller;
 
 import com.inspark.sabeel.auth.domain.service.KcSyncService;
-import com.inspark.sabeel.auth.infra.dto.request.KcUser;
+import com.inspark.sabeel.auth.infra.dto.request.KcSyncRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +14,7 @@ public class KcSyncController {
   private final KcSyncService kcSyncService;
 
   @PostMapping("/sync")
-  public ResponseEntity<Boolean> sync(@RequestBody KcUser request) {
+  public ResponseEntity<Boolean> sync(@RequestBody KcSyncRequest request) {
     return ResponseEntity.ok(kcSyncService.syncUser(request));
   }
 }
