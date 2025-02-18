@@ -54,12 +54,20 @@ public interface IdentityProviderUseCases {
   List<AuthUser> findAll(List<String> roles);
 
   /**
-   * Toggles a user's active status.
+   * Enables a user's active status.
    *
-   * @param userId The ID of the user to toggle.
-   * @return The user with the toggled status.
+   * @param userId The ID of the user to enable.
+   * @return The user with the enabled status.
    */
-  AuthUser toggleUserStatus(String userId);
+  AuthUser enableUser(String userId);
+
+  /**
+   * Disables a user's active status.
+   *
+   * @param userId The ID of the user to disable.
+   * @return The user with the disabled status.
+   */
+  AuthUser disableUser(String userId);
 
   /**
    * Deletes a user from the system.

@@ -75,10 +75,32 @@ public class IdentityProviderService implements IdentityProviderUseCases {
     return iamUserRepository.findAll(roles);
   }
 
+  /**
+   * Enables a user's active status.
+   *
+   * @param userId The ID of the user to enable.
+   * @return The user with the enabled status.
+   */
   @Override
-  public AuthUser toggleUserStatus(String userId) {
-    return iamUserRepository.toggle(userId);
+  public AuthUser enableUser(String userId) {
+    return this.iamUserRepository.enableUser(userId);
   }
+
+  /**
+   * Disables a user's active status.
+   *
+   * @param userId The ID of the user to disable.
+   * @return The user with the disabled status.
+   */
+  @Override
+  public AuthUser disableUser(String userId) {
+    return this.iamUserRepository.disableUser(userId);
+  }
+
+  //  @Override
+  //  public AuthUser toggleUserStatus(String userId) {
+  //    return iamUserRepository.toggle(userId);
+  //  }
 
   @Override
   public void deleteById(String userId) {

@@ -33,9 +33,6 @@ import java.util.List;
 @Configuration
 public class BeansConfig {
 
-  @Value("${application.cors.allowed-origins:*}")
-  private List<String> allowedOrigins;
-
   @Bean
   public AuditorAware<String> auditorAware() {
     return new ApplicationAuditAware();
@@ -48,18 +45,5 @@ public class BeansConfig {
     // Needed for Java 8 date/time serialization
     mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     return mapper;
-  }
-
-  @Bean
-  public CorsFilter corsFilter() {
-    log.info("Configuring CORS filter with allowed origins: {}", allowedOrigins);
-    CorsConfiguration config = new CorsConfiguration();
-    config.setAllowCredentials(true);
-    config.setAllowedOrigins(allowedOrigins);
-    config.setAllowedHeaders(List.of("*"));
-    config.setAllowedMethods(List.of("*"));
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/**", config);
-    return new CorsFilter(source);
   }
 }

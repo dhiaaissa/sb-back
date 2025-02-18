@@ -31,5 +31,7 @@ public interface IdentityProvider {
 
   void deleteById(String id);
 
-  AuthUser toggle(String userId);
+  AuthUser disableUser(String id);
+
+  AuthUser enableUser(String id);
 }
