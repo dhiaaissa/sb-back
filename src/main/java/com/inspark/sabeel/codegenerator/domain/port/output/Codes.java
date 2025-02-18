@@ -2,6 +2,7 @@ package com.inspark.sabeel.codegenerator.domain.port.output;
 
 import com.inspark.sabeel.codegenerator.domain.model.Code;
 import java.awt.image.BufferedImage;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,6 +19,8 @@ public interface Codes {
   boolean existsByCode(String code);
 
   Page<Code> findAll(Pageable pageable);
+
+  List<Code> findCodesByUserId(UUID userId);
 
   Map<String, Object> getQrCodesStats();
 
