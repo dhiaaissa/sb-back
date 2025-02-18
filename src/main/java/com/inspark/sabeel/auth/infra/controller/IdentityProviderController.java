@@ -144,14 +144,26 @@ public class IdentityProviderController {
   }
 
   /**
-   * Toggles the status of a user.
+   * Enables a user's active status.
    *
-   * @param userId the user ID
-   * @return the updated user
+   * @param userId The ID of the user to enable.
+   * @return The user with the enabled status.
    */
-  @PutMapping("/status/{userId}")
-  public ResponseEntity<UserDto> toggleStatus(@PathVariable String userId) {
-    AuthUser user = this.identityProviderService.toggleUserStatus(userId);
+  @PutMapping("/enable/{userId}")
+  public ResponseEntity<UserDto> enableUser(@PathVariable String userId) {
+    AuthUser user = this.identityProviderService.enableUser(userId);
+    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
+  }
+
+  /**
+   * Disables a user's active status.
+   *
+   * @param userId The ID of the user to disable.
+   * @return The user with the disabled status.
+   */
+  @PutMapping("/disable/{userId}")
+  public ResponseEntity<UserDto> disableUser(@PathVariable String userId) {
+    AuthUser user = this.identityProviderService.disableUser(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 

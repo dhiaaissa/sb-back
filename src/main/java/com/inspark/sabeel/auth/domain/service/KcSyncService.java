@@ -1,11 +1,11 @@
 package com.inspark.sabeel.auth.domain.service;
 
-import static com.inspark.sabeel.codeGenerator.domain.enums.PinCodeStatus.USED;
+import static com.inspark.sabeel.codegenerator.domain.enums.PinCodeStatus.USED;
 
 import com.inspark.sabeel.auth.domain.enums.SyncActions;
 import com.inspark.sabeel.auth.infra.dto.request.KcSyncRequest;
-import com.inspark.sabeel.codeGenerator.infrastructure.entity.CodeEntity;
-import com.inspark.sabeel.codeGenerator.infrastructure.repository.CodeRepository;
+import com.inspark.sabeel.codegenerator.infrastructure.entity.CodeEntity;
+import com.inspark.sabeel.codegenerator.infrastructure.repository.CodeRepository;
 import com.inspark.sabeel.exception.ExistsException;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;

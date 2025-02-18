@@ -207,10 +207,21 @@ public class KeycloakUserAdapter implements IdentityProvider {
   }
 
   @Override
-  public AuthUser toggle(String userId) {
+  public AuthUser enableUser(String userId) {
     UserRepresentation userRepresentation =
         keycloak.realm(realm).users().get(userId).toRepresentation();
-    userRepresentation.setEnabled(!userRepresentation.isEnabled());
+    userRepresentation.setEnabled(true);
+    keycloak.realm(realm).users().get(userRepresentation.getId()).update(userRepresentation);
+    UserRepresentation userRepresentationUpdated =
+        keycloak.realm(realm).users().get(userRepresentation.getId()).toRepresentation();
+    return authMapper.toAuthUser(userRepresentationUpdated);
+  }
+
+  @Override
+  public AuthUser disableUser(String userId) {
+    UserRepresentation userRepresentation =
+        keycloak.realm(realm).users().get(userId).toRepresentation();
+    userRepresentation.setEnabled(false);
     keycloak.realm(realm).users().get(userRepresentation.getId()).update(userRepresentation);
     UserRepresentation userRepresentationUpdated =
         keycloak.realm(realm).users().get(userRepresentation.getId()).toRepresentation();
