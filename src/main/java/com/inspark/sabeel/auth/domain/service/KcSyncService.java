@@ -51,6 +51,7 @@ public class KcSyncService {
         if (codeEntity != null) {
           codeEntity.setUserId(newUser.getId());
           codeEntity.setStatus(USED);
+          codeEntity.setActivatedAt(LocalDateTime.now());
           codeEntity.setExpirationDate(
               LocalDateTime.now().plusMonths(codeEntity.getValidityPeriodInMonths()));
           codeRepository.save(codeEntity);

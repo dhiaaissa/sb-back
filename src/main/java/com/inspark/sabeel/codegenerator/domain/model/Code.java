@@ -25,6 +25,7 @@ public class Code extends AbstractAuditingModel {
   private Short validityPeriodInMonths;
   private UUID userId;
   private String imageUrl;
+  private LocalDateTime activatedAt;
 
   @Enumerated(EnumType.STRING)
   private PinCodeStatus status;

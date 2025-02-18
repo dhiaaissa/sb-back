@@ -37,4 +37,7 @@ public class CodeEntity extends AbstractAuditingEntity {
   @Enumerated(EnumType.STRING)
   @Column(name = "status", nullable = false)
   private PinCodeStatus status;
+
+  @Column(name = "activated_at")
+  private LocalDateTime activatedAt;
 }

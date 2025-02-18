@@ -126,6 +126,10 @@ public class CodeService implements CodeUseCase {
   public Code linkCode(String code, UUID userId) {
     Code foundCode = verifyCode(code);
 
+    if (!this.codes.findCodesByUserId(userId).isEmpty()) {
+      throw new BadRequestException(
+          BadRequestException.BadRequestExceptionType.CODE_ALREADY_LINKED);
+    }
     if (foundCode.getUserId() != null) {
       // Code is already linked to a user, so we disable the user that is trying to link the code
       identityProvider.disableUser(String.valueOf(userId));

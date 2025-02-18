@@ -14,10 +14,7 @@ import com.inspark.sabeel.codegenerator.infrastructure.entity.CodeEntity;
 import com.inspark.sabeel.codegenerator.infrastructure.mapper.CodeMapper;
 import com.inspark.sabeel.codegenerator.infrastructure.repository.CodeRepository;
 import java.awt.image.BufferedImage;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -54,6 +51,11 @@ public class CodeAdapter implements Codes {
   @Override
   public Page<Code> findAll(Pageable pageable) {
     return codeRepository.findAll(pageable).map(this.codeMapper::toModel);
+  }
+
+  @Override
+  public List<Code> findCodesByUserId(UUID userId) {
+    return codeRepository.findByUserId(userId);
   }
 
   @Override

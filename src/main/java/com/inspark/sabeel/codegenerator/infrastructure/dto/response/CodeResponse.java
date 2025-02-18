@@ -13,5 +13,6 @@ public record CodeResponse(
     UUID userId,
     String imageUrl,
     PinCodeStatus status,
+    LocalDateTime activatedAt,
     Instant createdAt,
     Instant updatedAt) {}
