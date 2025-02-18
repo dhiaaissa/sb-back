@@ -183,6 +183,13 @@ public class KeycloakUserAdapter implements IdentityProvider {
               .add(Collections.singletonList(role));
         }
       }
+      // Add required action to set password
+      keycloak
+          .realm(realm)
+          .users()
+          .get(userId)
+          .executeActionsEmail(Collections.singletonList("UPDATE_PASSWORD"));
+
       log.info("User with email: {} created successfully", authUser.getEmail());
       var createdUser = authMapper.toAuthUser(userRepresentation);
       createdUser.setRoles(authUser.getRoles());
