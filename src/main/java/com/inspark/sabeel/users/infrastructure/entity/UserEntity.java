@@ -1,20 +1,21 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
-import static jakarta.persistence.EnumType.STRING;
-import static org.springframework.util.StringUtils.capitalize;
-
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
-import java.time.LocalDate;
-import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+import static jakarta.persistence.EnumType.STRING;
+import static org.springframework.util.StringUtils.capitalize;
 
 @Getter
 @Setter
@@ -25,51 +26,54 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "users")
 public class UserEntity extends AbstractAuditingEntity {
 
-  @Id private UUID id;
+    @Id
+    private UUID id;
 
-  @Column(name = "firstName", nullable = false)
-  private String firstName;
+    @Column(name = "firstName", nullable = false)
+    private String firstName;
 
-  @Column(name = "lastName", nullable = false)
-  private String lastName;
+    @Column(name = "lastName", nullable = false)
+    private String lastName;
 
-  @Column(name = "email", nullable = false, unique = true)
-  private String email;
+    @Column(name = "email", nullable = false, unique = true)
+    private String email;
 
-  @Column(name = "phoneNumber")
-  private String phoneNumber;
+    @Column(name = "phoneNumber")
+    private String phoneNumber;
 
-  @Column(name = "secondary_phone_number")
-  private String SecondaryPhoneNumber;
+    @Column(name = "secondary_phone_number")
+    private String SecondaryPhoneNumber;
 
-  @Column(name = "profilePicture")
-  private String profilePicture;
+    @Column(name = "profilePicture")
+    private String profilePicture;
 
-  @Column(name = "locale")
-  @Enumerated(STRING)
-  private Locale locale;
+    @Column(name = "locale")
+    @Enumerated(STRING)
+    private Locale locale;
 
-  @Column(name = "gender")
-  @Enumerated(STRING)
-  private Gender gender;
+    @Column(name = "gender")
+    @Enumerated(STRING)
+    private Gender gender;
 
-  @Column(name = "notification_preference")
-  @Enumerated(STRING)
-  private NotificationPreference notificationPreference;
+    @Column(name = "notification_preference")
+    @Enumerated(STRING)
+    private NotificationPreference notificationPreference;
 
-  @Column(name = "dateOfBirth")
-  private LocalDate dateOfBirth;
+    @Column(name = "dateOfBirth")
+    private LocalDate dateOfBirth;
 
-  @Column(name = "address")
-  private String address;
+    @Column(name = "address")
+    private String address;
 
-  public String getFullName() {
-    return capitalize(firstName) + " " + capitalize(lastName);
-  }
+    public String getFullName() {
+        return capitalize(firstName) + " " + capitalize(lastName);
+    }
 
-  @PrePersist
-  @PreUpdate
-  public void setEmailToLowerCase() {
-    this.email = this.email.toLowerCase();
-  }
+    @PrePersist
+    @PreUpdate
+    public void setEmailToLowerCase() {
+        this.email = this.email.toLowerCase();
+    }
+
+
 }
