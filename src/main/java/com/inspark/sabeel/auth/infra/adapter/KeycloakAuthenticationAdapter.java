@@ -35,6 +35,11 @@ import org.springframework.web.client.RestTemplate;
 @Slf4j
 public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
 
+  private final AuthzClient authzClient;
+  private final Keycloak keycloak;
+  private final AuthMapper authMapper;
+  private final KeycloakUserAdapter keycloakUserAdapter;
+
   @Value("${keycloak.url}")
   public String serverUrl;
 
@@ -46,11 +51,6 @@ public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
 
   @Value("${keycloak.credentials.secret}")
   public String clientSecret;
-
-  private final AuthzClient authzClient;
-  private final Keycloak keycloak;
-  private final AuthMapper authMapper;
-  private final KeycloakUserAdapter keycloakUserAdapter;
 
   @Override
   public AccessToken signIn(String email, String password) {
@@ -84,7 +84,7 @@ public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
     userRepresentation.setEnabled(true);
 
     CredentialRepresentation credentialRepresentation =
-        KeycloakUtils.createPasswordCredentials(authUser.getPassword());
+        KeycloakUtils.createPasswordCredentials(authUser.getPassword(), false);
     userRepresentation.setCredentials(Collections.singletonList(credentialRepresentation));
 
     try {
@@ -145,9 +145,9 @@ public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
   public AuthUser resetPassword(String email, String password) {
     log.info("Resetting password for user with email: {}", email);
     UserRepresentation userRepresentation =
-        keycloak.realm(realm).users().searchByEmail(email, true).get(0);
+        keycloak.realm(realm).users().searchByEmail(email, true).getFirst();
     CredentialRepresentation credentialRepresentation =
-        KeycloakUtils.createPasswordCredentials(password);
+        KeycloakUtils.createPasswordCredentials(password, false);
     keycloak
         .realm(realm)
         .users()
@@ -194,7 +194,7 @@ public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
           AuthorizationException.AuthorizationExceptionType.CURRENT_PASSWORD_INVALID);
     }
     CredentialRepresentation credentialRepresentation =
-        KeycloakUtils.createPasswordCredentials(newPassword);
+        KeycloakUtils.createPasswordCredentials(newPassword, false);
     keycloak
         .realm(realm)
         .users()

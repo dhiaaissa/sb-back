@@ -1,6 +1,5 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
-import java.util.Set;
 import java.util.UUID;
 
 /** Projection for {@link UserEntity} */

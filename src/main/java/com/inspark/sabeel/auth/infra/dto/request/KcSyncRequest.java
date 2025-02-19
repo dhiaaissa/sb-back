@@ -9,5 +9,11 @@ public record KcSyncRequest(
     String email,
     String firstName,
     String lastName,
+    boolean enabled,
+    boolean emailVerified,
     @Nullable String pincode,
+    @Nullable String phoneNumber,
+    @Nullable String profilePicture,
+    //    List<String> roles,
+    //    List<String> groups,
     SyncActions action) {}

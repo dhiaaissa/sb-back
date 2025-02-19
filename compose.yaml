@@ -26,6 +26,7 @@ services:
     image: quay.io/keycloak/keycloak:26.1.2
     ports:
       - "8082:8080"
+      - "9000:9000"
     environment:
       #      KC_DB: postgres
       #      KC_DB_URL: jdbc:postgresql://postgres/keycloak-sabeel
@@ -36,7 +37,7 @@ services:
       KC_HTTP_ENABLED: true
       KC_HEALTH_ENABLED: true
       KC_METRICS_ENABLED: true
-      BACKEND_BASE_URL: "http://host.docker.internal:8081"
+      SAB_BACKEND_BASE_URL: "http://host.docker.internal:8081"
     networks:
       - sabeel-network
     volumes:
@@ -88,6 +89,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
     networks:
       - sabeel-network
   loki:
