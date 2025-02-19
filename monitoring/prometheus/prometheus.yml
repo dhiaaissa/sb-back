@@ -6,6 +6,13 @@ scrape_configs:
       - targets: [ 'host.docker.internal:8081' ]  # This is the host machine's IP address , don't use it in production
         labels:
           application: 'Sabeel backend'
+  - job_name: 'keycloak'
+    metrics_path: '/metrics'
+    scrape_interval: 15s
+    static_configs:
+      - targets: [ 'keycloak:9000' ]
+        labels:
+          application: 'Sabeel keycloak'
   - job_name: 'loki'
     static_configs:
       - targets: [ 'loki:3100' ]

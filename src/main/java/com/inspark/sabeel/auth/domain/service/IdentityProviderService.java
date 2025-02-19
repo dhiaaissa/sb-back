@@ -6,10 +6,13 @@ import com.inspark.sabeel.auth.domain.port.input.IdentityProviderUseCases;
 import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.shared.annotation.DomainService;
+import com.inspark.sabeel.users.domain.port.output.Users;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @DomainService
 @Slf4j
@@ -17,10 +20,28 @@ import lombok.extern.slf4j.Slf4j;
 public class IdentityProviderService implements IdentityProviderUseCases {
 
   private final IdentityProvider iamUserRepository;
+  private final Users users;
 
   @Override
-  public AuthUser create(AuthUser authUser) {
-    return iamUserRepository.create(authUser);
+  public AuthUser createUser(AuthUser authUser) {
+    List<String> groups = List.of("users");
+    List<String> requiredActions = List.of("UPDATE_PASSWORD");
+    List<Role> roles = List.of(Role.user);
+    AuthUser createdUser =
+        iamUserRepository.create(authUser, roles, groups, requiredActions, true, false, true);
+    users.createFromAuthUser(createdUser);
+    return createdUser;
+  }
+
+  @Override
+  public AuthUser createAdmin(AuthUser authUser) {
+    List<String> groups = List.of("admins");
+    List<String> requiredActions = List.of("UPDATE_PASSWORD");
+    List<Role> roles = List.of(Role.admin);
+    AuthUser createdUser =
+        iamUserRepository.create(authUser, roles, groups, requiredActions, true, true, true);
+    users.createAdminFromAuthUser(createdUser);
+    return createdUser;
   }
 
   @Override
@@ -71,8 +92,8 @@ public class IdentityProviderService implements IdentityProviderUseCases {
   }
 
   @Override
-  public List<AuthUser> findAll(List<String> roles) {
-    return iamUserRepository.findAll(roles);
+  public Page<AuthUser> findAll(List<String> roles, String search, Pageable pageable) {
+    return iamUserRepository.findAll(roles, search, pageable);
   }
 
   /**
@@ -105,5 +126,9 @@ public class IdentityProviderService implements IdentityProviderUseCases {
   @Override
   public void deleteById(String userId) {
     iamUserRepository.deleteById(userId);
+  }
+
+  public AuthUser toggleUserStatus(String userId) {
+    return iamUserRepository.toggle(userId);
   }
 }

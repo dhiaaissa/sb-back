@@ -6,9 +6,10 @@ public class KeycloakUtils {
 
   private KeycloakUtils() {}
 
-  public static CredentialRepresentation createPasswordCredentials(String password) {
+  public static CredentialRepresentation createPasswordCredentials(
+      String password, boolean temporary) {
     CredentialRepresentation passwordCredentials = new CredentialRepresentation();
-    passwordCredentials.setTemporary(false);
+    passwordCredentials.setTemporary(temporary);
     passwordCredentials.setType(CredentialRepresentation.PASSWORD);
     passwordCredentials.setValue(password);
     return passwordCredentials;

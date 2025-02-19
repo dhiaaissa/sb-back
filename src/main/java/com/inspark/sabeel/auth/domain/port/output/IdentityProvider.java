@@ -4,6 +4,8 @@ import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IdentityProvider {
 
@@ -13,9 +15,16 @@ public interface IdentityProvider {
 
   List<AuthUser> findByGroup(String groupId);
 
-  List<AuthUser> findAll(List<String> roles);
+  Page<AuthUser> findAll(List<String> roles, String search, Pageable pageable);
 
-  AuthUser create(AuthUser user);
+  AuthUser create(
+      AuthUser user,
+      List<Role> roles,
+      List<String> groups,
+      List<String> requiredActions,
+      boolean enabled,
+      boolean emailVerified,
+      boolean sendEmail);
 
   AuthUser update(AuthUser user);
 
@@ -34,4 +43,6 @@ public interface IdentityProvider {
   AuthUser disableUser(String id);
 
   AuthUser enableUser(String id);
+
+  AuthUser toggle(String userId);
 }

@@ -1,5 +1,6 @@
 package com.inspark.sabeel.users.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.exception.ConflictException;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.shared.annotation.PersistenceAdapter;
@@ -7,8 +8,10 @@ import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
+import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.mapper.UserMapper;
+import com.inspark.sabeel.users.infrastructure.repository.AdminRepository;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserJpaAdapter implements Users {
 
   private final UserRepository userRepository;
+  private final AdminRepository adminRepository;
   private final UserMapper userMapper;
 
   @Override
@@ -36,6 +40,18 @@ public class UserJpaAdapter implements Users {
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
     return Optional.of(userMapper.toUser(userEntity));
+  }
+
+  @Override
+  public void createFromAuthUser(AuthUser user) {
+    UserEntity userEntity = userMapper.toUserFromAuthUsedr(user);
+    userRepository.save(userEntity);
+  }
+
+  @Override
+  public void createAdminFromAuthUser(AuthUser user) {
+    AdminEntity adminEntity = userMapper.toAdminFromAuthUsedr(user);
+    adminRepository.save(adminEntity);
   }
 
   @Override

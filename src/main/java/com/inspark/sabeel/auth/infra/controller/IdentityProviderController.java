@@ -3,18 +3,24 @@ package com.inspark.sabeel.auth.infra.controller;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.service.IdentityProviderService;
-import com.inspark.sabeel.auth.infra.dto.request.GetAllEmployeesDto;
 import com.inspark.sabeel.auth.infra.dto.request.UpdateUserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.UserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.response.UserDto;
 import com.inspark.sabeel.auth.infra.mapper.DtoMapper;
+import com.inspark.sabeel.shared.pagination.CustomPage;
+import com.inspark.sabeel.shared.pagination.PageMapper;
+import com.inspark.sabeel.shared.pagination.PaginationUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import jakarta.validation.Valid;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -34,6 +40,13 @@ public class IdentityProviderController {
   @GetMapping("/{userId}")
   public ResponseEntity<UserDto> getById(@PathVariable("userId") String userId) {
     AuthUser user = this.identityProviderService.findById(userId);
+    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
+  }
+
+  @GetMapping("/me")
+  public ResponseEntity<UserDto> getMe() {
+    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    AuthUser user = this.identityProviderService.findById(authentication.getName());
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -111,10 +124,17 @@ public class IdentityProviderController {
    * @param userRequestDto the user request data
    * @return the created user
    */
-  @PostMapping("/create")
-  public ResponseEntity<UserDto> create(@RequestBody @Valid UserRequestDto userRequestDto) {
+  @PostMapping("/create/users")
+  public ResponseEntity<UserDto> createUser(@RequestBody @Valid UserRequestDto userRequestDto) {
     AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.identityProviderService.create(authUser);
+    authUser = this.identityProviderService.createUser(authUser);
+    return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
+  }
+
+  @PostMapping("/create/admins")
+  public ResponseEntity<UserDto> createAdmin(@RequestBody @Valid UserRequestDto userRequestDto) {
+    AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
+    authUser = this.identityProviderService.createAdmin(authUser);
     return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
   }
 
@@ -134,13 +154,23 @@ public class IdentityProviderController {
   /**
    * Retrieves all users with specified roles.
    *
-   * @param roles the roles to filter by
    * @return the list of users
    */
-  @PostMapping("/all")
-  public ResponseEntity<List<UserDto>> getAll(@RequestBody GetAllEmployeesDto roles) {
-    List<AuthUser> users = this.identityProviderService.findAll(roles.roles());
-    return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
+  @GetMapping("/all")
+  public ResponseEntity<CustomPage<UserDto>> getAll(
+      @RequestParam(defaultValue = "10") int size,
+      @RequestParam(defaultValue = "") String search,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "id", required = false) String sort,
+      @RequestParam(defaultValue = "ASC") String sortDirection,
+      @RequestParam(required = false) Role role) {
+
+    Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
+
+    Page<AuthUser> users =
+        this.identityProviderService.findAll(List.of(String.valueOf(role)), search, pageable);
+    CustomPage<UserDto> userspage = PageMapper.toCustomPage(users.map(dtoMapper::toUserDto));
+    return new ResponseEntity<>(userspage, HttpStatus.OK);
   }
 
   /**
@@ -164,6 +194,13 @@ public class IdentityProviderController {
   @PutMapping("/disable/{userId}")
   public ResponseEntity<UserDto> disableUser(@PathVariable String userId) {
     AuthUser user = this.identityProviderService.disableUser(userId);
+    return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
+  }
+
+  /** toggle a user's active status. */
+  @PutMapping("/toggle/{userId}")
+  public ResponseEntity<UserDto> toggleUserStatus(@PathVariable String userId) {
+    AuthUser user = this.identityProviderService.toggleUserStatus(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 

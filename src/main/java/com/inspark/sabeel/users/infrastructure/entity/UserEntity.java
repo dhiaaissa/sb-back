@@ -3,9 +3,9 @@ package com.inspark.sabeel.users.infrastructure.entity;
 import static jakarta.persistence.EnumType.STRING;
 import static org.springframework.util.StringUtils.capitalize;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.domain.enums.Gender;
-import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
 import java.time.LocalDate;

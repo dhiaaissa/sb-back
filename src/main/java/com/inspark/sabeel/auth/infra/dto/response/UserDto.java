@@ -10,6 +10,7 @@ public record UserDto(
     String email,
     String firstName,
     String lastName,
+    String fullName,
     List<Role> roles,
     Locale locale,
     String phoneNumber,

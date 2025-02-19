@@ -2,12 +2,14 @@ package com.inspark.sabeel.auth.domain.service;
 
 import static com.inspark.sabeel.codegenerator.domain.enums.PinCodeStatus.USED;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.SyncActions;
 import com.inspark.sabeel.auth.infra.dto.request.KcSyncRequest;
 import com.inspark.sabeel.codegenerator.infrastructure.entity.CodeEntity;
 import com.inspark.sabeel.codegenerator.infrastructure.repository.CodeRepository;
 import com.inspark.sabeel.exception.ExistsException;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
+import com.inspark.sabeel.users.infrastructure.repository.AdminRepository;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -18,17 +20,20 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class KcSyncService {
 
+  private static final Locale DEFAULT_LOCALE = Locale.ar;
   private final UserRepository userRepository;
   private final CodeRepository codeRepository;
+  private final AdminRepository adminRepository;
 
   public Boolean syncUser(KcSyncRequest request) {
 
-    if (request.action().equals(SyncActions.DELETE)) {
+    if (request.action().equals(SyncActions.DELETE_ACCOUNT)) {
       userRepository.deleteById(UUID.fromString(request.id()));
       return true;
     }
 
-    if (request.action().equals(SyncActions.CREATE)) {
+    if (request.action().equals(SyncActions.REGISTER)) {
+
       userRepository
           .findById(UUID.fromString(request.id()))
           .ifPresent(
@@ -42,6 +47,9 @@ public class KcSyncService {
               .email(request.email())
               .firstName(request.firstName())
               .lastName(request.lastName())
+              .locale(DEFAULT_LOCALE)
+              .phoneNumber(request.phoneNumber())
+              .profilePicture(request.profilePicture())
               .build();
       userRepository.save(newUser);
 

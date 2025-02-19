@@ -14,6 +14,7 @@ public class AuthUser {
   private String id;
   private String firstName;
   private String lastName;
+  private String fullName;
   private String email;
   private List<Role> roles;
   private String password;
@@ -24,4 +25,8 @@ public class AuthUser {
   private boolean emailVerified;
   private Instant createdAt;
   private Map<String, List<String>> attributes;
+
+  public String getFullName() {
+    return this.firstName + " " + this.lastName;
+  }
 }
