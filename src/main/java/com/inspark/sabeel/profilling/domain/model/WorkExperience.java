@@ -16,14 +16,14 @@ import java.util.UUID;
 public class WorkExperience extends AbstractAuditingModel {
 
     private UUID id;
-    private UUID userId; // Store only the user_id
+    private UUID userId;
 
-    private Boolean has_work_experience;
-    private String work_category;
+    private Boolean hasWorkExperience;
+    private String workCategory;
 
-    private LocalDateTime start_year;
-    private LocalDateTime end_year;
+    private LocalDateTime startYear;
+    private LocalDateTime endYear;
 
-    private Boolean has_related_work_training;
-    private String related_work_training;
+    private Boolean hasRelatedWorkTraining;
+    private String relatedworkTraining;
 }

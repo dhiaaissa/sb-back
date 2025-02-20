@@ -3,7 +3,6 @@ package com.inspark.sabeel.profilling.infrastructure.entity;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +20,7 @@ import java.util.UUID;
 @Entity
 public class EducationEntity extends AbstractAuditingEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue
     private UUID id;
 
     private UUID userId; // Store only the user_id

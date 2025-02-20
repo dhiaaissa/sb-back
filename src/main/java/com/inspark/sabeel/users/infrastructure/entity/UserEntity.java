@@ -3,6 +3,7 @@ package com.inspark.sabeel.users.infrastructure.entity;
 import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.domain.enums.Gender;
+import com.inspark.sabeel.users.domain.enums.MaritalState;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -65,8 +66,9 @@ public class UserEntity extends AbstractAuditingEntity {
     @Column(name = "address")
     private String address;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "marital_status")
-    private String maritalStatus;
+    private MaritalState maritalStatus;
 
     @Column(name = "village_name")
     private String villageName;

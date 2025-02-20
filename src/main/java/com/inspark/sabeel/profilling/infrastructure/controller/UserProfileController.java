@@ -4,7 +4,7 @@ import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.Training;
 import com.inspark.sabeel.profilling.domain.model.UserConstraints;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
-import com.inspark.sabeel.profilling.domain.port.input.UserProfileServicePort;
+import com.inspark.sabeel.profilling.domain.port.input.UserProfileUseCases;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.EducationRequestDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.TrainingRequestDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.UserConstraintsRequestDTO;
@@ -22,33 +22,43 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/users/profile")
 @RequiredArgsConstructor
 public class UserProfileController {
-    private final UserProfileServicePort userProfileServicePort;
+    private final UserProfileUseCases userProfileUseCases;
     private final UserProfileMapper userProfileMapper;
 
-    @PostMapping("/upload/education")
+    @PostMapping("/education")
     public List<EducationResponseDTO> uploadEducations(@RequestBody List<EducationRequestDTO> educationRequestDTOs, @RequestParam UUID userId) {
-        List<Education> educations = userProfileServicePort.saveEducations(educationRequestDTOs, userId);
-        return educations.stream().map(userProfileMapper::toEducationResponseDTO).collect(Collectors.toList());
+        List<Education> educations = educationRequestDTOs.stream()
+                .map(dto -> userProfileMapper.toEducation(dto, userId))
+                .collect(Collectors.toList());
+        List<Education> savedEducations = userProfileUseCases.saveEducations(educations, userId);
+        return savedEducations.stream().map(userProfileMapper::toEducationResponseDTO).collect(Collectors.toList());
     }
 
-    @PostMapping("/upload/training")
+    @PostMapping("/training")
     public List<TrainingResponseDTO> uploadTrainings(@RequestBody List<TrainingRequestDTO> trainingRequestDTOs, @RequestParam UUID userId) {
-        List<Training> trainings = userProfileServicePort.saveTrainings(trainingRequestDTOs, userId);
-        return trainings.stream().map(userProfileMapper::toTrainingResponseDTO).collect(Collectors.toList());
+        List<Training> trainings = trainingRequestDTOs.stream()
+                .map(dto -> userProfileMapper.toTraining(dto, userId))
+                .collect(Collectors.toList());
+        List<Training> savedTrainings = userProfileUseCases.saveTrainings(trainings, userId);
+        return savedTrainings.stream().map(userProfileMapper::toTrainingResponseDTO).collect(Collectors.toList());
     }
 
-    @PostMapping("/upload/userconstraints")
+    @PostMapping("/userconstraints")
     public UserConstraintsResponseDTO uploadUserConstraints(@RequestBody UserConstraintsRequestDTO userConstraintsRequestDTO, @RequestParam UUID userId) {
-        UserConstraints userConstraints = userProfileServicePort.saveUserConstraints(userConstraintsRequestDTO, userId);
-        return userProfileMapper.toUserConstraintsResponseDTO(userConstraints);
+        UserConstraints userConstraints = userProfileMapper.toUserConstraints(userConstraintsRequestDTO, userId);
+        UserConstraints savedUserConstraints = userProfileUseCases.saveUserConstraints(userConstraints, userId);
+        return userProfileMapper.toUserConstraintsResponseDTO(savedUserConstraints);
     }
 
-    @PostMapping("/upload/workexperience")
+    @PostMapping("/workexperience")
     public List<WorkExperienceResponseDTO> uploadWorkExperiences(@RequestBody List<WorkExperienceRequestDTO> workExperienceRequestDTOs, @RequestParam UUID userId) {
-        List<WorkExperience> workExperiences = userProfileServicePort.saveWorkExperiences(workExperienceRequestDTOs, userId);
-        return workExperiences.stream().map(userProfileMapper::toWorkExperienceResponseDTO).collect(Collectors.toList());
+        List<WorkExperience> workExperiences = workExperienceRequestDTOs.stream()
+                .map(dto -> userProfileMapper.toWorkExperience(dto, userId))
+                .collect(Collectors.toList());
+        List<WorkExperience> savedWorkExperiences = userProfileUseCases.saveWorkExperiences(workExperiences, userId);
+        return savedWorkExperiences.stream().map(userProfileMapper::toWorkExperienceResponseDTO).collect(Collectors.toList());
     }
 }

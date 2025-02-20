@@ -1,11 +1,15 @@
 package com.inspark.sabeel.auth.domain.port.input;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
+
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.GrantedAuthority;
 
 public interface IdentityProviderUseCases {
 
@@ -79,4 +83,9 @@ public interface IdentityProviderUseCases {
    * @param userId The ID of the user to delete.
    */
   void deleteById(String userId);
+
+  AuthUser toggleUserStatus(String userId);
+
+  AuthUser updateLocale(
+      String name, Collection<? extends GrantedAuthority> authorities, Locale locale);
 }

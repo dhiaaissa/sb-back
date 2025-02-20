@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Component
-public class UserProfileAdapter implements UserProfileRepositoryPort {
+public class UserProfileJPAAdapter implements UserProfileRepositoryPort {
     private final EducationRepository educationRepository;
     private final TrainingRepository trainingRepository;
     private final UserConstraintsRepository userConstraintsRepository;
@@ -30,32 +30,35 @@ public class UserProfileAdapter implements UserProfileRepositoryPort {
     private final UserProfileMapper userProfileMapper;
 
     @Override
-    public void saveEducation(List<Education> education) {
+    public Education saveEducation(List<Education> education) {
         List<EducationEntity> educationEntities = education.stream()
                 .map(userProfileMapper::toEducationEntity)
                 .collect(Collectors.toList());
         educationRepository.saveAll(educationEntities);
+        return null;
     }
 
     @Override
-    public void saveTraining(List<Training> training) {
+    public Training saveTraining(List<Training> training) {
         List<TrainingEntity> trainingEntities = training.stream()
                 .map(userProfileMapper::toTrainingEntity)
                 .collect(Collectors.toList());
         trainingRepository.saveAll(trainingEntities);
+        return null;
     }
 
     @Override
-    public void saveUserConstraint(UserConstraints userConstraints) {
+    public UserConstraints saveUserConstraint(UserConstraints userConstraints) {
         UserConstraintsEntity userConstraintsEntity = userProfileMapper.toUserConstraintsEntity(userConstraints);
         userConstraintsRepository.save(userConstraintsEntity);
+        return userConstraints;
     }
 
     @Override
-    public void saveWorkExperience(List<WorkExperience> workExperiences) {
+    public WorkExperience saveWorkExperience(List<WorkExperience> workExperiences) {
         List<WorkExperienceEntity> workExperienceEntities = workExperiences.stream()
-                .map(userProfileMapper::toWorkExperienceEntity)
-                .collect(Collectors.toList());
+                .map(userProfileMapper::toWorkExperienceEntity).toList();
         workExperienceRepository.saveAll(workExperienceEntities);
+        return null;
     }
 }

@@ -15,8 +15,8 @@ import java.util.UUID;
 public class Education extends AbstractAuditingModel {
 
     private UUID id;
-    private UUID userId; // Store only the user_id
+    private UUID userId;
 
-    private String level_of_education;
-    private String type_of_education;
+    private String levelOfEducation;
+    private String typeOfEducation;
 }

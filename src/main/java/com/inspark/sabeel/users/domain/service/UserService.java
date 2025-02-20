@@ -5,6 +5,7 @@ import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.ForbiddenException;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.shared.annotation.DomainService;
+import com.inspark.sabeel.users.domain.enums.MaritalState;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.input.UserUseCases;
@@ -85,7 +86,7 @@ public class UserService implements UserUseCases {
             throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
         }
         user.setDateOfBirth(uploadProfileRequest.dateOfBirth());
-        user.setMaritalStatus(uploadProfileRequest.maritalStatus().name());
+        user.setMaritalStatus(MaritalState.valueOf(uploadProfileRequest.maritalStatus().name()));
         user.setSecondaryPhoneNumber(uploadProfileRequest.secondaryPhoneNumber());
         user.setGender(uploadProfileRequest.gender());
         user.setVillageName(uploadProfileRequest.villageName());
