@@ -1,5 +1,6 @@
 package com.inspark.sabeel.auth.domain.port.output;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import java.util.List;
@@ -45,4 +46,6 @@ public interface IdentityProvider {
   AuthUser enableUser(String id);
 
   AuthUser toggle(String userId);
+
+  AuthUser updateLocale(String userId, Locale locale);
 }

@@ -1,8 +1,9 @@
 package com.inspark.sabeel.auth.infra.controller;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
-import com.inspark.sabeel.auth.domain.service.IdentityProviderService;
+import com.inspark.sabeel.auth.domain.port.input.IdentityProviderUseCases;
 import com.inspark.sabeel.auth.infra.dto.request.UpdateUserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.UserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.response.UserDto;
@@ -28,7 +29,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class IdentityProviderController {
 
-  private final IdentityProviderService identityProviderService;
+  private final IdentityProviderUseCases identityProviderUseCases;
   private final DtoMapper dtoMapper;
 
   /**
@@ -39,14 +40,14 @@ public class IdentityProviderController {
    */
   @GetMapping("/{userId}")
   public ResponseEntity<UserDto> getById(@PathVariable("userId") String userId) {
-    AuthUser user = this.identityProviderService.findById(userId);
+    AuthUser user = this.identityProviderUseCases.findById(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
   @GetMapping("/me")
   public ResponseEntity<UserDto> getMe() {
     Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-    AuthUser user = this.identityProviderService.findById(authentication.getName());
+    AuthUser user = this.identityProviderUseCases.findById(authentication.getName());
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -58,7 +59,7 @@ public class IdentityProviderController {
    */
   @GetMapping("/email/{email}")
   public ResponseEntity<UserDto> getByEmail(@PathVariable("email") String email) {
-    AuthUser user = this.identityProviderService.findByEmail(email);
+    AuthUser user = this.identityProviderUseCases.findByEmail(email);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -70,7 +71,7 @@ public class IdentityProviderController {
    */
   @GetMapping("/username/{username}")
   public ResponseEntity<UserDto> getByUsername(@PathVariable("username") String username) {
-    AuthUser user = this.identityProviderService.findByUsername(username).orElse(null);
+    AuthUser user = this.identityProviderUseCases.findByUsername(username).orElse(null);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -90,7 +91,7 @@ public class IdentityProviderController {
               example = "phoneNumber:54750526")
           @PathVariable("query")
           String query) {
-    List<AuthUser> user = this.identityProviderService.findByCustomAttribute(query);
+    List<AuthUser> user = this.identityProviderUseCases.findByCustomAttribute(query);
     return new ResponseEntity<>(dtoMapper.toUserDtoList(user), HttpStatus.OK);
   }
 
@@ -102,7 +103,7 @@ public class IdentityProviderController {
    */
   @GetMapping("/role/{role}")
   public ResponseEntity<List<UserDto>> getByRole(@PathVariable("role") Role role) {
-    List<AuthUser> users = this.identityProviderService.findByRole(role);
+    List<AuthUser> users = this.identityProviderUseCases.findByRole(role);
     return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
   }
 
@@ -114,7 +115,7 @@ public class IdentityProviderController {
    */
   @GetMapping("/group/{group}")
   public ResponseEntity<List<UserDto>> getByGroup(@PathVariable("group") String group) {
-    List<AuthUser> users = this.identityProviderService.findByGroup(group);
+    List<AuthUser> users = this.identityProviderUseCases.findByGroup(group);
     return new ResponseEntity<>(dtoMapper.toUserDtoList(users), HttpStatus.OK);
   }
 
@@ -127,14 +128,14 @@ public class IdentityProviderController {
   @PostMapping("/create/users")
   public ResponseEntity<UserDto> createUser(@RequestBody @Valid UserRequestDto userRequestDto) {
     AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.identityProviderService.createUser(authUser);
+    authUser = this.identityProviderUseCases.createUser(authUser);
     return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
   }
 
   @PostMapping("/create/admins")
   public ResponseEntity<UserDto> createAdmin(@RequestBody @Valid UserRequestDto userRequestDto) {
     AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.identityProviderService.createAdmin(authUser);
+    authUser = this.identityProviderUseCases.createAdmin(authUser);
     return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
   }
 
@@ -147,7 +148,16 @@ public class IdentityProviderController {
   @PutMapping("/update")
   public ResponseEntity<UserDto> update(@RequestBody @Valid UpdateUserRequestDto userRequestDto) {
     AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
-    authUser = this.identityProviderService.update(authUser);
+    authUser = this.identityProviderUseCases.update(authUser);
+    return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
+  }
+
+  @PutMapping("/me/locale/{locale}")
+  public ResponseEntity<UserDto> updateLocale(@PathVariable Locale locale) {
+    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    AuthUser authUser =
+        this.identityProviderUseCases.updateLocale(
+            authentication.getName(), authentication.getAuthorities(), locale);
     return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
   }
 
@@ -168,7 +178,7 @@ public class IdentityProviderController {
     Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
     Page<AuthUser> users =
-        this.identityProviderService.findAll(List.of(String.valueOf(role)), search, pageable);
+        this.identityProviderUseCases.findAll(List.of(String.valueOf(role)), search, pageable);
     CustomPage<UserDto> userspage = PageMapper.toCustomPage(users.map(dtoMapper::toUserDto));
     return new ResponseEntity<>(userspage, HttpStatus.OK);
   }
@@ -181,7 +191,7 @@ public class IdentityProviderController {
    */
   @PutMapping("/enable/{userId}")
   public ResponseEntity<UserDto> enableUser(@PathVariable String userId) {
-    AuthUser user = this.identityProviderService.enableUser(userId);
+    AuthUser user = this.identityProviderUseCases.enableUser(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -193,14 +203,14 @@ public class IdentityProviderController {
    */
   @PutMapping("/disable/{userId}")
   public ResponseEntity<UserDto> disableUser(@PathVariable String userId) {
-    AuthUser user = this.identityProviderService.disableUser(userId);
+    AuthUser user = this.identityProviderUseCases.disableUser(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
   /** toggle a user's active status. */
   @PutMapping("/toggle/{userId}")
   public ResponseEntity<UserDto> toggleUserStatus(@PathVariable String userId) {
-    AuthUser user = this.identityProviderService.toggleUserStatus(userId);
+    AuthUser user = this.identityProviderUseCases.toggleUserStatus(userId);
     return new ResponseEntity<>(dtoMapper.toUserDto(user), HttpStatus.OK);
   }
 
@@ -211,6 +221,6 @@ public class IdentityProviderController {
    */
   @DeleteMapping
   public void delete(String userId) {
-    identityProviderService.deleteById(userId);
+    identityProviderUseCases.deleteById(userId);
   }
 }

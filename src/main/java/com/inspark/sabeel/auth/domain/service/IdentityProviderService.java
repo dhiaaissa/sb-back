@@ -1,5 +1,6 @@
 package com.inspark.sabeel.auth.domain.service;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.input.IdentityProviderUseCases;
@@ -7,12 +8,14 @@ import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.shared.annotation.DomainService;
 import com.inspark.sabeel.users.domain.port.output.Users;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.GrantedAuthority;
 
 @DomainService
 @Slf4j
@@ -130,5 +133,17 @@ public class IdentityProviderService implements IdentityProviderUseCases {
 
   public AuthUser toggleUserStatus(String userId) {
     return iamUserRepository.toggle(userId);
+  }
+
+  @Override
+  public AuthUser updateLocale(
+      String userId, Collection<? extends GrantedAuthority> authorities, Locale locale) {
+    AuthUser user = iamUserRepository.updateLocale(userId, locale);
+    if (authorities.stream().anyMatch(auth -> auth.getAuthority().equals("ROLE_admin"))) {
+      users.updateAdminLocale(user.getId(), locale);
+    } else {
+      users.updateLocale(user.getId(), locale);
+    }
+    return user;
   }
 }
