@@ -1,6 +1,7 @@
 package com.inspark.sabeel.profilling.infrastructure.entity;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -23,15 +24,24 @@ public class WorkExperienceEntity extends AbstractAuditingEntity {
     @GeneratedValue
     private UUID id;
 
+    @Column(name = "user_id", nullable = false)
     private UUID userId;
 
+    @Column(name = "has_work_experience")
+    private Boolean hasWorkExperience;
 
-    private Boolean has_work_experience;
-    private String work_category;
+    @Column(name = "work_category")
+    private String workCategory;
 
-    private LocalDateTime start_year;
-    private LocalDateTime end_year;
+    @Column(name = "start_year")
+    private LocalDateTime startYear;
 
-    private Boolean has_related_work_training;
-    private String related_work_training;
+    @Column(name = "end_year")
+    private LocalDateTime endYear;
+
+    @Column(name = "has_related_work_training")
+    private Boolean hasRelatedWorkTraining;
+
+    @Column(name = "related_work_training")
+    private String relatedWorkTraining;
 }

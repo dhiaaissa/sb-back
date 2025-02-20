@@ -1,6 +1,7 @@
 package com.inspark.sabeel.profilling.infrastructure.entity;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -23,8 +24,12 @@ public class EducationEntity extends AbstractAuditingEntity {
     @GeneratedValue
     private UUID id;
 
-    private UUID userId; // Store only the user_id
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
-    private String level_of_education;
-    private String type_of_education;
+    @Column(name = "level_of_education")
+    private String levelOfEducation;
+
+    @Column(name = "type_of_education")
+    private String typeOfEducation;
 }

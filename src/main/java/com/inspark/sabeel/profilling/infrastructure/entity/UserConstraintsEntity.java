@@ -1,6 +1,7 @@
 package com.inspark.sabeel.profilling.infrastructure.entity;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -22,9 +23,12 @@ public class UserConstraintsEntity extends AbstractAuditingEntity {
     @GeneratedValue
     private UUID id;
 
-    private UUID userId; // Store only the user_id
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
+    @Column(name = "constraints_type")
+    private String constraintsType;
 
-    private String constraints_type;
-    private String availability_type;
+    @Column(name = "availability_type")
+    private String availabilityType;
 }

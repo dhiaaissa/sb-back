@@ -16,17 +16,17 @@ CREATE TABLE education_entity
 -- Create Training Entity Table
 CREATE TABLE training_entity
 (
-    id                     UUID PRIMARY KEY,
-    user_id                UUID     NOT NULL,
-    has_training           BOOLEAN,
-    training_name          VARCHAR(255),
-    has_desired_formation  BOOLEAN,
-    desired_formation_name VARCHAR(255),
-    created_by             VARCHAR(255),
-    last_modified_by       VARCHAR(255),
-    created_at             TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at             TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    version                SMALLINT NOT NULL,
+    id                    UUID PRIMARY KEY,
+    user_id               UUID     NOT NULL,
+    has_training          BOOLEAN,
+    training_name         VARCHAR(255),
+    has_desired_training  BOOLEAN,
+    desired_training_name VARCHAR(255),
+    created_by            VARCHAR(255),
+    last_modified_by      VARCHAR(255),
+    created_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at            TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    version               SMALLINT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
