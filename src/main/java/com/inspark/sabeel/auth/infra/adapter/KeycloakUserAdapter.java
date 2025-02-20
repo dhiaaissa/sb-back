@@ -301,6 +301,17 @@ public class KeycloakUserAdapter implements IdentityProvider {
     return authMapper.toAuthUser(userRepresentationUpdated);
   }
 
+  @Override
+  public AuthUser updateLocale(String userId, Locale locale) {
+    UserRepresentation userRepresentation =
+        keycloak.realm(realm).users().get(userId).toRepresentation();
+    userRepresentation.singleAttribute("locale", locale.name());
+    keycloak.realm(realm).users().get(userRepresentation.getId()).update(userRepresentation);
+    UserRepresentation userRepresentationUpdated =
+        keycloak.realm(realm).users().get(userRepresentation.getId()).toRepresentation();
+    return authMapper.toAuthUser(userRepresentationUpdated);
+  }
+
   private List<Role> getUserRoles(String userId) {
     List<RoleRepresentation> realmRoles =
         keycloak.realm(realm).users().get(userId).roles().realmLevel().listEffective();

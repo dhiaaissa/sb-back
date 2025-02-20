@@ -1,5 +1,6 @@
 package com.inspark.sabeel.users.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.exception.ConflictException;
 import com.inspark.sabeel.exception.NotFoundException;
@@ -99,5 +100,29 @@ public class UserJpaAdapter implements Users {
       UUID id, User user, NotificationPreference notificationPreference) {
     user.setNotificationPreference(notificationPreference);
     this.update(user);
+  }
+
+  @Override
+  public void updateLocale(String id, Locale locale) {
+    UserEntity userEntity =
+        userRepository
+            .findById(UUID.fromString(id))
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+    userEntity.setLocale(locale);
+    userRepository.save(userEntity);
+  }
+
+  @Override
+  public void updateAdminLocale(String id, Locale locale) {
+    AdminEntity adminEntity =
+        adminRepository
+            .findById(UUID.fromString(id))
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+    adminEntity.setLocale(locale);
+    adminRepository.save(adminEntity);
   }
 }
