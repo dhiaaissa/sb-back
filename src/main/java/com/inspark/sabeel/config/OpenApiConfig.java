@@ -34,28 +34,11 @@ import io.swagger.v3.oas.annotations.servers.Server;
             authorizationCode =
                 @OAuthFlow(
                     authorizationUrl =
-                        "http://localhost:8082/realms/Sabeel/protocol/openid-connect/auth",
-                    tokenUrl = "http://localhost:8082/realms/Sabeel/protocol/openid-connect/token",
+                        "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/auth",
+                    tokenUrl =
+                        "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/token",
                     scopes = {
                       @OAuthScope(name = "openid", description = "OpenID Connect scope"),
                       @OAuthScope(name = "profile", description = "Profile access")
                     })))
 public class OpenApiConfig {}
-// @SecurityScheme(
-//        name = "keycloak",
-//        type = SecuritySchemeType.OAUTH2,
-//        scheme = "bearer",
-//        bearerFormat = "JWT",
-//        in = SecuritySchemeIn.HEADER,
-//        flows =
-//        @OAuthFlows(
-//                implicit =
-//                @OAuthFlow(
-//                        authorizationUrl =
-//
-// "http://localhost:8082/realms/Sabeel/protocol/openid-connect/auth",
-//                        scopes = {
-//                                @OAuthScope(name = "openid", description = "OpenID Connect
-// scope"),
-//                                @OAuthScope(name = "profile", description = "Profile access")
-//                        })))

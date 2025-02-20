@@ -4,6 +4,8 @@ import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IdentityProviderUseCases {
 
@@ -13,7 +15,9 @@ public interface IdentityProviderUseCases {
    * @param authUser The user details to create.
    * @return The created user.
    */
-  AuthUser create(AuthUser authUser);
+  AuthUser createUser(AuthUser authUser);
+
+  AuthUser createAdmin(AuthUser authUser);
 
   /**
    * Updates an existing user record.
@@ -49,17 +53,25 @@ public interface IdentityProviderUseCases {
    * Retrieves all users with specified roles.
    *
    * @param roles The roles to filter users by.
-   * @return A list of users with the specified roles.
+   * @return A Page of users with the specified roles.
    */
-  List<AuthUser> findAll(List<String> roles);
+  Page<AuthUser> findAll(List<String> roles, String search, Pageable pageable);
 
   /**
-   * Toggles a user's active status.
+   * Enables a user's active status.
    *
-   * @param userId The ID of the user to toggle.
-   * @return The user with the toggled status.
+   * @param userId The ID of the user to enable.
+   * @return The user with the enabled status.
    */
-  AuthUser toggleUserStatus(String userId);
+  AuthUser enableUser(String userId);
+
+  /**
+   * Disables a user's active status.
+   *
+   * @param userId The ID of the user to disable.
+   * @return The user with the disabled status.
+   */
+  AuthUser disableUser(String userId);
 
   /**
    * Deletes a user from the system.

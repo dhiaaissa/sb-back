@@ -1,21 +1,30 @@
 package com.inspark.sabeel.users.domain.port.output;
 
+import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
+
 import java.util.Optional;
 import java.util.UUID;
 
 public interface Users {
 
-  Optional<User> findById(UUID id);
+    Optional<User> findById(UUID id);
 
-  Optional<User> findByEmail(String email);
+    void createFromAuthUser(AuthUser user);
 
-  User update(User user);
+    void createAdminFromAuthUser(AuthUser user);
 
-  User updateProfile(UpdateProfileRequest updateProfileRequest);
+    Optional<User> findByEmail(String email);
 
-  void updateNotificationPreference(
-      UUID id, User user, NotificationPreference notificationPreference);
+    void deleteById(UUID id);
+
+    User update(User user);
+
+
+    User updateProfile(UpdateProfileRequest updateProfileRequest);
+
+    void updateNotificationPreference(
+            UUID id, User user, NotificationPreference notificationPreference);
 }

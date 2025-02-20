@@ -16,6 +16,7 @@ import java.util.UUID;
 public class WorkExperience extends AbstractAuditingModel {
 
     private UUID id;
+    private UUID userId; // Store only the user_id
 
     private Boolean has_work_experience;
     private String work_category;

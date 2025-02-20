@@ -1,5 +1,6 @@
 package com.inspark.sabeel.exception;
 
+import jakarta.validation.ConstraintViolationException;
 import java.util.HashMap;
 import java.util.Map;
 import lombok.extern.log4j.Log4j2;
@@ -33,6 +34,29 @@ public class GlobalExceptionHandler {
             error -> {
               String fieldName = ((FieldError) error).getField();
               String errorMessage = error.getDefaultMessage();
+              fieldErrors.put(fieldName, errorMessage);
+            });
+
+    // Wrap the errors map under an "errors" key
+    Map<String, Object> response = new HashMap<>();
+    response.put("message", "Validation failed");
+    response.put("errors", fieldErrors);
+
+    return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+  }
+
+  @ExceptionHandler(ConstraintViolationException.class)
+  public ResponseEntity<Map<String, Object>> handleConstraintExceptions(
+      ConstraintViolationException ex) {
+    log.error("Validation error: {}", ex.getMessage(), ex);
+
+    // Create a map to hold field-specific errors
+    Map<String, String> fieldErrors = new HashMap<>();
+    ex.getConstraintViolations()
+        .forEach(
+            violation -> {
+              String fieldName = violation.getPropertyPath().toString();
+              String errorMessage = violation.getMessage();
               fieldErrors.put(fieldName, errorMessage);
             });
 

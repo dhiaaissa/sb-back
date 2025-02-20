@@ -15,10 +15,15 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.keycloak.admin.client.CreatedResponseUtil;
 import org.keycloak.admin.client.Keycloak;
+import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.representations.idm.GroupRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 /**
@@ -31,12 +36,11 @@ import org.springframework.stereotype.Component;
 public class KeycloakUserAdapter implements IdentityProvider {
 
   private static final String DEFAULT_LOCALE = "ar";
+  private final Keycloak keycloak;
+  private final AuthMapper authMapper;
 
   @Value("${keycloak.realm}")
   public String realm;
-
-  private final Keycloak keycloak;
-  private final AuthMapper authMapper;
 
   @Override
   public Optional<AuthUser> findById(String id) {
@@ -66,33 +70,67 @@ public class KeycloakUserAdapter implements IdentityProvider {
   }
 
   @Override
-  public List<AuthUser> findAll(List<String> roles) {
-    List<UserRepresentation> users = keycloak.realm(realm).users().list();
+  public Page<AuthUser> findAll(List<String> roles, String search, Pageable pageable) {
+
+    RealmResource realmResource = keycloak.realm(realm);
+
+    List<UserRepresentation> users =
+        realmResource.users().search(search, pageable.getPageNumber(), pageable.getPageSize());
     List<AuthUser> authUsers = new ArrayList<>();
     for (UserRepresentation user : users) {
-      List<RoleRepresentation> userRoles =
-          keycloak.realm(realm).users().get(user.getId()).roles().realmLevel().listEffective();
-      List<Role> roleEnums = new ArrayList<>();
-      for (RoleRepresentation roleRepresentation : userRoles) {
-        if (roleRepresentation.getName().equals("default-roles-" + realm)) {
-          Set<RoleRepresentation> defaultRoles =
-              keycloak.realm(realm).rolesById().getRoleComposites(roleRepresentation.getId());
-          for (RoleRepresentation defaultRole : defaultRoles) {
-            roleEnums.add(Role.fromString(defaultRole.getName()).orElse(null));
-          }
-        } else {
-          roleEnums.add(Role.fromString(roleRepresentation.getName()).orElse(null));
-        }
-      }
-      roleEnums = roleEnums.stream().filter(Objects::nonNull).toList();
+      processUserRoles(user, roles, authUsers, realmResource);
+    }
+    sortAuthUsers(authUsers, pageable.getSort());
+    int totalElements = realmResource.users().count();
+    return new PageImpl<>(authUsers, pageable, totalElements);
+  }
 
-      if (!roles.isEmpty()
-          && roleEnums.stream().anyMatch(role -> roles.contains(role.toString()))) {
-        AuthUser mappedUser = mapUser(user);
-        authUsers.add(mappedUser);
+  /** Process user roles and add to the list of auth users if the user has the required roles */
+  private void processUserRoles(
+      UserRepresentation user,
+      List<String> roles,
+      List<AuthUser> authUsers,
+      RealmResource realmResource) {
+    List<RoleRepresentation> userRoles =
+        realmResource.users().get(user.getId()).roles().realmLevel().listEffective();
+    List<Role> roleEnums = new ArrayList<>();
+    for (RoleRepresentation roleRepresentation : userRoles) {
+      if (roleRepresentation.getName().equals("default-roles-" + realm)) {
+        Set<RoleRepresentation> defaultRoles =
+            realmResource.rolesById().getRoleComposites(roleRepresentation.getId());
+        for (RoleRepresentation defaultRole : defaultRoles) {
+          roleEnums.add(Role.fromString(defaultRole.getName()).orElse(null));
+        }
+      } else {
+        roleEnums.add(Role.fromString(roleRepresentation.getName()).orElse(null));
       }
     }
-    return authUsers;
+    roleEnums = roleEnums.stream().filter(Objects::nonNull).toList();
+
+    if (!roles.isEmpty() && roleEnums.stream().anyMatch(role -> roles.contains(role.toString()))) {
+      AuthUser mappedUser = mapUser(user);
+      authUsers.add(mappedUser);
+    }
+  }
+
+  private void sortAuthUsers(List<AuthUser> authUsers, Sort sort) {
+    if (sort.isSorted()) {
+      sort.forEach(
+          order -> {
+            Comparator<AuthUser> comparator;
+            switch (order.getProperty()) {
+              case "email" -> comparator = Comparator.comparing(AuthUser::getEmail);
+              case "firstName" -> comparator = Comparator.comparing(AuthUser::getFirstName);
+              case "lastName" -> comparator = Comparator.comparing(AuthUser::getLastName);
+              case "createdAt" -> comparator = Comparator.comparing(AuthUser::getCreatedAt);
+              default -> comparator = Comparator.comparing(AuthUser::getId);
+            }
+            if (order.getDirection() == Sort.Direction.DESC) {
+              comparator = comparator.reversed();
+            }
+            authUsers.sort(comparator);
+          });
+    }
   }
 
   @Override
@@ -138,7 +176,6 @@ public class KeycloakUserAdapter implements IdentityProvider {
    */
   @Override
   public List<AuthUser> findByRole(Role role) {
-    System.out.println("test");
     List<UserRepresentation> users =
         keycloak.realm(realm).roles().get(role.name()).getUserMembers();
     List<AuthUser> authUsers = new ArrayList<>();
@@ -162,32 +199,56 @@ public class KeycloakUserAdapter implements IdentityProvider {
   }
 
   @Override
-  public AuthUser create(AuthUser authUser) {
+  public AuthUser create(
+      AuthUser authUser,
+      List<Role> roles,
+      List<String> groups,
+      List<String> requiredActions,
+      boolean enabled,
+      boolean emailVerified,
+      boolean sendUpdatePasswordEmail) {
     log.info("Creating user with email: {}", authUser.getEmail());
     try {
+      Locale locale = Locale.ar;
       UserRepresentation userRepresentation = authMapper.toUserRepresentation(authUser);
-      userRepresentation.setEnabled(true);
-      userRepresentation.setEmailVerified(true);
+      userRepresentation.setAttributes(
+          Map.of(
+              "phoneNumber", List.of(authUser.getPhoneNumber()), "locale", List.of(locale.name())));
+      userRepresentation.setEnabled(enabled);
+      userRepresentation.setEmailVerified(emailVerified);
+      userRepresentation.setGroups(groups);
+      userRepresentation.setRequiredActions(requiredActions);
       Response response = keycloak.realm(realm).users().create(userRepresentation);
       String userId = CreatedResponseUtil.getCreatedId(response);
-      userRepresentation = keycloak.realm(realm).users().get(userId).toRepresentation();
-      if (authUser.getRoles() != null) {
-        for (Role roleName : authUser.getRoles()) {
-          RoleRepresentation role =
-              keycloak.realm(realm).roles().get(String.valueOf(roleName)).toRepresentation();
-          keycloak
-              .realm(realm)
-              .users()
-              .get(userId)
-              .roles()
-              .realmLevel()
-              .add(Collections.singletonList(role));
-        }
+      if (roles != null) {
+        roles.forEach(
+            role -> {
+              RoleRepresentation roleRepresentation =
+                  keycloak.realm(realm).roles().get(role.toString()).toRepresentation();
+              keycloak
+                  .realm(realm)
+                  .users()
+                  .get(userId)
+                  .roles()
+                  .realmLevel()
+                  .add(Collections.singletonList(roleRepresentation));
+            });
       }
+      // Add required action to set password
+
+      if (sendUpdatePasswordEmail) {
+        keycloak
+            .realm(realm)
+            .users()
+            .get(userId)
+            .executeActionsEmail(Collections.singletonList("UPDATE_PASSWORD"));
+      }
+
       log.info("User with email: {} created successfully", authUser.getEmail());
-      var createdUser = authMapper.toAuthUser(userRepresentation);
-      createdUser.setRoles(authUser.getRoles());
-      return createdUser;
+
+      return this.findById(userId)
+          .orElseThrow(
+              () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
     } catch (WebApplicationException e) {
       log.error("Error creating user with email: {}", authUser.getEmail(), e);
       throw new ExistsException(ExistsException.ExistsExceptionType.USER_ALREADY_EXISTS);
@@ -208,6 +269,28 @@ public class KeycloakUserAdapter implements IdentityProvider {
   }
 
   @Override
+  public AuthUser enableUser(String userId) {
+    UserRepresentation userRepresentation =
+        keycloak.realm(realm).users().get(userId).toRepresentation();
+    userRepresentation.setEnabled(true);
+    keycloak.realm(realm).users().get(userRepresentation.getId()).update(userRepresentation);
+    UserRepresentation userRepresentationUpdated =
+        keycloak.realm(realm).users().get(userRepresentation.getId()).toRepresentation();
+    return authMapper.toAuthUser(userRepresentationUpdated);
+  }
+
+  @Override
+  public AuthUser disableUser(String userId) {
+    UserRepresentation userRepresentation =
+        keycloak.realm(realm).users().get(userId).toRepresentation();
+    userRepresentation.setEnabled(false);
+    keycloak.realm(realm).users().get(userRepresentation.getId()).update(userRepresentation);
+    UserRepresentation userRepresentationUpdated =
+        keycloak.realm(realm).users().get(userRepresentation.getId()).toRepresentation();
+    return authMapper.toAuthUser(userRepresentationUpdated);
+  }
+
+  @Override
   public AuthUser toggle(String userId) {
     UserRepresentation userRepresentation =
         keycloak.realm(realm).users().get(userId).toRepresentation();
@@ -223,7 +306,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
         keycloak.realm(realm).users().get(userId).roles().realmLevel().listEffective();
     return realmRoles.stream()
         .map(RoleRepresentation::getName)
-        .filter(roleName -> Arrays.asList("admin", "user").contains(roleName))
+        .filter(roleName -> Arrays.asList("admin", "user", "super_admin").contains(roleName))
         .map(Role::valueOf)
         .toList();
   }

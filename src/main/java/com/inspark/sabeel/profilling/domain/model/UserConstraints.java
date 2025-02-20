@@ -14,6 +14,8 @@ import java.util.UUID;
 @Setter
 public class UserConstraints extends AbstractAuditingModel {
     private UUID id;
+    private UUID userId; // Store only the user_id
+
     private String constraints_type;
     private String availability_type;
 }

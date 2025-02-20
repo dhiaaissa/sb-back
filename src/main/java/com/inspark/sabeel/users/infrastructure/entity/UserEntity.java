@@ -1,8 +1,8 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.domain.enums.Gender;
-import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -42,7 +42,7 @@ public class UserEntity extends AbstractAuditingEntity {
     private String phoneNumber;
 
     @Column(name = "secondary_phone_number")
-    private String SecondaryPhoneNumber;
+    private String secondaryPhoneNumber;
 
     @Column(name = "profilePicture")
     private String profilePicture;
@@ -64,6 +64,15 @@ public class UserEntity extends AbstractAuditingEntity {
 
     @Column(name = "address")
     private String address;
+
+    @Column(name = "marital_status")
+    private String maritalStatus;
+
+    @Column(name = "village_name")
+    private String villageName;
+
+    @Column(name = "street_name")
+    private String streetName;
 
     public String getFullName() {
         return capitalize(firstName) + " " + capitalize(lastName);

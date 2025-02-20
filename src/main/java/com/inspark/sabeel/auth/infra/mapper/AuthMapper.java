@@ -2,13 +2,12 @@ package com.inspark.sabeel.auth.infra.mapper;
 
 import com.inspark.sabeel.auth.domain.model.AccessToken;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
+import java.time.Instant;
 import org.keycloak.representations.AccessTokenResponse;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
-
-import java.time.Instant;
 
 @Mapper(componentModel = "spring")
 public abstract class AuthMapper {

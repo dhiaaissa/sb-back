@@ -15,6 +15,8 @@ import java.util.UUID;
 public class Training extends AbstractAuditingModel {
 
     private UUID id;
+    private UUID userId; // Store only the user_id
+
     private Boolean has_training;
     private String training_name;
     private Boolean has_desired_training;

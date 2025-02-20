@@ -38,13 +38,13 @@ public interface UserProfileMapper {
     WorkExperience toWorkExperience(WorkExperienceEntity workExperienceEntity);
 
     // Additional mappings for request and response DTOs
-    Education toEducation(EducationRequestDTO educationRequestDTO);
+    Education toEducation(EducationRequestDTO educationRequestDTO, UUID userId);
 
-    Training toTraining(TrainingRequestDTO trainingRequestDTO);
+    Training toTraining(TrainingRequestDTO trainingRequestDTO, UUID userId);
 
-    UserConstraints toUserConstraints(UserConstraintsRequestDTO userConstraintsRequestDTO);
+    UserConstraints toUserConstraints(UserConstraintsRequestDTO userConstraintsRequestDTO, UUID userId);
 
-    WorkExperience toWorkExperience(WorkExperienceRequestDTO workExperienceRequestDTO);
+    WorkExperience toWorkExperience(WorkExperienceRequestDTO workExperienceRequestDTO, UUID userId);
 
     EducationResponseDTO toEducationResponseDTO(Education education);
 

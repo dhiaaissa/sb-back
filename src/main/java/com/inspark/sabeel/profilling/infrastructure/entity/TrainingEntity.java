@@ -8,12 +8,14 @@ import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
 @Setter
 @Getter
 @RequiredArgsConstructor
+@Transactional
 
 
 @Entity
@@ -21,6 +23,9 @@ public class TrainingEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
+
+    private UUID userId; // Store only the user_id
+
 
     private Boolean has_training;
     private String training_name;

@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -15,11 +16,16 @@ import java.util.UUID;
 @Getter
 @RequiredArgsConstructor
 
+@Transactional
 @Entity
 public class UserConstraintsEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
+
+    private UUID userId; // Store only the user_id
+
+
     private String constraints_type;
     private String availability_type;
 }

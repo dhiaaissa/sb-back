@@ -100,6 +100,19 @@ application:
 
 
 
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /docs
+    operationsSorter: method
+    display-request-duration: true
+    oauth:
+      client-id: ${KEYCLOAK_CLIENT_ID}
+      client-secret: ${KEYCLOAK_CLIENT_SECRET}
+      scopes: openid profile
+  default-produces-media-type: application/json
+
 server:
   port: 8081
 

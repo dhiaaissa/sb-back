@@ -1,8 +1,8 @@
 package com.inspark.sabeel.users.domain.model;
 
+import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.shared.AbstractAuditingModel;
 import com.inspark.sabeel.users.domain.enums.Gender;
-import com.inspark.sabeel.users.domain.enums.Locale;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,15 +30,16 @@ public class User extends AbstractAuditingModel {
     private String profilePicture;
     private Locale locale;
     private Gender gender;
-    private String country;
-    private String city;
-    private String region;
     private String address;
     private LocalDate dateOfBirth;
     private NotificationPreference notificationPreference;
 
+    private String maritalStatus; // Marital status (married, single, divorced)
+    private String villageName;
+    private String streetName;
+
+
     public String getFullName() {
         return capitalize(firstName) + " " + capitalize(lastName);
     }
-
 }
