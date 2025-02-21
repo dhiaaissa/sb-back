@@ -13,26 +13,28 @@ CREATE TABLE notifications
     CONSTRAINT pk_notifications PRIMARY KEY (id)
 );
 
-CREATE TABLE users
-(
-    id                      UUID         NOT NULL,
-    created_by              VARCHAR(255),
-    last_modified_by        VARCHAR(255),
-    created_at              TIMESTAMP WITHOUT TIME ZONE,
-    updated_at              TIMESTAMP WITHOUT TIME ZONE,
-    version                 SMALLINT     NOT NULL,
-    first_name              VARCHAR(255) NOT NULL,
-    last_name               VARCHAR(255) NOT NULL,
-    email                   VARCHAR(255) NOT NULL,
-    profile_picture         VARCHAR(255),
-    locale                  VARCHAR(255),
-    gender                  VARCHAR(255),
-    notification_preference VARCHAR(255),
-    date_of_birth           date,
-    address                 VARCHAR(255),
-    phone_number            VARCHAR,
-    secondary_phone_number  VARCHAR,
-    CONSTRAINT pk_users PRIMARY KEY (id)
+-- Create Users Table
+CREATE TABLE users (
+                       id UUID PRIMARY KEY,
+                       created_by VARCHAR(255),
+                       last_modified_by VARCHAR(255),
+                       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                       version SMALLINT NOT NULL,
+                       first_name VARCHAR(255) NOT NULL,
+                       last_name VARCHAR(255) NOT NULL,
+                       email VARCHAR(255) NOT NULL UNIQUE,
+                       profile_picture VARCHAR(255),
+                       locale VARCHAR(50),
+                       gender VARCHAR(50),
+                       notification_preference VARCHAR(50),
+                       date_of_birth DATE,
+                       address VARCHAR(255),
+                       phone_number VARCHAR(255),
+                       secondary_phone_number VARCHAR(255),
+                       village_name VARCHAR(255),
+                       street_name VARCHAR(255),
+                       marital_status VARCHAR(50)
 );
 
 
