@@ -18,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -30,21 +31,21 @@ public class UserProfileJPAAdapter implements UserProfileRepositoryPort {
     private final UserProfileMapper userProfileMapper;
 
     @Override
-    public Education saveEducation(List<Education> education) {
+    public List<Education> saveEducation(List<Education> education) {
         List<EducationEntity> educationEntities = education.stream()
                 .map(userProfileMapper::toEducationEntity)
                 .collect(Collectors.toList());
         educationRepository.saveAll(educationEntities);
-        return null;
+        return education;
     }
 
     @Override
-    public Training saveTraining(List<Training> training) {
+    public List<Training> saveTraining(List<Training> training) {
         List<TrainingEntity> trainingEntities = training.stream()
                 .map(userProfileMapper::toTrainingEntity)
                 .collect(Collectors.toList());
         trainingRepository.saveAll(trainingEntities);
-        return null;
+        return training;
     }
 
     @Override
@@ -55,10 +56,41 @@ public class UserProfileJPAAdapter implements UserProfileRepositoryPort {
     }
 
     @Override
-    public WorkExperience saveWorkExperience(List<WorkExperience> workExperiences) {
+    public List<WorkExperience> saveWorkExperience(List<WorkExperience> workExperiences) {
         List<WorkExperienceEntity> workExperienceEntities = workExperiences.stream()
-                .map(userProfileMapper::toWorkExperienceEntity).toList();
+                .map(userProfileMapper::toWorkExperienceEntity)
+                .collect(Collectors.toList());
         workExperienceRepository.saveAll(workExperienceEntities);
-        return null;
+        return workExperiences;
+    }
+
+    @Override
+    public List<Education> getEducationsByUserId(UUID userId) {
+        List<EducationEntity> educationEntities = educationRepository.findByUserId(userId);
+        return educationEntities.stream()
+                .map(userProfileMapper::toEducation)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<Training> getTrainingsByUserId(UUID userId) {
+        List<TrainingEntity> trainingEntities = trainingRepository.findByUserId(userId);
+        return trainingEntities.stream()
+                .map(userProfileMapper::toTraining)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public UserConstraints getUserConstraintsByUserId(UUID userId) {
+        UserConstraintsEntity userConstraintsEntity = userConstraintsRepository.findByUserId(userId);
+        return userProfileMapper.toUserConstraints(userConstraintsEntity);
+    }
+
+    @Override
+    public List<WorkExperience> getWorkExperiencesByUserId(UUID userId) {
+        List<WorkExperienceEntity> workExperienceEntities = workExperienceRepository.findByUserId(userId);
+        return workExperienceEntities.stream()
+                .map(userProfileMapper::toWorkExperience)
+                .collect(Collectors.toList());
     }
 }
