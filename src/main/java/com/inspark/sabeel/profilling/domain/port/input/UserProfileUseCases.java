@@ -17,4 +17,12 @@ public interface UserProfileUseCases {
     UserConstraints saveUserConstraints(UserConstraints userConstraints, UUID userId);
 
     List<WorkExperience> saveWorkExperiences(List<WorkExperience> workExperiences, UUID userId);
+
+    List<Education> modifyEducations(List<Education> educations, UUID userId);
+
+    List<Training> modifyTrainings(List<Training> trainings, UUID userId);
+
+    UserConstraints modifyUserConstraints(UserConstraints userConstraints, UUID userId);
+
+    List<WorkExperience> modifyWorkExperiences(List<WorkExperience> workExperiences, UUID userId);
 }
