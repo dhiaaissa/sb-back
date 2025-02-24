@@ -7,9 +7,9 @@
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
   "refreshTokenMaxReuse": 0,
-  "accessTokenLifespan": 18000,
+  "accessTokenLifespan": 1800,
   "accessTokenLifespanForImplicitFlow": 900,
-  "ssoSessionIdleTimeout": 108000,
+  "ssoSessionIdleTimeout": 86400,
   "ssoSessionMaxLifespan": 36000,
   "ssoSessionIdleTimeoutRememberMe": 0,
   "ssoSessionMaxLifespanRememberMe": 0,
@@ -1769,7 +1769,8 @@
   "emailTheme": "sabeel-theme",
   "eventsEnabled": false,
   "eventsListeners": [
-    "external-db-sync"
+    "external-db-sync",
+    "last-login-time"
   ],
   "enabledEventTypes": [
     "SEND_RESET_PASSWORD",
@@ -2603,6 +2604,7 @@
           "userSetupAllowed": false
         },
         {
+          "authenticatorConfig": "first broker login after pin validation User creation or linking config",
           "authenticator": "pincode-verification-authenticator",
           "authenticatorFlow": false,
           "requirement": "REQUIRED",
@@ -2968,6 +2970,14 @@
       "alias": "create unique user config",
       "config": {
         "require.password.update.after.registration": "false"
+      }
+    },
+    {
+      "id": "df8a55b8-67a7-475a-94b2-3051d03b3915",
+      "alias": "first broker login after pin validation User creation or linking config",
+      "config": {
+        "clientsRequiringPinVerification": "sabeel-web-app",
+        "externalApiUrl": "YOUR_EXTERNAL_API_ENDPOINT"
       }
     },
     {
