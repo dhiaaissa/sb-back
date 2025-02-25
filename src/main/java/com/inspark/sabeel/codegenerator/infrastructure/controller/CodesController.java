@@ -2,6 +2,7 @@ package com.inspark.sabeel.codegenerator.infrastructure.controller;
 
 import com.inspark.sabeel.codegenerator.domain.model.Code;
 import com.inspark.sabeel.codegenerator.domain.port.input.CodeUseCase;
+import com.inspark.sabeel.codegenerator.infrastructure.dto.request.ExtendCodeRequest;
 import com.inspark.sabeel.codegenerator.infrastructure.dto.request.GenerateRequest;
 import com.inspark.sabeel.codegenerator.infrastructure.dto.response.CodeResponse;
 import com.inspark.sabeel.codegenerator.infrastructure.mapper.CodeMapper;
@@ -35,6 +36,14 @@ public class CodesController {
     Page<Code> codes = codeuseCases.findAll(pageable);
     Page<CodeResponse> response = codes.map(codeMapper::toDTO);
     return ResponseEntity.ok(PageMapper.toCustomPage(response));
+  }
+
+  @GetMapping("/user/{userId}")
+  public ResponseEntity<List<CodeResponse>> getUserCodes(@PathVariable UUID userId) {
+    List<Code> codes = codeuseCases.findCodesByUserId(userId);
+    List<CodeResponse> response =
+        codes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/stats")
@@ -72,5 +81,12 @@ public class CodesController {
   public ResponseEntity<CodeResponse> link(@PathVariable String code, @PathVariable UUID userId) {
     Code linkedCode = codeuseCases.linkCode(code, userId);
     return ResponseEntity.ok(this.codeMapper.toDTO(linkedCode));
+  }
+
+  @PostMapping("/extend")
+  public ResponseEntity<CodeResponse> extend(@RequestBody @Valid ExtendCodeRequest request) {
+    Code extendedCode =
+        codeuseCases.extendCodeDuration(request.codeId(), request.validityPeriodInMonths());
+    return ResponseEntity.ok(this.codeMapper.toDTO(extendedCode));
   }
 }

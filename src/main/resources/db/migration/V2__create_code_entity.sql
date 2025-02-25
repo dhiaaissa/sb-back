@@ -1,4 +1,4 @@
-CREATE TABLE codes
+CREATE TABLE IF NOT EXISTS codes
 (
     id                        uuid PRIMARY KEY,
     code                      VARCHAR(255) NOT NULL,
@@ -15,4 +15,4 @@ CREATE TABLE codes
     version                   SMALLINT     NOT NULL
 );
 
-CREATE UNIQUE INDEX uc_codes_on_code ON codes (code);
+CREATE UNIQUE INDEX IF NOT EXISTS uc_codes_on_code ON codes (code);

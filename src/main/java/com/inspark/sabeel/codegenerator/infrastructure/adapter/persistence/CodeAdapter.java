@@ -55,7 +55,7 @@ public class CodeAdapter implements Codes {
 
   @Override
   public List<Code> findCodesByUserId(UUID userId) {
-    return codeRepository.findByUserId(userId);
+    return codeRepository.findByUserId(userId).stream().map(this.codeMapper::toModel).toList();
   }
 
   @Override

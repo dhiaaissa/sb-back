@@ -123,6 +123,11 @@ public class CodeService implements CodeUseCase {
   }
 
   @Override
+  public List<Code> findCodesByUserId(UUID userId) {
+    return codes.findCodesByUserId(userId);
+  }
+
+  @Override
   public Code linkCode(String code, UUID userId) {
     Code foundCode = verifyCode(code);
 
@@ -146,6 +151,7 @@ public class CodeService implements CodeUseCase {
                         NotFoundException.NotFoundExceptionType.USER_NOT_FOUND, userId));
     foundCode.setUserId(user.getId());
     foundCode.setStatus(PinCodeStatus.USED);
+    foundCode.setActivatedAt(LocalDateTime.now());
     foundCode.setExpirationDate(
         LocalDateTime.now().plusMonths(foundCode.getValidityPeriodInMonths()));
     return codes.save(foundCode);
@@ -154,6 +160,14 @@ public class CodeService implements CodeUseCase {
   @Override
   public Map<String, Object> getQrCodesStats() {
     return codes.getQrCodesStats();
+  }
+
+  @Override
+  public Code extendCodeDuration(UUID codeId, Short periodInMonths) {
+    Code code = findById(codeId);
+    code.setExpirationDate(code.getExpirationDate().plusMonths(periodInMonths));
+    code.setValidityPeriodInMonths((short) (code.getValidityPeriodInMonths() + periodInMonths));
+    return codes.save(code);
   }
 
   @Override
