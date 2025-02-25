@@ -42,6 +42,9 @@ public class KeycloakUserAdapter implements IdentityProvider {
   @Value("${keycloak.realm}")
   public String realm;
 
+  @Value("${application.frontend.url}")
+  public String frontendUrl;
+
   @Override
   public Optional<AuthUser> findById(String id) {
     UserRepresentation userRepresentation =
@@ -216,6 +219,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
               "phoneNumber", List.of(authUser.getPhoneNumber()), "locale", List.of(locale.name())));
       userRepresentation.setEnabled(enabled);
       userRepresentation.setEmailVerified(emailVerified);
+      userRepresentation.setUsername(authUser.getUsername());
       userRepresentation.setGroups(groups);
       userRepresentation.setRequiredActions(requiredActions);
       Response response = keycloak.realm(realm).users().create(userRepresentation);
@@ -241,7 +245,8 @@ public class KeycloakUserAdapter implements IdentityProvider {
             .realm(realm)
             .users()
             .get(userId)
-            .executeActionsEmail(Collections.singletonList("UPDATE_PASSWORD"));
+            .executeActionsEmail(
+                "sabeel-web-app", frontendUrl, Collections.singletonList("UPDATE_PASSWORD"));
       }
 
       log.info("User with email: {} created successfully", authUser.getEmail());

@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS users
     first_name              VARCHAR(255) NOT NULL,
     last_name               VARCHAR(255) NOT NULL,
     email                   VARCHAR(255) NOT NULL UNIQUE,
+    username                VARCHAR(255) NOT NULL UNIQUE,
     profile_picture         VARCHAR(255),
     locale                  VARCHAR(50),
     gender                  VARCHAR(50),

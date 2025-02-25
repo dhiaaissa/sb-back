@@ -15,6 +15,7 @@ public class AuthUser {
   private String firstName;
   private String lastName;
   private String fullName;
+  private String username;
   private String email;
   private List<Role> roles;
   private String password;
