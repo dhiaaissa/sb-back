@@ -47,6 +47,7 @@ public class CreateDefaultUsers {
     String adminEmail = "admin@sabeel.com";
     String adminFirstName = "Admin";
     String adminLastName = "Admin";
+    String adminUsername = "admin";
 
     if (!keycloak.realm(realm).users().searchByEmail(adminEmail, true).isEmpty()) {
       log.info("Admin user already exists");
@@ -56,6 +57,7 @@ public class CreateDefaultUsers {
         adminRepresentation.setEmail(adminEmail);
         adminRepresentation.setFirstName(adminFirstName);
         adminRepresentation.setLastName(adminLastName);
+        adminRepresentation.setUsername(adminUsername);
         adminRepresentation.setEnabled(true);
         adminRepresentation.setEmailVerified(true);
         adminRepresentation.setAttributes(
@@ -80,6 +82,7 @@ public class CreateDefaultUsers {
             AdminEntity.builder()
                 .id(UUID.fromString(adminUserId))
                 .email(adminEmail)
+                .username(adminUsername)
                 .firstName(adminFirstName)
                 .lastName(adminLastName)
                 .locale(locale)
@@ -98,6 +101,7 @@ public class CreateDefaultUsers {
     String userEmail = "user@sabeel.com";
     String userFirstName = "User";
     String userLastName = "User";
+    String username = "user";
 
     if (!keycloak.realm(realm).users().searchByEmail(userEmail, true).isEmpty()) {
       log.info("User already exists");
@@ -105,6 +109,7 @@ public class CreateDefaultUsers {
       try {
         UserRepresentation userRepresentation = new UserRepresentation();
         userRepresentation.setEmail(userEmail);
+        userRepresentation.setUsername(username);
         userRepresentation.setFirstName(userFirstName);
         userRepresentation.setLastName(userLastName);
         userRepresentation.setEnabled(true);
@@ -129,6 +134,7 @@ public class CreateDefaultUsers {
                 .id(UUID.fromString(userId))
                 .email(userEmail)
                 .firstName(userFirstName)
+                .username(username)
                 .lastName(userLastName)
                 .locale(locale)
                 .phoneNumber(userPhoneNumber)

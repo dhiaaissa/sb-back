@@ -11,6 +11,7 @@ public record UserDto(
     String firstName,
     String lastName,
     String fullName,
+    String username,
     List<Role> roles,
     Locale locale,
     String phoneNumber,

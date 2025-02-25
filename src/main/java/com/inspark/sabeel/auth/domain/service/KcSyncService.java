@@ -47,6 +47,7 @@ public class KcSyncService {
               .email(request.email())
               .firstName(request.firstName())
               .lastName(request.lastName())
+              .username(request.username())
               .locale(DEFAULT_LOCALE)
               .phoneNumber(request.phoneNumber())
               .profilePicture(request.profilePicture())

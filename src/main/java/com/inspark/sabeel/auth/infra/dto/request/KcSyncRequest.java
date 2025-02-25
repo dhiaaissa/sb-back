@@ -5,7 +5,7 @@ import jakarta.annotation.Nullable;
 
 public record KcSyncRequest(
     String id,
-    String userName,
+    String username,
     String email,
     String firstName,
     String lastName,
