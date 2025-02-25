@@ -1,7 +1,6 @@
 package com.inspark.sabeel.codegenerator.infrastructure.repository;
 
 import com.inspark.sabeel.codegenerator.domain.enums.PinCodeStatus;
-import com.inspark.sabeel.codegenerator.domain.model.Code;
 import com.inspark.sabeel.codegenerator.infrastructure.entity.CodeEntity;
 import java.util.List;
 import java.util.Optional;
@@ -17,5 +16,5 @@ public interface CodeRepository extends JpaRepository<CodeEntity, UUID> {
   @Query("SELECT COUNT(c) FROM CodeEntity c WHERE c.status = :status")
   Integer countByStatus(PinCodeStatus status);
 
-  List<Code> findByUserId(UUID userId);
+  List<CodeEntity> findByUserId(UUID userId);
 }

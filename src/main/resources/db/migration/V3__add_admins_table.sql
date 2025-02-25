@@ -1,4 +1,4 @@
-CREATE TABLE admins
+CREATE TABLE IF NOT EXISTS admins
 (
     id                      UUID         NOT NULL,
     first_name              VARCHAR(255) NOT NULL,
