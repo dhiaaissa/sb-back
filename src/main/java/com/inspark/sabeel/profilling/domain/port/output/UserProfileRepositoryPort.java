@@ -6,13 +6,22 @@ import com.inspark.sabeel.profilling.domain.model.UserConstraints;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface UserProfileRepositoryPort {
-    Education saveEducation(List<Education> education);
+    List<Education> saveEducation(List<Education> education);
 
-    Training saveTraining(List<Training> training);
+    List<Training> saveTraining(List<Training> training);
 
     UserConstraints saveUserConstraint(UserConstraints userConstraint);
 
-    WorkExperience saveWorkExperience(List<WorkExperience> workExperience);
+    List<WorkExperience> saveWorkExperience(List<WorkExperience> workExperience);
+
+    List<Education> getEducationsByUserId(UUID userId);
+
+    List<Training> getTrainingsByUserId(UUID userId);
+
+    UserConstraints getUserConstraintsByUserId(UUID userId);
+
+    List<WorkExperience> getWorkExperiencesByUserId(UUID userId);
 }
