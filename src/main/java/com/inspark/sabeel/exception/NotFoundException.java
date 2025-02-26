@@ -60,6 +60,18 @@ public class NotFoundException extends ApplicationException {
         "error.server.not-found.article.title",
         "error.server.not-found.article.msg",
         "Article not found : {0}"),
+    EDUCATION_NOT_FOUND(
+            "error.server.not-found.education.title",
+            "error.server.not-found.education.msg",
+            "Education not found : {0}"),
+    TRAINING_NOT_FOUND(
+            "error.server.not-found.training.title",
+            "error.server.not-found.training.msg",
+            "Training not found : {0}"),
+    WORK_EXPERIENCE_NOT_FOUND(
+            "error.server.not-found.work-experience.title",
+            "error.server.not-found.work-experience.msg",
+            "Work Experience not found : {0}"),
     QR_CODE_NOT_FOUND(
         "error.server.not-found.qr-code.title",
         "error.server.not-found.qr-code.msg",

@@ -5,20 +5,21 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
 @Setter
 @Getter
-
 @RequiredArgsConstructor
 @Transactional
-
 @Entity
+@SuperBuilder
 public class EducationEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue

@@ -18,7 +18,7 @@ import java.util.UUID;
 
 @Transactional
 @Entity
-public class UserConstraintsEntity extends AbstractAuditingEntity {
+public class UserConstraintEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue
     private UUID id;
