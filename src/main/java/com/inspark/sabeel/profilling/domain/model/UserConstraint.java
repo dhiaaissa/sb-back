@@ -12,7 +12,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Getter
 @Setter
-public class UserConstraints extends AbstractAuditingModel {
+public class UserConstraint extends AbstractAuditingModel {
     private UUID id;
     private UUID userId;
 

@@ -2,7 +2,7 @@ package com.inspark.sabeel.profilling.infrastructure.mapper;
 
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.Training;
-import com.inspark.sabeel.profilling.domain.model.UserConstraints;
+import com.inspark.sabeel.profilling.domain.model.UserConstraint;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.EducationRequestDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.TrainingRequestDTO;
@@ -11,12 +11,14 @@ import com.inspark.sabeel.profilling.infrastructure.dto.request.WorkExperienceRe
 import com.inspark.sabeel.profilling.infrastructure.dto.response.*;
 import com.inspark.sabeel.profilling.infrastructure.entity.EducationEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.TrainingEntity;
-import com.inspark.sabeel.profilling.infrastructure.entity.UserConstraintsEntity;
+import com.inspark.sabeel.profilling.infrastructure.entity.UserConstraintEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.WorkExperienceEntity;
-import org.mapstruct.Mapper;
-
 import java.util.List;
 import java.util.UUID;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface UserProfileMapper {
@@ -24,7 +26,7 @@ public interface UserProfileMapper {
 
     TrainingEntity toTrainingEntity(Training training);
 
-    UserConstraintsEntity toUserConstraintsEntity(UserConstraints userConstraints);
+    UserConstraintEntity toUserConstraintEntity(UserConstraint userConstraint);
 
     WorkExperienceEntity toWorkExperienceEntity(WorkExperience workExperience);
 
@@ -33,7 +35,7 @@ public interface UserProfileMapper {
 
     Training toTraining(TrainingEntity trainingEntity);
 
-    UserConstraints toUserConstraints(UserConstraintsEntity userConstraintsEntity);
+    UserConstraint toUserConstraint(UserConstraintEntity userConstraintEntity);
 
     WorkExperience toWorkExperience(WorkExperienceEntity workExperienceEntity);
 
@@ -42,7 +44,7 @@ public interface UserProfileMapper {
 
     Training toTraining(TrainingRequestDTO trainingRequestDTO, UUID userId);
 
-    UserConstraints toUserConstraints(UserConstraintsRequestDTO userConstraintsRequestDTO, UUID userId);
+    UserConstraint toUserConstraint(UserConstraintsRequestDTO userConstraintsRequestDTO, UUID userId);
 
     WorkExperience toWorkExperience(WorkExperienceRequestDTO workExperienceRequestDTO, UUID userId);
 
@@ -50,7 +52,7 @@ public interface UserProfileMapper {
 
     TrainingResponseDTO toTrainingResponseDTO(Training training);
 
-    UserConstraintsResponseDTO toUserConstraintsResponseDTO(UserConstraints userConstraints);
+    UserConstraintsResponseDTO toUserConstraintResponseDTO(UserConstraint userConstraint);
 
     WorkExperienceResponseDTO toWorkExperienceResponseDTO(WorkExperience workExperience);
 
@@ -58,7 +60,25 @@ public interface UserProfileMapper {
             UUID userId,
             List<Education> educations,
             List<Training> trainings,
-            UserConstraints userConstraints,
+            UserConstraint userConstraint,
             List<WorkExperience> workExperiences
     );
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  EducationEntity partialUpdateEducation(
+      EducationEntity education, @MappingTarget EducationEntity educationEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  WorkExperienceEntity partialUpdateWorkExperience(
+      WorkExperienceEntity workExperience,
+      @MappingTarget WorkExperienceEntity workExperienceEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  TrainingEntity partialUpdateTraining(
+      TrainingEntity training, @MappingTarget TrainingEntity trainingEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  UserConstraintEntity partialUpdateUserConstraint(
+      UserConstraintEntity userConstraint,
+      @MappingTarget UserConstraintEntity userConstraintEntity);
 }
