@@ -22,7 +22,7 @@ public class CodeEntity extends AbstractAuditingEntity {
   @GeneratedValue(strategy = GenerationType.AUTO)
   private UUID id;
 
-  @Column(nullable = false, unique = true)
+  @Column(name = "code", nullable = false, unique = true)
   private String code;
 
   private LocalDateTime expirationDate;

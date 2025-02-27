@@ -55,11 +55,11 @@ public class NotFoundException extends ApplicationException {
         "error.server.not-found.token.title",
         "error.server.not-found.token.msg",
         "Token not found : {0}"),
+    PSYCHOLOGIST_NOT_FOUND(
+        "error.server.not-found.psychologist.title",
+        "error.server.not-found.psychologist.msg",
+        "Psychologist not found : {0}"),
 
-    ARTICLE_NOT_FOUND(
-        "error.server.not-found.article.title",
-        "error.server.not-found.article.msg",
-        "Article not found : {0}"),
     QR_CODE_NOT_FOUND(
         "error.server.not-found.qr-code.title",
         "error.server.not-found.qr-code.msg",

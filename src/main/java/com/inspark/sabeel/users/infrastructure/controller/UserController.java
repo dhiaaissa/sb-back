@@ -1,5 +1,8 @@
 package com.inspark.sabeel.users.infrastructure.controller;
 
+import static com.inspark.sabeel.utils.AuthUtils.getCurrentAuthenticatedUserId;
+import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
+
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
@@ -11,19 +14,15 @@ import com.inspark.sabeel.users.infrastructure.mapper.UserMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.UUID;
-
-import static com.inspark.sabeel.utils.AuthUtils.getCurrentAuthenticatedUserId;
-import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
-
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/v1/users")
 @Tag(
         name = "Users",
         description =
