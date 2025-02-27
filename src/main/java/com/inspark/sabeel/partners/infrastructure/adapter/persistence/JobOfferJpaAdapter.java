@@ -1,0 +1,57 @@
+package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
+
+import com.inspark.sabeel.partners.domain.model.JobOffer;
+import com.inspark.sabeel.partners.domain.port.output.JobOffers;
+import com.inspark.sabeel.partners.infrastructure.adapter.specification.JobOfferSpecification;
+import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
+import com.inspark.sabeel.partners.infrastructure.mapper.JobOfferMapper;
+import com.inspark.sabeel.partners.infrastructure.repository.JobOfferRepository;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class JobOfferJpaAdapter implements JobOffers {
+  private final JobOfferRepository jobOfferRepository;
+  private final JobOfferMapper jobOfferMapper;
+
+  @Override
+  public JobOffer create(JobOffer jobOffer) {
+    JobOfferEntity jobOfferEntity = jobOfferMapper.toEntity(jobOffer);
+    JobOfferEntity savedEntity = jobOfferRepository.save(jobOfferEntity);
+    return jobOfferMapper.toModel(savedEntity);
+  }
+
+  @Override
+  public JobOffer update(JobOffer jobOffer) {
+    JobOfferEntity jobOfferEntity = jobOfferRepository.save(jobOfferMapper.toEntity(jobOffer));
+    return jobOfferMapper.toModel(jobOfferEntity);
+  }
+
+  @Override
+  public Optional<JobOffer> findById(UUID id) {
+    return jobOfferRepository.findById(id).map(jobOfferMapper::toModel);
+  }
+
+  @Override
+  public List<JobOffer> findAll() {
+    return this.jobOfferRepository.findAll().stream().map(jobOfferMapper::toModel).toList();
+  }
+
+  @Override
+  public Page<JobOffer> findAllPaginated(String search, Pageable pageable) {
+    Specification<JobOfferEntity> spec = JobOfferSpecification.search(search);
+    return jobOfferRepository.findAll(spec, pageable).map(jobOfferMapper::toModel);
+  }
+
+  @Override
+  public void deleteById(UUID id) {
+    jobOfferRepository.deleteById(id);
+  }
+}

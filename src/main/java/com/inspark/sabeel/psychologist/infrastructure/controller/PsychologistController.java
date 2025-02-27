@@ -35,7 +35,7 @@ public class PsychologistController {
   }
 
   @GetMapping("/page")
-  public ResponseEntity<CustomPage<PsychologistDto>> findAllPageable(
+  public ResponseEntity<CustomPage<PsychologistDto>> findAllPaginated(
       @RequestParam(defaultValue = "10") int size,
       @RequestParam(defaultValue = "") String search,
       @RequestParam(defaultValue = "0") int page,

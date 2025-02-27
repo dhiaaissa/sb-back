@@ -12,6 +12,5 @@ CREATE TABLE psychologists
     last_modified_by VARCHAR(255),
     created_at       TIMESTAMP WITHOUT TIME ZONE,
     updated_at       TIMESTAMP WITHOUT TIME ZONE,
-    activated_at     TIMESTAMP WITHOUT TIME ZONE,
     version          SMALLINT     NOT NULL
 );
