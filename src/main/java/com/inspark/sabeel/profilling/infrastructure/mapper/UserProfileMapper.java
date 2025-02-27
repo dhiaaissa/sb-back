@@ -1,8 +1,8 @@
 package com.inspark.sabeel.profilling.infrastructure.mapper;
 
 import com.inspark.sabeel.profilling.domain.model.Education;
-import com.inspark.sabeel.profilling.domain.model.Training;
 import com.inspark.sabeel.profilling.domain.model.UserConstraint;
+import com.inspark.sabeel.profilling.domain.model.UserTraining;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.EducationRequestDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.request.TrainingRequestDTO;
@@ -10,8 +10,8 @@ import com.inspark.sabeel.profilling.infrastructure.dto.request.UserConstraintsR
 import com.inspark.sabeel.profilling.infrastructure.dto.request.WorkExperienceRequestDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.response.*;
 import com.inspark.sabeel.profilling.infrastructure.entity.EducationEntity;
-import com.inspark.sabeel.profilling.infrastructure.entity.TrainingEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.UserConstraintEntity;
+import com.inspark.sabeel.profilling.infrastructure.entity.UserTrainingEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.WorkExperienceEntity;
 import java.util.List;
 import java.util.UUID;
@@ -22,47 +22,46 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface UserProfileMapper {
-    EducationEntity toEducationEntity(Education education);
+  EducationEntity toEducationEntity(Education education);
 
-    TrainingEntity toTrainingEntity(Training training);
+  UserTrainingEntity toTrainingEntity(UserTraining userTraining);
 
-    UserConstraintEntity toUserConstraintEntity(UserConstraint userConstraint);
+  UserConstraintEntity toUserConstraintEntity(UserConstraint userConstraint);
 
-    WorkExperienceEntity toWorkExperienceEntity(WorkExperience workExperience);
+  WorkExperienceEntity toWorkExperienceEntity(WorkExperience workExperience);
 
-    // Add reverse mappings if needed
-    Education toEducation(EducationEntity educationEntity);
+  // Add reverse mappings if needed
+  Education toEducation(EducationEntity educationEntity);
 
-    Training toTraining(TrainingEntity trainingEntity);
+  UserTraining toTraining(UserTrainingEntity userTrainingEntity);
 
-    UserConstraint toUserConstraint(UserConstraintEntity userConstraintEntity);
+  UserConstraint toUserConstraint(UserConstraintEntity userConstraintEntity);
 
-    WorkExperience toWorkExperience(WorkExperienceEntity workExperienceEntity);
+  WorkExperience toWorkExperience(WorkExperienceEntity workExperienceEntity);
 
-    // Additional mappings for request and response DTOs
-    Education toEducation(EducationRequestDTO educationRequestDTO, UUID userId);
+  // Additional mappings for request and response DTOs
+  Education toEducation(EducationRequestDTO educationRequestDTO, UUID userId);
 
-    Training toTraining(TrainingRequestDTO trainingRequestDTO, UUID userId);
+  UserTraining toTraining(TrainingRequestDTO trainingRequestDTO, UUID userId);
 
-    UserConstraint toUserConstraint(UserConstraintsRequestDTO userConstraintsRequestDTO, UUID userId);
+  UserConstraint toUserConstraint(UserConstraintsRequestDTO userConstraintsRequestDTO, UUID userId);
 
-    WorkExperience toWorkExperience(WorkExperienceRequestDTO workExperienceRequestDTO, UUID userId);
+  WorkExperience toWorkExperience(WorkExperienceRequestDTO workExperienceRequestDTO, UUID userId);
 
-    EducationResponseDTO toEducationResponseDTO(Education education);
+  EducationResponseDTO toEducationResponseDTO(Education education);
 
-    TrainingResponseDTO toTrainingResponseDTO(Training training);
+  TrainingResponseDTO toTrainingResponseDTO(UserTraining userTraining);
 
-    UserConstraintsResponseDTO toUserConstraintResponseDTO(UserConstraint userConstraint);
+  UserConstraintsResponseDTO toUserConstraintResponseDTO(UserConstraint userConstraint);
 
-    WorkExperienceResponseDTO toWorkExperienceResponseDTO(WorkExperience workExperience);
+  WorkExperienceResponseDTO toWorkExperienceResponseDTO(WorkExperience workExperience);
 
-    UserProfileResponseDTO toUserProfileResponseDTO(
-            UUID userId,
-            List<Education> educations,
-            List<Training> trainings,
-            UserConstraint userConstraint,
-            List<WorkExperience> workExperiences
-    );
+  UserProfileResponseDTO toUserProfileResponseDTO(
+      UUID userId,
+      List<Education> educations,
+      List<UserTraining> userTrainings,
+      UserConstraint userConstraint,
+      List<WorkExperience> workExperiences);
 
   @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
   EducationEntity partialUpdateEducation(
@@ -74,8 +73,8 @@ public interface UserProfileMapper {
       @MappingTarget WorkExperienceEntity workExperienceEntity);
 
   @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-  TrainingEntity partialUpdateTraining(
-      TrainingEntity training, @MappingTarget TrainingEntity trainingEntity);
+  UserTrainingEntity partialUpdateTraining(
+      UserTrainingEntity training, @MappingTarget UserTrainingEntity userTrainingEntity);
 
   @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
   UserConstraintEntity partialUpdateUserConstraint(

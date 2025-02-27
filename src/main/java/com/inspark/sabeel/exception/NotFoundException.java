@@ -55,31 +55,47 @@ public class NotFoundException extends ApplicationException {
         "error.server.not-found.token.title",
         "error.server.not-found.token.msg",
         "Token not found : {0}"),
+    PSYCHOLOGIST_NOT_FOUND(
+        "error.server.not-found.psychologist.title",
+        "error.server.not-found.psychologist.msg",
+        "Psychologist not found : {0}"),
 
     ARTICLE_NOT_FOUND(
         "error.server.not-found.article.title",
         "error.server.not-found.article.msg",
         "Article not found : {0}"),
     EDUCATION_NOT_FOUND(
-            "error.server.not-found.education.title",
-            "error.server.not-found.education.msg",
-            "Education not found : {0}"),
+        "error.server.not-found.education.title",
+        "error.server.not-found.education.msg",
+        "Education not found : {0}"),
     TRAINING_NOT_FOUND(
-            "error.server.not-found.training.title",
-            "error.server.not-found.training.msg",
-            "Training not found : {0}"),
+        "error.server.not-found.training.title",
+        "error.server.not-found.training.msg",
+        "Training not found : {0}"),
     WORK_EXPERIENCE_NOT_FOUND(
-            "error.server.not-found.work-experience.title",
-            "error.server.not-found.work-experience.msg",
-            "Work Experience not found : {0}"),
+        "error.server.not-found.work-experience.title",
+        "error.server.not-found.work-experience.msg",
+        "Work Experience not found : {0}"),
     USER_CONSTRAINT_NOT_FOUND(
-            "error.server.not-found.user-constraint.title",
-            "error.server.not-found.user-constraint.msg",
-            "User Constraint not found : {0}"),
+        "error.server.not-found.user-constraint.title",
+        "error.server.not-found.user-constraint.msg",
+        "User Constraint not found : {0}"),
     QR_CODE_NOT_FOUND(
         "error.server.not-found.qr-code.title",
         "error.server.not-found.qr-code.msg",
-        "QR Code not found : {0}");
+        "QR Code not found : {0}"),
+    SKILL_NOT_FOUND(
+        "error.server.not-found.skill.title",
+        "error.server.not-found.skill.msg",
+        "Skill not found : {0}"),
+    OPPORTUNITY_NOT_FOUND(
+        "error.server.not-found.opportunity.title",
+        "error.server.not-found.opportunity.msg",
+        "Opportunity not found : {0}"),
+    JOB_OFFER_NOT_FOUND(
+        "error.server.not-found.job-offer.title",
+        "error.server.not-found.job-offer.msg",
+        "Job Offer not found : {0}");
 
     private final String messageKey;
     private final String titleKey;

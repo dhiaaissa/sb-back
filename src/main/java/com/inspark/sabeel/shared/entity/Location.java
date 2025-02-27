@@ -13,18 +13,13 @@ public class Location {
   @Column(nullable = false)
   private String address;
 
-  @Column(nullable = false)
-  private String city;
+  @Column private String city;
 
-  @Column(nullable = false)
-  private String governorate;
+  @Column private String state;
 
-  @Column(nullable = false)
-  private String country;
+  @Column private String country;
 
-  @Column(nullable = false)
-  private Double latitude;
+  @Column private Double latitude;
 
-  @Column(nullable = false)
-  private Double longitude;
+  @Column private Double longitude;
 }

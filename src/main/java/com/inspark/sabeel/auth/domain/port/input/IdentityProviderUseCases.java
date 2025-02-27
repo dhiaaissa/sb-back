@@ -3,7 +3,6 @@ package com.inspark.sabeel.auth.domain.port.input;
 import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
-
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

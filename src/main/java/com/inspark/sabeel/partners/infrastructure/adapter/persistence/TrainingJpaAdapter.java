@@ -1,0 +1,57 @@
+package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
+
+import com.inspark.sabeel.partners.domain.model.Training;
+import com.inspark.sabeel.partners.domain.port.output.Trainings;
+import com.inspark.sabeel.partners.infrastructure.adapter.specification.TrainingSpecification;
+import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
+import com.inspark.sabeel.partners.infrastructure.mapper.TrainingMapper;
+import com.inspark.sabeel.partners.infrastructure.repository.TrainingRepository;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class TrainingJpaAdapter implements Trainings {
+  private final TrainingRepository trainingRepository;
+  private final TrainingMapper trainingMapper;
+
+  @Override
+  public Training create(Training training) {
+    TrainingEntity trainingEntity = trainingMapper.toEntity(training);
+    TrainingEntity savedEntity = trainingRepository.save(trainingEntity);
+    return trainingMapper.toModel(savedEntity);
+  }
+
+  @Override
+  public Training update(Training training) {
+    TrainingEntity trainingEntity = trainingRepository.save(trainingMapper.toEntity(training));
+    return trainingMapper.toModel(trainingEntity);
+  }
+
+  @Override
+  public Optional<Training> findById(UUID id) {
+    return trainingRepository.findById(id).map(trainingMapper::toModel);
+  }
+
+  @Override
+  public List<Training> findAll() {
+    return this.trainingRepository.findAll().stream().map(trainingMapper::toModel).toList();
+  }
+
+  @Override
+  public Page<Training> findAllPaginated(String search, Pageable pageable) {
+    Specification<TrainingEntity> spec = TrainingSpecification.search(search);
+    return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
+  }
+
+  @Override
+  public void deleteById(UUID id) {
+    trainingRepository.deleteById(id);
+  }
+}

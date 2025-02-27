@@ -1,0 +1,12 @@
+package com.inspark.sabeel.partners.domain.enums;
+
+public enum JobOfferRequirement {
+  NO_CRITERIA,
+  PROOF_OF_IDENTITY,
+  STUDY_CERTIFICATE,
+  PROFESSIONAL_CERTIFICATE,
+  RELEASE_CERTIFICATE,
+  INTERVIEW_AND_TEST,
+  LETTER_OF_RECOMMENDATION,
+  OTHER
+}
