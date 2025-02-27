@@ -47,5 +47,5 @@ public interface EducationUseCases {
      *
      * @param id the UUID of the Education entity to delete
      */
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

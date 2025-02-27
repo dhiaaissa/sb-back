@@ -26,19 +26,18 @@ public class WorkExperienceJpaAdapter implements WorkExperiences {
 
     @Override
     public WorkExperience modify(WorkExperience workExperience, UUID userId) {
-        WorkExperienceEntity oldWorkExperience = workExperienceRepository.findByUserId(userId).orElseThrow(null);
-        oldWorkExperience.setHasWorkExperience(workExperience.getHasWorkExperience());
-        oldWorkExperience.setWorkCategory(workExperience.getWorkCategory());
-        oldWorkExperience.setStartYear(workExperience.getStartYear());
-        oldWorkExperience.setEndYear(workExperience.getEndYear());
-        oldWorkExperience.setHasRelatedWorkTraining(workExperience.getHasRelatedWorkTraining());
-        oldWorkExperience.setRelatedWorkTraining(workExperience.getRelatedWorkTraining());
-        return userProfileMapper.toWorkExperience(workExperienceRepository.save(oldWorkExperience));
+        WorkExperienceEntity oldWorkExperience = workExperienceRepository.findByUserId(userId).orElse(null);
+        if (oldWorkExperience == null) {
+            return save(workExperience);
+        }
+        WorkExperienceEntity newWorkExperience = userProfileMapper.toWorkExperienceEntity(workExperience);
+        WorkExperienceEntity updatedWorkExperience = userProfileMapper.partialUpdateWorkExperience(newWorkExperience, oldWorkExperience);
+        return userProfileMapper.toWorkExperience(workExperienceRepository.save(updatedWorkExperience));
     }
 
     @Override
     public WorkExperience getByUserId(UUID userId) {
-        return workExperienceRepository.findByUserId(userId).map(userProfileMapper::toWorkExperience).orElseThrow(null);
+        return workExperienceRepository.findByUserId(userId).map(userProfileMapper::toWorkExperience).orElse(null);
     }
 
     @Override
@@ -47,7 +46,7 @@ public class WorkExperienceJpaAdapter implements WorkExperiences {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         workExperienceRepository.deleteById(id);
     }
 }

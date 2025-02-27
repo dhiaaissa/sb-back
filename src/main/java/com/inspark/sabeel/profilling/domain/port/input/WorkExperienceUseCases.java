@@ -47,5 +47,5 @@ public interface WorkExperienceUseCases {
      *
      * @param id the UUID of the WorkExperience entity to delete
      */
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

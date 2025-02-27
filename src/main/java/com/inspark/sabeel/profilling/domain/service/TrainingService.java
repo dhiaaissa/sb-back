@@ -40,8 +40,8 @@ public class TrainingService implements TrainingUseCases {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         this.getById(id);
-        trainings.delete(id);
+        trainings.deleteById(id);
     }
 }

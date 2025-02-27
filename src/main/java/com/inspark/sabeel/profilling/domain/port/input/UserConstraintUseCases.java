@@ -47,5 +47,5 @@ public interface UserConstraintUseCases {
      *
      * @param id the UUID of the UserConstraint entity to delete
      */
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

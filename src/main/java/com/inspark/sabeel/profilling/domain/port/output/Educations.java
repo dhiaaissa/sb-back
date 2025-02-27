@@ -14,5 +14,5 @@ public interface Educations {
 
     Optional<Education> getById(UUID id);
 
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

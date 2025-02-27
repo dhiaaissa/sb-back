@@ -72,6 +72,10 @@ public class NotFoundException extends ApplicationException {
             "error.server.not-found.work-experience.title",
             "error.server.not-found.work-experience.msg",
             "Work Experience not found : {0}"),
+    USER_CONSTRAINT_NOT_FOUND(
+            "error.server.not-found.user-constraint.title",
+            "error.server.not-found.user-constraint.msg",
+            "User Constraint not found : {0}"),
     QR_CODE_NOT_FOUND(
         "error.server.not-found.qr-code.title",
         "error.server.not-found.qr-code.msg",

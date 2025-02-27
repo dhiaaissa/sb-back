@@ -13,10 +13,12 @@ import com.inspark.sabeel.profilling.infrastructure.entity.EducationEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.TrainingEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.UserConstraintEntity;
 import com.inspark.sabeel.profilling.infrastructure.entity.WorkExperienceEntity;
-import org.mapstruct.Mapper;
-
 import java.util.List;
 import java.util.UUID;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface UserProfileMapper {
@@ -61,4 +63,22 @@ public interface UserProfileMapper {
             UserConstraint userConstraint,
             List<WorkExperience> workExperiences
     );
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  EducationEntity partialUpdateEducation(
+      EducationEntity education, @MappingTarget EducationEntity educationEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  WorkExperienceEntity partialUpdateWorkExperience(
+      WorkExperienceEntity workExperience,
+      @MappingTarget WorkExperienceEntity workExperienceEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  TrainingEntity partialUpdateTraining(
+      TrainingEntity training, @MappingTarget TrainingEntity trainingEntity);
+
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  UserConstraintEntity partialUpdateUserConstraint(
+      UserConstraintEntity userConstraint,
+      @MappingTarget UserConstraintEntity userConstraintEntity);
 }

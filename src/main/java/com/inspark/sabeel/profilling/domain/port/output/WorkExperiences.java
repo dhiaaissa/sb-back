@@ -14,5 +14,5 @@ public interface WorkExperiences {
 
     Optional<WorkExperience> getById(UUID id);
 
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

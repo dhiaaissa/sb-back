@@ -35,13 +35,13 @@ public class UserConstraintService implements UserConstraintUseCases {
         return userConstraints.getById(id).orElseThrow(
                 () ->
                         new NotFoundException(
-                                NotFoundException.NotFoundExceptionType.WORK_EXPERIENCE_NOT_FOUND)
+                                NotFoundException.NotFoundExceptionType.USER_CONSTRAINT_NOT_FOUND)
         );
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         this.getById(id);
-        userConstraints.delete(id);
+        userConstraints.deleteById(id);
     }
 }

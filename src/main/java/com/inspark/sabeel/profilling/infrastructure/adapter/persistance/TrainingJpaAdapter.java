@@ -26,17 +26,18 @@ public class TrainingJpaAdapter implements Trainings {
 
     @Override
     public Training modify(Training training, UUID userId) {
-        TrainingEntity oldTraining = trainingRepository.findByUserId(userId).orElseThrow(null);
-        oldTraining.setTrainingName(training.getTrainingName());
-        oldTraining.setHasTraining(training.getHasTraining());
-        oldTraining.setHasDesiredTraining(training.getHasDesiredTraining());
-        oldTraining.setDesiredTrainingName(training.getDesiredTrainingName());
-        return userProfileMapper.toTraining(trainingRepository.save(oldTraining));
+        TrainingEntity oldTraining = trainingRepository.findByUserId(userId).orElse(null);
+        if(oldTraining == null) {
+            return save(training);
+        }
+        TrainingEntity trainingEntity = userProfileMapper.toTrainingEntity(training);
+        TrainingEntity updatedTraining = userProfileMapper.partialUpdateTraining(trainingEntity,oldTraining);
+        return userProfileMapper.toTraining(trainingRepository.save(updatedTraining));
     }
 
     @Override
     public Training getByUserId(UUID userId) {
-        return trainingRepository.findByUserId(userId).map(userProfileMapper::toTraining).orElseThrow(null);
+        return trainingRepository.findByUserId(userId).map(userProfileMapper::toTraining).orElse(null);
     }
 
     @Override
@@ -45,7 +46,7 @@ public class TrainingJpaAdapter implements Trainings {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         trainingRepository.deleteById(id);
     }
 }

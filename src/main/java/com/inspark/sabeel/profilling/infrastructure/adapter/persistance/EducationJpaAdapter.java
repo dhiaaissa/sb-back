@@ -27,15 +27,18 @@ public class EducationJpaAdapter implements Educations {
 
     @Override
     public Education modify(Education education, UUID userId) {
-        EducationEntity oldEducation = educationRepository.findByUserId(userId).orElseThrow(null);
-        oldEducation.setLevelOfEducation(education.getLevelOfEducation());
-        oldEducation.setTypeOfEducation(education.getTypeOfEducation());
-        return userProfileMapper.toEducation(educationRepository.save(oldEducation));
+        EducationEntity oldEducation = educationRepository.findByUserId(userId).orElse(null);
+        if(oldEducation == null) {
+            return save(education);
+        }
+        EducationEntity educationEntity = userProfileMapper.toEducationEntity(education);
+        EducationEntity updatedEducationEntity = userProfileMapper.partialUpdateEducation(educationEntity, oldEducation);
+        return userProfileMapper.toEducation(educationRepository.save(updatedEducationEntity));
     }
 
     @Override
     public Education getByUserId(UUID userId) {
-        return educationRepository.findByUserId(userId).map(userProfileMapper::toEducation).orElseThrow(null);
+        return educationRepository.findByUserId(userId).map(userProfileMapper::toEducation).orElse(null);
     }
 
     @Override
@@ -44,7 +47,7 @@ public class EducationJpaAdapter implements Educations {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         educationRepository.deleteById(id);
     }
 

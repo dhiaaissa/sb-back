@@ -14,5 +14,5 @@ public interface Trainings {
 
     Optional<Training> getById(UUID id);
 
-    void delete(UUID id);
+    void deleteById(UUID id);
 }

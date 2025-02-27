@@ -41,9 +41,9 @@ public class EducationService implements EducationUseCases {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         this.getById(id);
-        educations.delete(id);
+        educations.deleteById(id);
     }
 
 

@@ -26,15 +26,18 @@ public class UserConstraintJpaAdapter implements UserConstraints {
 
     @Override
     public UserConstraint modify(UserConstraint userConstraints, UUID userId) {
-        UserConstraintEntity oldUserConstraint = userConstraintRepository.findByUserId(userId).orElseThrow(null);
-        oldUserConstraint.setConstraintsType(userConstraints.getConstraintsType());
-        oldUserConstraint.setAvailabilityType(userConstraints.getAvailabilityType());
-        return userProfileMapper.toUserConstraint(userConstraintRepository.save(oldUserConstraint));
+        UserConstraintEntity oldUserConstraint = userConstraintRepository.findByUserId(userId).orElse(null);
+        if (oldUserConstraint == null) {
+            return save(userConstraints);
+        }
+        UserConstraintEntity newUserConstraint = userProfileMapper.toUserConstraintEntity(userConstraints);
+        UserConstraintEntity updatedUserConstraint = userProfileMapper.partialUpdateUserConstraint(newUserConstraint, oldUserConstraint);
+        return userProfileMapper.toUserConstraint(userConstraintRepository.save(updatedUserConstraint));
     }
 
     @Override
     public UserConstraint getByUserId(UUID userId) {
-        return userConstraintRepository.findByUserId(userId).map(userProfileMapper::toUserConstraint).orElseThrow(null);
+        return userConstraintRepository.findByUserId(userId).map(userProfileMapper::toUserConstraint).orElse(null);
     }
 
     @Override
@@ -43,7 +46,7 @@ public class UserConstraintJpaAdapter implements UserConstraints {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         userConstraintRepository.deleteById(id);
     }
 }

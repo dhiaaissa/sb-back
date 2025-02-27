@@ -40,8 +40,8 @@ public class WorkExperienceService implements WorkExperienceUseCases {
     }
 
     @Override
-    public void delete(UUID id) {
+    public void deleteById(UUID id) {
         this.getById(id);
-        workExperiences.delete(id);
+        workExperiences.deleteById(id);
     }
 }
