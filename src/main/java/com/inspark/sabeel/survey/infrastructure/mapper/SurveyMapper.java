@@ -18,43 +18,43 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class SurveyMapper {
 
-  public abstract QuestionEntity mapToQuestionEntity(
-      Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract QuestionEntity mapToQuestionEntity(
+            Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract OptionsEntity mapToAnswerOptionEntity(
-      Option option, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract OptionsEntity mapToAnswerOptionEntity(
+            Option option, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract SurveyEntity mapToSurveyEntity(
-      Survey survey, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract SurveyEntity mapToSurveyEntity(
+            Survey survey, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract Survey mapToSurvey(
-      SurveyEntity surveyEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract Survey mapToSurvey(
+            SurveyEntity surveyEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  @DoIgnore
-  public QuestionEntity toQuestionEntity(Question question) {
-    return mapToQuestionEntity(question, new CycleAvoidingMappingContext());
-  }
+    public abstract Survey toSurvey(SurveyRequestDTO surveyRequestDTO);
 
-  @DoIgnore
-  public OptionsEntity toAnswerOptionEntity(Option option) {
-    return mapToAnswerOptionEntity(option, new CycleAvoidingMappingContext());
-  }
+    public abstract SurveyResponseDTO toSurveyResponseDTO(Survey survey);
 
-  @DoIgnore
-  public SurveyEntity toSurveyEntity(Survey survey) {
-    return mapToSurveyEntity(survey, new CycleAvoidingMappingContext());
-  }
+    public abstract Question toQuestionFromRequest(QuestionRequestDTO question);
 
-  @DoIgnore
-  public Survey toSurvey(SurveyEntity surveyEntity) {
-    return mapToSurvey(surveyEntity, new CycleAvoidingMappingContext());
-  }
+    public abstract Option toOptionrFromRequest(OptionRequestDto optionRequestDto);
 
-  public abstract Survey toSurvey(SurveyRequestDTO surveyRequestDTO);
+    @DoIgnore
+    public QuestionEntity toQuestionEntity(Question question) {
+        return mapToQuestionEntity(question, new CycleAvoidingMappingContext());
+    }
 
-  public abstract SurveyResponseDTO toSurveyResponseDTO(Survey survey);
+    @DoIgnore
+    public OptionsEntity toAnswerOptionEntity(Option option) {
+        return mapToAnswerOptionEntity(option, new CycleAvoidingMappingContext());
+    }
 
-  public abstract Question toQuestionFromRequest(QuestionRequestDTO question);
+    @DoIgnore
+    public SurveyEntity toSurveyEntity(Survey survey) {
+        return mapToSurveyEntity(survey, new CycleAvoidingMappingContext());
+    }
 
-  public abstract Option toOptionrFromRequest(OptionRequestDto optionRequestDto);
+    @DoIgnore
+    public Survey toSurvey(SurveyEntity surveyEntity) {
+        return mapToSurvey(surveyEntity, new CycleAvoidingMappingContext());
+    }
 }
