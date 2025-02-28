@@ -12,13 +12,12 @@ import java.util.UUID;
 @Getter
 @Entity
 @RequiredArgsConstructor
-public class AnswerEntity extends AbstractAuditingEntity {
+public class AnswerOptionsEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue
     private UUID id;
     private String value;
-    private String userValue;
-    private Integer answerOrder;
+    private Integer optionOrder;
 
     @ManyToOne
     @JoinColumn(name = "question_id")

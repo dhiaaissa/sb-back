@@ -18,10 +18,11 @@ import java.util.UUID;
 
 public class Question extends AbstractAuditingModel {
     private UUID id;
-    private String question;
-
-    private Survey survey;
-    private List<Answer> answerOptions;
+    private String value;
     private Integer questionOrder;
+    private String questionType;
+    private Survey survey;
+    private List<AnswerOption> answerOptions;
 
+  
 }

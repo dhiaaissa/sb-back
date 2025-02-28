@@ -14,11 +14,10 @@ import java.util.UUID;
 @AllArgsConstructor
 @RequiredArgsConstructor
 
-public class Answer extends AbstractAuditingModel {
+public class AnswerOption extends AbstractAuditingModel {
     private UUID id;
     private String value;
-    private String userValue;
-    private Integer answerOrder;
+    private Integer optionOrder;
     private QuestionEntity question;
 
 

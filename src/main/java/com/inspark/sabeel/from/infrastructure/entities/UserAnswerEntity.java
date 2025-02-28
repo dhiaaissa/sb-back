@@ -24,5 +24,5 @@ public class UserAnswerEntity extends AbstractAuditingEntity {
 
     @ManyToOne
     @JoinColumn(name = "answer_option_id")
-    private AnswerEntity answerOption;
+    private AnswerOptionsEntity answerOption;
 }

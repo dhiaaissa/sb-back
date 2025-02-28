@@ -17,14 +17,14 @@ public class QuestionEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue
     private UUID id;
-
     private String value;
     private Integer questionOrder;
+    private String questionType;
 
     @ManyToOne
     @JoinColumn(name = "survey_id")
     private SurveyEntity survey;
 
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<AnswerEntity> answerOptions;
+    private List<AnswerOptionsEntity> answerOptions;
 }

@@ -1,8 +1,9 @@
 package com.inspark.sabeel.from.infrastructure.adapter;
 
+
 import com.inspark.sabeel.from.domain.model.Survey;
 import com.inspark.sabeel.from.domain.port.output.SurveyRepositoryPort;
-import com.inspark.sabeel.from.infrastructure.entities.AnswerEntity;
+import com.inspark.sabeel.from.infrastructure.entities.AnswerOptionsEntity;
 import com.inspark.sabeel.from.infrastructure.entities.QuestionEntity;
 import com.inspark.sabeel.from.infrastructure.entities.SurveyEntity;
 import com.inspark.sabeel.from.infrastructure.mapper.SurveyMapper;
@@ -24,7 +25,6 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
     private final QuestionRepository questionRepository;
     private final SurveyMapper surveyMapper;
 
-
     @Override
     public Survey saveSurvey(Survey survey) {
         SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
@@ -37,9 +37,9 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
                         if (question.getAnswerOptions() != null) {
                             questionEntity.setAnswerOptions(question.getAnswerOptions().stream()
                                     .map(answerOption -> {
-                                        AnswerEntity answerEntity = surveyMapper.toAnswerOptionEntity(answerOption);
-                                        answerEntity.setQuestion(questionEntity);
-                                        return answerEntity;
+                                        AnswerOptionsEntity answerOptionsEntity = surveyMapper.toAnswerOptionEntity(answerOption);
+                                        answerOptionsEntity.setQuestion(questionEntity);
+                                        return answerOptionsEntity;
                                     })
                                     .collect(Collectors.toList()));
                         }
