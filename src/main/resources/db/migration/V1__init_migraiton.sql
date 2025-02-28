@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS users
     -- Address details
     address                 VARCHAR(255),
     city                    VARCHAR(100),
-    governorate             VARCHAR(100),
+    state                   VARCHAR(100),
     country                 VARCHAR(100),
     latitude                DOUBLE PRECISION,
     longitude               DOUBLE PRECISION,

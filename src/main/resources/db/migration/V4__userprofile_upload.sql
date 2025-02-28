@@ -1,5 +1,5 @@
 -- Create Education Entity Table
-CREATE TABLE IF NOT EXISTS education_entity
+CREATE TABLE IF NOT EXISTS user_educations
 (
     id                 UUID PRIMARY KEY,
     user_id            UUID     NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS education_entity
 );
 
 -- Create Training Entity Table
-CREATE TABLE IF NOT EXISTS training_entity
+CREATE TABLE IF NOT EXISTS user_trainings
 (
     id                    UUID PRIMARY KEY,
     user_id               UUID     NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS training_entity
 );
 
 -- Create User Constraints Entity Table
-CREATE TABLE IF NOT EXISTS user_constraints_entity
+CREATE TABLE IF NOT EXISTS user_constraints
 (
     id                UUID PRIMARY KEY,
     user_id           UUID     NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS user_constraints_entity
 );
 
 -- Create Work Experience Entity Table
-CREATE TABLE IF NOT EXISTS work_experience_entity
+CREATE TABLE IF NOT EXISTS user_work_experiences
 (
     id                        UUID PRIMARY KEY,
     user_id                   UUID     NOT NULL,
