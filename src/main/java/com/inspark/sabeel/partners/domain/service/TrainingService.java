@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.domain.port.input.TrainingUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Trainings;
@@ -19,6 +20,7 @@ public class TrainingService implements TrainingUseCases {
 
   @Override
   public Training create(Training training) {
+    training.setType(OpportunityType.TRAINING);
     return this.trainings.create(training);
   }
 

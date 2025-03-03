@@ -40,9 +40,7 @@ CREATE TABLE IF NOT EXISTS users
     country                 VARCHAR(100),
     latitude                DOUBLE PRECISION,
     longitude               DOUBLE PRECISION,
-
     village_name            VARCHAR(255),
-    street_name             VARCHAR(255),
     marital_status          VARCHAR(50)
 );
 

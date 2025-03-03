@@ -10,12 +10,12 @@ import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.response.*;
 import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
-import org.mapstruct.Context;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
+import org.mapstruct.*;
 
-@Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = IGNORE)
+@Mapper(
+    unmappedTargetPolicy = ReportingPolicy.IGNORE,
+    componentModel = MappingConstants.ComponentModel.SPRING,
+    nullValuePropertyMappingStrategy = IGNORE)
 public abstract class UserMapper {
 
   public abstract UserEntity mapToUserEntity(

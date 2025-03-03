@@ -1,6 +1,8 @@
 package com.inspark.sabeel.profilling.domain.port.input;
 
+import com.inspark.sabeel.partners.domain.model.Skill;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
+import java.util.Set;
 import java.util.UUID;
 
 /** Interface defining the use cases for managing WorkExperience entities. */
@@ -12,7 +14,7 @@ public interface WorkExperienceUseCases {
    * @param workExperience the WorkExperience entity to save
    * @return the saved WorkExperience entity
    */
-  WorkExperience save(WorkExperience workExperience);
+  WorkExperience save(WorkExperience workExperience, Set<Skill> skills, UUID userId);
 
   /**
    * Modifies an existing WorkExperience entity for a specific user.

@@ -22,7 +22,6 @@ public class WorkExperience extends AbstractAuditingModel {
 
   private LocalDateTime startYear;
   private LocalDateTime endYear;
-
   private Boolean hasRelatedWorkTraining;
   private String relatedWorkTraining;
 }

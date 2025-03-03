@@ -2,7 +2,6 @@ package com.inspark.sabeel.profilling.infrastructure.entity;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import jakarta.persistence.*;
-
 import java.util.UUID;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

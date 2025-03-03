@@ -1,5 +1,7 @@
 package com.inspark.sabeel.profilling.infrastructure.controller;
 
+import com.inspark.sabeel.partners.domain.model.Skill;
+import com.inspark.sabeel.partners.infrastructure.mapper.SkillsMapper;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.UserConstraint;
 import com.inspark.sabeel.profilling.domain.model.UserTraining;
@@ -14,9 +16,12 @@ import com.inspark.sabeel.profilling.infrastructure.dto.response.TrainingRespons
 import com.inspark.sabeel.profilling.infrastructure.dto.response.UserConstraintsResponseDTO;
 import com.inspark.sabeel.profilling.infrastructure.dto.response.WorkExperienceResponseDTO;
 import com.inspark.sabeel.profilling.infrastructure.mapper.UserProfileMapper;
+import com.inspark.sabeel.utils.AuthUtils;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,11 +35,13 @@ public class UserProfileController {
   private final WorkExperienceUseCases workExperienceUseCases;
   private final UserConstraintUseCases useConstraintUseCases;
   private final UserProfileMapper userProfileMapper;
+  private final SkillsMapper skillsMapper;
 
   @PostMapping("/education")
   @Tag(name = "Education", description = "Operations related to managing user's education")
   public ResponseEntity<EducationResponseDTO> uploadEducations(
-      @Valid @RequestBody EducationRequestDTO educationRequestDTO, @RequestParam UUID userId) {
+      @Valid @RequestBody EducationRequestDTO educationRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
     Education education = userProfileMapper.toEducation(educationRequestDTO, userId);
     Education savedEducation = educationUseCases.save(education);
     return ResponseEntity.ok(userProfileMapper.toEducationResponseDTO(savedEducation));
@@ -43,7 +50,9 @@ public class UserProfileController {
   @PutMapping("/education")
   @Tag(name = "Education", description = "Operations related to managing user's education")
   public ResponseEntity<EducationResponseDTO> updateEducations(
-      @Valid @RequestBody EducationRequestDTO educationRequestDTO, @RequestParam UUID userId) {
+      @Valid @RequestBody EducationRequestDTO educationRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     Education education = userProfileMapper.toEducation(educationRequestDTO, userId);
     Education savedEducation = educationUseCases.modify(education, userId);
     return ResponseEntity.ok(userProfileMapper.toEducationResponseDTO(savedEducation));
@@ -66,7 +75,9 @@ public class UserProfileController {
   @PostMapping("/training")
   @Tag(name = "Training", description = "Operations related to managing user's training")
   public ResponseEntity<TrainingResponseDTO> uploadTrainings(
-      @Valid @RequestBody TrainingRequestDTO trainingRequestDTO, @RequestParam UUID userId) {
+      @Valid @RequestBody TrainingRequestDTO trainingRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     UserTraining userTraining = userProfileMapper.toTraining(trainingRequestDTO, userId);
     UserTraining savedUserTraining = userTrainingUseCases.save(userTraining);
     return ResponseEntity.ok(userProfileMapper.toTrainingResponseDTO(savedUserTraining));
@@ -75,7 +86,9 @@ public class UserProfileController {
   @PutMapping("/training")
   @Tag(name = "Training", description = "Operations related to managing user's training")
   public ResponseEntity<TrainingResponseDTO> updateTrainings(
-      @Valid @RequestBody TrainingRequestDTO trainingRequestDTO, @RequestParam UUID userId) {
+      @Valid @RequestBody TrainingRequestDTO trainingRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     UserTraining userTraining = userProfileMapper.toTraining(trainingRequestDTO, userId);
     UserTraining savedUserTraining = userTrainingUseCases.modify(userTraining, userId);
     return ResponseEntity.ok(userProfileMapper.toTrainingResponseDTO(savedUserTraining));
@@ -100,11 +113,14 @@ public class UserProfileController {
       name = "Work Experience",
       description = "Operations related to managing user's work experience")
   public ResponseEntity<WorkExperienceResponseDTO> uploadWorkExperiences(
-      @Valid @RequestBody WorkExperienceRequestDTO workExperienceRequestDTO,
-      @RequestParam UUID userId) {
-    WorkExperience workExperience =
-        userProfileMapper.toWorkExperience(workExperienceRequestDTO, userId);
-    WorkExperience savedWorkExperience = workExperienceUseCases.save(workExperience);
+      @Valid @RequestBody WorkExperienceRequestDTO request) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
+    WorkExperience workExperience = userProfileMapper.toWorkExperience(request, userId);
+    Set<Skill> skills =
+        request.skills().stream().map(skillsMapper::fromRequestDto).collect(Collectors.toSet());
+    WorkExperience savedWorkExperience =
+        workExperienceUseCases.save(workExperience, skills, userId);
     return ResponseEntity.ok(userProfileMapper.toWorkExperienceResponseDTO(savedWorkExperience));
   }
 
@@ -113,8 +129,9 @@ public class UserProfileController {
       name = "Work Experience",
       description = "Operations related to managing user's work experience")
   public ResponseEntity<WorkExperienceResponseDTO> updateWorkExperiences(
-      @Valid @RequestBody WorkExperienceRequestDTO workExperienceRequestDTO,
-      @RequestParam UUID userId) {
+      @Valid @RequestBody WorkExperienceRequestDTO workExperienceRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     WorkExperience workExperience =
         userProfileMapper.toWorkExperience(workExperienceRequestDTO, userId);
     WorkExperience savedWorkExperience = workExperienceUseCases.modify(workExperience, userId);
@@ -143,8 +160,9 @@ public class UserProfileController {
   @PostMapping("/user-constraint")
   @Tag(name = "User Constraint", description = "Operations related to managing user's constraints")
   public ResponseEntity<UserConstraintsResponseDTO> uploadUserConstraints(
-      @Valid @RequestBody UserConstraintsRequestDTO userConstraintsRequestDTO,
-      @RequestParam UUID userId) {
+      @Valid @RequestBody UserConstraintsRequestDTO userConstraintsRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     UserConstraint userConstraint =
         userProfileMapper.toUserConstraint(userConstraintsRequestDTO, userId);
     UserConstraint savedUserConstraint = useConstraintUseCases.save(userConstraint);
@@ -154,8 +172,9 @@ public class UserProfileController {
   @PutMapping("/user-constraint")
   @Tag(name = "User Constraint", description = "Operations related to managing user's constraints")
   public ResponseEntity<UserConstraintsResponseDTO> updateUserConstraints(
-      @Valid @RequestBody UserConstraintsRequestDTO userConstraintsRequestDTO,
-      @RequestParam UUID userId) {
+      @Valid @RequestBody UserConstraintsRequestDTO userConstraintsRequestDTO) {
+    UUID userId = AuthUtils.getCurrentUserId();
+
     UserConstraint userConstraint =
         userProfileMapper.toUserConstraint(userConstraintsRequestDTO, userId);
     UserConstraint savedUserConstraint = useConstraintUseCases.modify(userConstraint, userId);

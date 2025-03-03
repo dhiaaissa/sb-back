@@ -7,8 +7,6 @@ import com.inspark.sabeel.partners.infrastructure.entity.OpportunityEntity;
 import com.inspark.sabeel.partners.infrastructure.mapper.OpportunityMapper;
 import com.inspark.sabeel.partners.infrastructure.repository.OpportunityRepository;
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
