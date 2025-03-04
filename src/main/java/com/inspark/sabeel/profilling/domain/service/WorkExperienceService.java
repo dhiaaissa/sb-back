@@ -32,12 +32,12 @@ public class WorkExperienceService implements WorkExperienceUseCases {
     user.setSkills(skillsSet);
     skills.incrementProfileUsageCount(skillsSet.stream().toList());
     users.update(user);
-    return workExperiences.save(workExperience);
+    return workExperiences.save(workExperience, userId);
   }
 
   @Override
   public WorkExperience modify(WorkExperience workExperience, UUID userId) {
-    return workExperiences.modify(workExperience, userId);
+    return workExperiences.save(workExperience, userId);
   }
 
   @Override

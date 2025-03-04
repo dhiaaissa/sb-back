@@ -5,9 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserConstraints {
-  UserConstraint save(UserConstraint userConstraints);
 
-  UserConstraint modify(UserConstraint userConstraints, UUID userId);
+  UserConstraint save(UserConstraint userConstraints, UUID userId);
 
   UserConstraint getByUserId(UUID userId);
 

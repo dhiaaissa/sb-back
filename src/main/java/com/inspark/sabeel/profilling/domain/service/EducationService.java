@@ -16,12 +16,7 @@ public class EducationService implements EducationUseCases {
 
   @Override
   public Education save(Education education) {
-    return educations.save(education);
-  }
-
-  @Override
-  public Education modify(Education education, UUID userId) {
-    return educations.modify(education, userId);
+    return educations.save(education, education.getUserId());
   }
 
   @Override

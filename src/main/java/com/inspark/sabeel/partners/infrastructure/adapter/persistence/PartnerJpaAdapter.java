@@ -44,6 +44,9 @@ public class PartnerJpaAdapter implements Partners {
     }
     PartnerEntity newPartner = partnerMapper.toEntity(partner);
     PartnerEntity updatedPartner = partnerMapper.partialUpdate(newPartner, oldPartner);
+    if (partner.getLogo() == null) {
+      updatedPartner.setLogo(null);
+    }
     return partnerMapper.toModel(partnerRepository.save(updatedPartner));
   }
 

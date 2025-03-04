@@ -61,7 +61,7 @@ public class KeycloakAuthenticationAdapter implements OIDCAuthentication {
             .orElseThrow(
                 () ->
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-    if (!user.isEnabled()) {
+    if (Boolean.FALSE.equals(user.getEnabled())) {
       log.error("User with email: {} is disabled", email);
       throw new AuthorizationException(
           AuthorizationException.AuthorizationExceptionType.ACCOUNT_DISABLED);

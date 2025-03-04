@@ -5,9 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface UserTrainings {
-  UserTraining save(UserTraining userTraining);
 
-  UserTraining modify(UserTraining userTraining, UUID userId);
+  UserTraining save(UserTraining userTraining, UUID userId);
 
   UserTraining getByUserId(UUID userId);
 

@@ -267,10 +267,23 @@ public class KeycloakUserAdapter implements IdentityProvider {
 
   @Override
   public AuthUser update(AuthUser user) {
-    UserRepresentation userRepresentation = authMapper.toUserRepresentation(user);
-    userRepresentation.singleAttribute("locale", user.getLocale().name());
-    userRepresentation.singleAttribute("phoneNumber", user.getPhoneNumber());
-    userRepresentation.singleAttribute("profilePicture", user.getProfilePicture());
+    AuthUser oldUser =
+        this.findById(user.getId())
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+
+    AuthUser newUser = authMapper.partialUpdate(user, oldUser);
+    UserRepresentation userRepresentation = authMapper.toUserRepresentation(newUser);
+    if (user.getLocale() != null) {
+      userRepresentation.singleAttribute("locale", user.getLocale().name());
+    }
+    if (user.getPhoneNumber() != null) {
+      userRepresentation.singleAttribute("phoneNumber", user.getPhoneNumber());
+    }
+    if (user.getProfilePicture() != null) {
+      userRepresentation.singleAttribute("profilePicture", user.getProfilePicture());
+    }
     keycloak.realm(realm).users().get(user.getId()).update(userRepresentation);
 
     return this.findById(user.getId())

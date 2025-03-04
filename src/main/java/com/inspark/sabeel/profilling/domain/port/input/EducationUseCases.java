@@ -15,15 +15,6 @@ public interface EducationUseCases {
   Education save(Education education);
 
   /**
-   * Modifies an existing Education entity for a specific user.
-   *
-   * @param education the Education entity with updated information
-   * @param userId the UUID of the user whose Education entity is to be modified
-   * @return the modified Education entity
-   */
-  Education modify(Education education, UUID userId);
-
-  /**
    * Retrieves an Education entity by the user's UUID.
    *
    * @param userId the UUID of the user

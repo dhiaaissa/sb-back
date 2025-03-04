@@ -18,24 +18,21 @@ public class UserConstraintJpaAdapter implements UserConstraints {
   private final UserProfileMapper userProfileMapper;
 
   @Override
-  public UserConstraint save(UserConstraint userConstraints) {
-    UserConstraintEntity userConstraintEntity =
-        userProfileMapper.toUserConstraintEntity(userConstraints);
-    return userProfileMapper.toUserConstraint(userConstraintRepository.save(userConstraintEntity));
-  }
-
-  @Override
-  public UserConstraint modify(UserConstraint userConstraints, UUID userId) {
+  public UserConstraint save(UserConstraint userConstraints, UUID userId) {
     UserConstraintEntity oldUserConstraint =
         userConstraintRepository.findByUserId(userId).orElse(null);
-    if (oldUserConstraint == null) {
-      return save(userConstraints);
-    }
+
     UserConstraintEntity newUserConstraint =
         userProfileMapper.toUserConstraintEntity(userConstraints);
-    UserConstraintEntity updatedUserConstraint =
-        userProfileMapper.partialUpdateUserConstraint(newUserConstraint, oldUserConstraint);
-    return userProfileMapper.toUserConstraint(userConstraintRepository.save(updatedUserConstraint));
+
+    if (oldUserConstraint != null) {
+      UserConstraintEntity updatedUserConstraint =
+          userProfileMapper.partialUpdateUserConstraint(newUserConstraint, oldUserConstraint);
+      return userProfileMapper.toUserConstraint(
+          userConstraintRepository.save(updatedUserConstraint));
+    }
+
+    return userProfileMapper.toUserConstraint(userConstraintRepository.save(newUserConstraint));
   }
 
   @Override
