@@ -33,6 +33,7 @@ public class JobOfferController {
     return ResponseEntity.ok(jobOffers);
   }
 
+  @GetMapping("/page")
   public ResponseEntity<CustomPage<JobOfferDto>> findAllPaginated(
       @RequestParam(defaultValue = "10") int size,
       @RequestParam(defaultValue = "") String search,

@@ -1,7 +1,6 @@
 -- Author: Oussema sahbeni
 -- Date: 2025-02-27
 
--- Create job_offers table (child table of opportunities)
 CREATE TABLE job_offers
 (
     id               UUID PRIMARY KEY,
@@ -10,17 +9,25 @@ CREATE TABLE job_offers
     domain           VARCHAR  NOT NULL,
     type             VARCHAR  NOT NULL,
     target_audience  VARCHAR  NOT NULL,
-    duration         VARCHAR  NOT NULL,
+    employment_type  VARCHAR  NOT NULL,
+    required_diploma VARCHAR  NOT NULL,
+    job_offer_type   VARCHAR  NOT NULL,
+    score            DOUBLE PRECISION,
+    --     Location
+    address          VARCHAR(255),
+    city             VARCHAR(100),
+    state            VARCHAR(100),
+    country          VARCHAR(100),
+    latitude         DOUBLE PRECISION,
+    longitude        DOUBLE PRECISION,
+    --     Auditing
     created_by       VARCHAR(255),
     last_modified_by VARCHAR(255),
     created_at       TIMESTAMP WITHOUT TIME ZONE,
     updated_at       TIMESTAMP WITHOUT TIME ZONE,
-    version          SMALLINT NOT NULL,
-    employment_type  VARCHAR  NOT NULL,
-    sector           VARCHAR  NOT NULL
+    version          SMALLINT NOT NULL
 );
 
--- Create trainings table (another child table of opportunities)
 CREATE TABLE trainings
 (
     id               UUID PRIMARY KEY,
@@ -29,19 +36,23 @@ CREATE TABLE trainings
     domain           VARCHAR  NOT NULL,
     type             VARCHAR  NOT NULL,
     target_audience  VARCHAR  NOT NULL,
-    duration         VARCHAR  NOT NULL,
     requirement      VARCHAR  NOT NULL,
+    start_date       TIMESTAMP WITHOUT TIME ZONE,
+    duration_in_days SMALLINT NOT NULL,
+    score            DOUBLE PRECISION,
+    village_name     VARCHAR(255),
+    cost             VARCHAR(255),
+    --     Location
+    address          VARCHAR(255),
+    city             VARCHAR(100),
+    state            VARCHAR(100),
+    country          VARCHAR(100),
+    latitude         DOUBLE PRECISION,
+    longitude        DOUBLE PRECISION,
+    --     Auditing
     created_by       VARCHAR(255),
     last_modified_by VARCHAR(255),
     created_at       TIMESTAMP WITHOUT TIME ZONE,
     updated_at       TIMESTAMP WITHOUT TIME ZONE,
     version          SMALLINT NOT NULL
-);
-
--- Create job_offer_skills join table
-CREATE TABLE job_offer_skills
-(
-    job_offer_id UUID NOT NULL REFERENCES job_offers (id) ON DELETE CASCADE,
-    skill_id     UUID NOT NULL REFERENCES skills (id) ON DELETE CASCADE,
-    PRIMARY KEY (job_offer_id, skill_id)
 );

@@ -5,9 +5,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface WorkExperiences {
-  WorkExperience save(WorkExperience workExperience);
 
-  WorkExperience modify(WorkExperience workExperience, UUID userId);
+  WorkExperience save(WorkExperience workExperience, UUID userId);
 
   WorkExperience getByUserId(UUID userId);
 

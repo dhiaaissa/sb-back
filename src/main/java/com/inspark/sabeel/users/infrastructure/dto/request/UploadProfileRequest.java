@@ -1,5 +1,6 @@
 package com.inspark.sabeel.users.infrastructure.dto.request;
 
+import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import java.time.LocalDate;
@@ -12,4 +13,4 @@ public record UploadProfileRequest(
     Gender gender,
     String secondaryPhoneNumber,
     String villageName,
-    String streetName) {}
+    Location location) {}

@@ -2,6 +2,7 @@ package com.inspark.sabeel.auth.infra.mapper;
 
 import com.inspark.sabeel.auth.domain.model.AccessToken;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
+import com.inspark.sabeel.auth.infra.dto.request.PartnerRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.SignupDto;
 import com.inspark.sabeel.auth.infra.dto.request.UpdateUserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.UserRequestDto;
@@ -22,6 +23,8 @@ public abstract class DtoMapper {
   public abstract AuthUser toAuthUser(UserRequestDto userRequestDto);
 
   public abstract AuthUser toAuthUser(UpdateUserRequestDto userRequestDto);
+
+  public abstract AuthUser toAuthUser(PartnerRequestDto partnerRequestDto);
 
   public abstract List<UserDto> toUserDtoList(List<AuthUser> users);
 }

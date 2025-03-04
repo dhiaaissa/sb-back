@@ -2,9 +2,10 @@ package com.inspark.sabeel.partners.infrastructure.entity;
 
 import static jakarta.persistence.EnumType.STRING;
 
+import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import com.inspark.sabeel.partners.domain.enums.EmploymentType;
+import com.inspark.sabeel.partners.domain.enums.JobOfferType;
 import jakarta.persistence.*;
-import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,13 +24,10 @@ public class JobOfferEntity extends OpportunityEntity {
   @Column(name = "employment_type", nullable = false)
   private EmploymentType employmentType;
 
-  @Column(name = "sector", nullable = false)
-  private String sector;
+  @Enumerated(STRING)
+  private JobOfferType jobOfferType;
 
-  @ManyToMany
-  @JoinTable(
-      name = "job_offer_skills",
-      joinColumns = @JoinColumn(name = "job_offer_id"),
-      inverseJoinColumns = @JoinColumn(name = "skill_id"))
-  private Set<SkillEntity> skills;
+  @Enumerated(STRING)
+  @Column(name = "required_diploma", nullable = false)
+  private DiplomaType requiredDiploma;
 }

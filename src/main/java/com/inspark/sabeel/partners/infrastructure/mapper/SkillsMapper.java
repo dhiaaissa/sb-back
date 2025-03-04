@@ -2,6 +2,7 @@ package com.inspark.sabeel.partners.infrastructure.mapper;
 
 import com.inspark.sabeel.partners.domain.model.Skill;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddSkillDto;
+import com.inspark.sabeel.partners.infrastructure.dto.request.SkillRequestDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.SkillDto;
 import com.inspark.sabeel.partners.infrastructure.entity.SkillEntity;
 import java.util.List;
@@ -14,6 +15,8 @@ public abstract class SkillsMapper {
   public abstract List<Skill> toModelsFromAdd(List<AddSkillDto> addSkillDtoList);
 
   public abstract Skill toModel(SkillDto skillDto);
+
+  public abstract Skill fromRequestDto(SkillRequestDto skillRequestDto);
 
   public abstract List<Skill> toModels(List<SkillDto> skillDtoList);
 

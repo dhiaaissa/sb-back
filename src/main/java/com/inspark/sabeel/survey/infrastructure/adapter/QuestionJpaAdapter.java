@@ -1,0 +1,32 @@
+package com.inspark.sabeel.survey.infrastructure.adapter;
+
+import com.inspark.sabeel.survey.domain.model.Question;
+import com.inspark.sabeel.survey.domain.port.output.QuestionRepositoryPort;
+import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
+import com.inspark.sabeel.survey.infrastructure.mapper.QuestionMapper;
+import com.inspark.sabeel.survey.infrastructure.repository.QuestionRepository;
+import com.inspark.sabeel.survey.infrastructure.repository.SurveyRepository;
+import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.UUID;
+
+@Component
+@RequiredArgsConstructor
+@Transactional
+public class QuestionJpaAdapter implements QuestionRepositoryPort {
+
+    private final QuestionRepository questionRepository;
+    private final QuestionMapper questionMapper;
+    private final SurveyRepository surveyRepository;
+
+
+    @Override
+    public Question findQuestionBySurveyIdAndOrder(UUID surveyId, Integer order) {
+        QuestionEntity questionEntity = questionRepository.findBySurveyIdAndOrder(surveyId, order)
+                .orElseThrow(() -> new EntityNotFoundException("Question not found"));
+        return questionMapper.toQuestion(questionEntity);
+    }
+}

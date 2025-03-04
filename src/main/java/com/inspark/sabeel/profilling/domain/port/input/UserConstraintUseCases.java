@@ -15,15 +15,6 @@ public interface UserConstraintUseCases {
   UserConstraint save(UserConstraint userConstraints);
 
   /**
-   * Modifies an existing UserConstraint entity for a specific user.
-   *
-   * @param userConstraints the UserConstraint entity with updated information
-   * @param userId the UUID of the user whose UserConstraint entity is to be modified
-   * @return the modified UserConstraint entity
-   */
-  UserConstraint modify(UserConstraint userConstraints, UUID userId);
-
-  /**
    * Retrieves a UserConstraint entity by the user's UUID.
    *
    * @param userId the UUID of the user

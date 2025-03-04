@@ -14,7 +14,6 @@ public class AuthUser {
   private String id;
   private String firstName;
   private String lastName;
-  private String fullName;
   private String username;
   private String email;
   private List<Role> roles;
@@ -22,8 +21,8 @@ public class AuthUser {
   private Locale locale;
   private String phoneNumber;
   private String profilePicture;
-  private boolean enabled;
-  private boolean emailVerified;
+  private Boolean enabled;
+  private Boolean emailVerified;
   private Instant createdAt;
   private Map<String, List<String>> attributes;
 

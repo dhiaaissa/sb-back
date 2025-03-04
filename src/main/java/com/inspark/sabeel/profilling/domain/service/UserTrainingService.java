@@ -16,12 +16,7 @@ public class UserTrainingService implements UserTrainingUseCases {
 
   @Override
   public UserTraining save(UserTraining userTraining) {
-    return userTrainings.save(userTraining);
-  }
-
-  @Override
-  public UserTraining modify(UserTraining userTraining, UUID userId) {
-    return userTrainings.modify(userTraining, userId);
+    return userTrainings.save(userTraining, userTraining.getUserId());
   }
 
   @Override

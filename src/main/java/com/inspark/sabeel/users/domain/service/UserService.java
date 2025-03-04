@@ -88,7 +88,7 @@ public class UserService implements UserUseCases {
     user.setSecondaryPhoneNumber(uploadProfileRequest.secondaryPhoneNumber());
     user.setGender(uploadProfileRequest.gender());
     user.setVillageName(uploadProfileRequest.villageName());
-    user.setStreetName(uploadProfileRequest.streetName());
+    user.setLocation(uploadProfileRequest.location());
     return users.update(user);
   }
 }

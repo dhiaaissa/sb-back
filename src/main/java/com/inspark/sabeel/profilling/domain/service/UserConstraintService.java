@@ -16,12 +16,7 @@ public class UserConstraintService implements UserConstraintUseCases {
 
   @Override
   public UserConstraint save(UserConstraint userConstraint) {
-    return userConstraints.save(userConstraint);
-  }
-
-  @Override
-  public UserConstraint modify(UserConstraint userConstraint, UUID userId) {
-    return userConstraints.modify(userConstraint, userId);
+    return userConstraints.save(userConstraint, userConstraint.getUserId());
   }
 
   @Override

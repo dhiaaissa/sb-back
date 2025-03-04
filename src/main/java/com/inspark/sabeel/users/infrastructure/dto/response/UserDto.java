@@ -21,7 +21,6 @@ public record UserDto(
     NotificationPreference notificationPreference,
     String maritalStatus,
     String villageName,
-    String streetName,
     Location location,
     Instant createdAt,
     Instant updatedAt,

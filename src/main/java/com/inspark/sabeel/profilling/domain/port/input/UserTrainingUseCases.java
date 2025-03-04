@@ -15,15 +15,6 @@ public interface UserTrainingUseCases {
   UserTraining save(UserTraining userTraining);
 
   /**
-   * Modifies an existing Training entity for a specific user.
-   *
-   * @param userTraining the Training entity with updated information
-   * @param userId the UUID of the user whose Training entity is to be modified
-   * @return the modified Training entity
-   */
-  UserTraining modify(UserTraining userTraining, UUID userId);
-
-  /**
    * Retrieves a Training entity by the user's UUID.
    *
    * @param userId the UUID of the user

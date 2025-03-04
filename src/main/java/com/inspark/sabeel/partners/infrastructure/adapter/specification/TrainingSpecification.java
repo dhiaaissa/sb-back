@@ -1,6 +1,5 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.specification;
 
-import com.inspark.sabeel.partners.infrastructure.entity.OpportunityEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
 import org.springframework.data.jpa.domain.Specification;
 

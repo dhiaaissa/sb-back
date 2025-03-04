@@ -5,9 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface Educations {
-  Education save(Education education);
-
-  Education modify(Education education, UUID userId);
+  Education save(Education education, UUID userId);
 
   Education getByUserId(UUID userId);
 

@@ -1,22 +1,15 @@
 package com.inspark.sabeel.partners.domain.model;
 
 import com.inspark.sabeel.partners.domain.enums.AudienceType;
-import com.inspark.sabeel.partners.domain.enums.DurationType;
 import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.shared.AbstractAuditingModel;
-import jakarta.persistence.Column;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.inspark.sabeel.shared.entity.Location;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
-
-import java.util.UUID;
-
-import static jakarta.persistence.EnumType.STRING;
 
 @Getter
 @Setter
@@ -36,7 +29,8 @@ public class Opportunity extends AbstractAuditingModel {
   private OpportunityType type;
 
   //  private PartnerEntity partner;
-  private AudienceType targetAudience;
 
-  private DurationType duration;
+  private Integer score;
+  private Location location;
+  private AudienceType targetAudience;
 }
