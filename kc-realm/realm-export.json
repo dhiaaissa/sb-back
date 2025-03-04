@@ -68,6 +68,15 @@
         "attributes": {}
       },
       {
+        "id": "8b071b84-3ffc-4f42-acf3-97603a23eb8d",
+        "name": "partner",
+        "description": "Partner Role",
+        "composite": false,
+        "clientRole": false,
+        "containerId": "24e5628e-1b61-4410-8190-216c8877ea04",
+        "attributes": {}
+      },
+      {
         "id": "c3e4cc09-68d8-44b6-8eed-58cffbbc58c1",
         "name": "default-roles-sabeel",
         "description": "${role_default-roles}",
@@ -797,7 +806,7 @@
       "attributes": {
         "realm_client": "false",
         "oidc.ciba.grant.enabled": "false",
-        "client.secret.creation.time": "1740771656",
+        "client.secret.creation.time": "1740999348",
         "backchannel.logout.session.required": "true",
         "post.logout.redirect.uris": "+",
         "frontchannel.logout.session.required": "true",
@@ -1931,14 +1940,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
-            "saml-user-property-mapper",
-            "oidc-usermodel-property-mapper",
             "oidc-usermodel-attribute-mapper",
+            "saml-user-attribute-mapper",
+            "oidc-usermodel-property-mapper",
             "oidc-full-name-mapper",
             "oidc-address-mapper",
+            "saml-user-property-mapper",
             "oidc-sha256-pairwise-sub-mapper",
-            "saml-role-list-mapper",
-            "saml-user-attribute-mapper"
+            "saml-role-list-mapper"
           ]
         }
       },
@@ -2002,14 +2011,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
+            "saml-user-attribute-mapper",
+            "oidc-sha256-pairwise-sub-mapper",
+            "oidc-address-mapper",
+            "oidc-usermodel-property-mapper",
             "oidc-full-name-mapper",
             "saml-user-property-mapper",
             "saml-role-list-mapper",
-            "oidc-address-mapper",
-            "saml-user-attribute-mapper",
-            "oidc-sha256-pairwise-sub-mapper",
-            "oidc-usermodel-attribute-mapper",
-            "oidc-usermodel-property-mapper"
+            "oidc-usermodel-attribute-mapper"
           ]
         }
       }

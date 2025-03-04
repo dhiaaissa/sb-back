@@ -58,6 +58,19 @@ public class SkillsJpaAdapter implements Skills {
   }
 
   @Override
+  public void incrementProfileUsageCount(List<Skill> skills) {
+    List<SkillEntity> skillEntities = mapper.toEntities(skills);
+    skillEntities.forEach(
+        skillEntity -> {
+          skillEntity.setPopularityScore(
+              skillEntity.calculatePopularityScore(skillEntity.getProfileUsageCount()));
+          skillEntity.setProfileUsageCount(skillEntity.getProfileUsageCount() + 1);
+        });
+
+    skillRepository.saveAll(skillEntities);
+  }
+
+  @Override
   public void deleteById(UUID id) {
     findById(id)
         .orElseThrow(

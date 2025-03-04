@@ -20,6 +20,8 @@ public interface Skills {
 
   Page<Skill> findAllPaginated(String search, Pageable pageable);
 
+  void incrementProfileUsageCount(List<Skill> skills);
+
   void deleteById(UUID id);
 
   void deleteAll();

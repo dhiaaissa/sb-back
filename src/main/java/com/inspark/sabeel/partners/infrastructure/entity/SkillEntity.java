@@ -25,9 +25,10 @@ public class SkillEntity extends AbstractAuditingEntity {
   @Column(name = "profile_usage_count", nullable = false)
   private int profileUsageCount;
 
-  @Column(name = "job_offer_usage_count", nullable = false)
-  private int jobOfferUsageCount;
-
   @Column(name = "popularity_score")
   private double popularityScore;
+
+  public double calculatePopularityScore(int profileUsageCount) {
+    return profileUsageCount * 0.1;
+  }
 }

@@ -115,7 +115,6 @@ public class UserProfileController {
   public ResponseEntity<WorkExperienceResponseDTO> uploadWorkExperiences(
       @Valid @RequestBody WorkExperienceRequestDTO request) {
     UUID userId = AuthUtils.getCurrentUserId();
-
     WorkExperience workExperience = userProfileMapper.toWorkExperience(request, userId);
     Set<Skill> skills =
         request.skills().stream().map(skillsMapper::fromRequestDto).collect(Collectors.toSet());

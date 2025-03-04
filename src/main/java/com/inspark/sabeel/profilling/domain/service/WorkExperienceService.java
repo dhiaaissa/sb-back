@@ -2,6 +2,7 @@ package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.Skill;
+import com.inspark.sabeel.partners.domain.port.output.Skills;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 import com.inspark.sabeel.profilling.domain.port.input.WorkExperienceUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.WorkExperiences;
@@ -18,16 +19,18 @@ public class WorkExperienceService implements WorkExperienceUseCases {
 
   private final WorkExperiences workExperiences;
   private final Users users;
+  private final Skills skills;
 
   @Override
-  public WorkExperience save(WorkExperience workExperience, Set<Skill> skills, UUID userId) {
+  public WorkExperience save(WorkExperience workExperience, Set<Skill> skillsSet, UUID userId) {
     User user =
         users
             .findById(userId)
             .orElseThrow(
                 () ->
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-    user.setSkills(skills);
+    user.setSkills(skillsSet);
+    skills.incrementProfileUsageCount(skillsSet.stream().toList());
     users.update(user);
     return workExperiences.save(workExperience);
   }
