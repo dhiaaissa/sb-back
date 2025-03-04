@@ -30,7 +30,8 @@ public class PartnerService implements PartnerUseCases {
     partner.setLogo(savedProfilePicture.url());
     AuthUser partnerUser = new AuthUser();
     partnerUser.setEmail(partner.getContactEmail());
-    partnerUser.setUsername(partner.getName());
+    partnerUser.setUsername(partner.getContactEmail());
+    partnerUser.setLastName(partner.getName());
     partnerUser.setFirstName(partner.getName());
     partnerUser.setPhoneNumber(partner.getContactPhone());
     partnerUser.setProfilePicture(savedProfilePicture.url());

@@ -5,7 +5,7 @@ import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
 import com.inspark.sabeel.auth.infra.mapper.AuthMapper;
-import com.inspark.sabeel.exception.ExistsException;
+import com.inspark.sabeel.exception.BadRequestException;
 import com.inspark.sabeel.exception.NotFoundException;
 import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.WebApplicationException;
@@ -214,9 +214,14 @@ public class KeycloakUserAdapter implements IdentityProvider {
     try {
       Locale locale = Locale.ar;
       UserRepresentation userRepresentation = authMapper.toUserRepresentation(authUser);
-      userRepresentation.setAttributes(
-          Map.of(
-              "phoneNumber", List.of(authUser.getPhoneNumber()), "locale", List.of(locale.name())));
+      Map<String, List<String>> attributes = new HashMap<>();
+      attributes.put("phoneNumber", List.of(authUser.getPhoneNumber()));
+      attributes.put("locale", List.of(locale.name()));
+
+      if (authUser.getProfilePicture() != null) {
+        attributes.put("profilePicture", List.of(authUser.getProfilePicture()));
+      }
+      userRepresentation.setAttributes(attributes);
       userRepresentation.setEnabled(enabled);
       userRepresentation.setEmailVerified(emailVerified);
       userRepresentation.setUsername(authUser.getUsername());
@@ -256,7 +261,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
               () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
     } catch (WebApplicationException e) {
       log.error("Error creating user with email: {}", authUser.getEmail(), e);
-      throw new ExistsException(ExistsException.ExistsExceptionType.USER_ALREADY_EXISTS);
+      throw new BadRequestException(BadRequestException.BadRequestExceptionType.INVALID_REQUEST);
     }
   }
 
