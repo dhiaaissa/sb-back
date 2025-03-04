@@ -5,8 +5,6 @@ import com.inspark.sabeel.shared.DoIgnore;
 import com.inspark.sabeel.survey.domain.model.Option;
 import com.inspark.sabeel.survey.domain.model.Question;
 import com.inspark.sabeel.survey.domain.model.Survey;
-import com.inspark.sabeel.survey.infrastructure.dto.request.OptionRequestDto;
-import com.inspark.sabeel.survey.infrastructure.dto.request.QuestionRequestDTO;
 import com.inspark.sabeel.survey.infrastructure.dto.request.SurveyRequestDTO;
 import com.inspark.sabeel.survey.infrastructure.dto.response.SurveyResponseDTO;
 import com.inspark.sabeel.survey.infrastructure.entities.OptionsEntity;
@@ -14,6 +12,9 @@ import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.SurveyEntity;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
+import org.mapstruct.Named;
+
+import java.util.UUID;
 
 @Mapper(componentModel = "spring")
 public abstract class SurveyMapper {
@@ -30,6 +31,11 @@ public abstract class SurveyMapper {
   public abstract Survey mapToSurvey(
       SurveyEntity surveyEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
+  public abstract Survey toSurvey(SurveyRequestDTO surveyRequestDTO);
+
+  public abstract SurveyResponseDTO toSurveyResponseDTO(Survey survey);
+
+  // Convenience methods
   @DoIgnore
   public QuestionEntity toQuestionEntity(Question question) {
     return mapToQuestionEntity(question, new CycleAvoidingMappingContext());
@@ -49,12 +55,4 @@ public abstract class SurveyMapper {
   public Survey toSurvey(SurveyEntity surveyEntity) {
     return mapToSurvey(surveyEntity, new CycleAvoidingMappingContext());
   }
-
-  public abstract Survey toSurvey(SurveyRequestDTO surveyRequestDTO);
-
-  public abstract SurveyResponseDTO toSurveyResponseDTO(Survey survey);
-
-  public abstract Question toQuestionFromRequest(QuestionRequestDTO question);
-
-  public abstract Option toOptionrFromRequest(OptionRequestDto optionRequestDto);
 }

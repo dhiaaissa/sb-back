@@ -31,6 +31,7 @@ CREATE TABLE question_options
     id               UUID PRIMARY KEY,
     value            TEXT     NOT NULL,
     option_order     INTEGER,
+    option_score     INTEGER,
     question_id      UUID     NOT NULL,
     created_by       VARCHAR(255),
     last_modified_by VARCHAR(255),
@@ -43,14 +44,15 @@ CREATE TABLE question_options
 CREATE TABLE user_answers
 (
     id               UUID PRIMARY KEY,
-    user_answer      TEXT,
+    user_id          UUID     NOT NULL,
     question_id      UUID     NOT NULL,
-    option_id        UUID,
+    option_id        UUID     NOT NULL,
     created_by       VARCHAR(255),
     last_modified_by VARCHAR(255),
     created_at       TIMESTAMP WITHOUT TIME ZONE,
     updated_at       TIMESTAMP WITHOUT TIME ZONE,
     version          SMALLINT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id),
     FOREIGN KEY (question_id) REFERENCES survey_questions (id),
     FOREIGN KEY (option_id) REFERENCES question_options (id)
 );

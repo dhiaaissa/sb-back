@@ -8,4 +8,4 @@ public record SurveyResponseDTO(
     String title,
     String description,
     String category,
-    List<QuestionResponseDTO> questions) {}
+    List<QuestionResponseForSurvey> questions) {}

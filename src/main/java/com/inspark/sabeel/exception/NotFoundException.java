@@ -99,7 +99,19 @@ public class NotFoundException extends ApplicationException {
     JOB_OFFER_NOT_FOUND(
         "error.server.not-found.job-offer.title",
         "error.server.not-found.job-offer.msg",
-        "Job Offer not found : {0}");
+        "Job Offer not found : {0}"),
+    SURVEY_NOT_FOUND(
+        "error.server.not-found.survey.title",
+        "error.server.not-found.survey.msg",
+        "Survey not found : {0}"),
+    QUESTION_NOT_FOUND(
+        "error.server.not-found.question.title",
+        "error.server.not-found.question.msg",
+        "Question not found : {0}"),
+    OPTION_NOT_FOUND(
+        "error.server.not-found.option.title",
+        "error.server.not-found.option.msg",
+        "Option not found : {0}");
 
     private final String messageKey;
     private final String titleKey;
