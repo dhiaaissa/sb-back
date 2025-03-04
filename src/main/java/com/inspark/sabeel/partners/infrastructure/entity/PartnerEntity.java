@@ -21,7 +21,7 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "partners")
 public class PartnerEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+  @Id private UUID id;
 
   @Column(name = "name", nullable = false)
   private String name;

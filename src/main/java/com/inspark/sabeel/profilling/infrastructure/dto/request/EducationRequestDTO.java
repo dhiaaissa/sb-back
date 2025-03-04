@@ -7,4 +7,4 @@ public record EducationRequestDTO(
     @NotNull(message = "Level of education is required")
         @NotBlank(message = "Level of education is required")
         String levelOfEducation,
-        String typeOfEducation) {}
+    String typeOfEducation) {}

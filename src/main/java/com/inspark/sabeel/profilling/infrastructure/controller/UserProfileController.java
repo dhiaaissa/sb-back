@@ -54,7 +54,7 @@ public class UserProfileController {
     UUID userId = AuthUtils.getCurrentUserId();
 
     Education education = userProfileMapper.toEducation(educationRequestDTO, userId);
-    Education savedEducation = educationUseCases.modify(education, userId);
+    Education savedEducation = educationUseCases.save(education);
     return ResponseEntity.ok(userProfileMapper.toEducationResponseDTO(savedEducation));
   }
 
@@ -90,7 +90,7 @@ public class UserProfileController {
     UUID userId = AuthUtils.getCurrentUserId();
 
     UserTraining userTraining = userProfileMapper.toTraining(trainingRequestDTO, userId);
-    UserTraining savedUserTraining = userTrainingUseCases.modify(userTraining, userId);
+    UserTraining savedUserTraining = userTrainingUseCases.save(userTraining);
     return ResponseEntity.ok(userProfileMapper.toTrainingResponseDTO(savedUserTraining));
   }
 
@@ -176,7 +176,7 @@ public class UserProfileController {
 
     UserConstraint userConstraint =
         userProfileMapper.toUserConstraint(userConstraintsRequestDTO, userId);
-    UserConstraint savedUserConstraint = useConstraintUseCases.modify(userConstraint, userId);
+    UserConstraint savedUserConstraint = useConstraintUseCases.save(userConstraint);
     return ResponseEntity.ok(userProfileMapper.toUserConstraintResponseDTO(savedUserConstraint));
   }
 

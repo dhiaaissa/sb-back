@@ -18,21 +18,15 @@ public class UserTrainingJpaAdapter implements UserTrainings {
   private final UserProfileMapper userProfileMapper;
 
   @Override
-  public UserTraining save(UserTraining userTraining) {
-    UserTrainingEntity userTrainingEntity = userProfileMapper.toTrainingEntity(userTraining);
-    return userProfileMapper.toTraining(userTrainingRepository.save(userTrainingEntity));
-  }
-
-  @Override
-  public UserTraining modify(UserTraining userTraining, UUID userId) {
+  public UserTraining save(UserTraining userTraining, UUID userId) {
     UserTrainingEntity oldTraining = userTrainingRepository.findByUserId(userId).orElse(null);
-    if (oldTraining == null) {
-      return save(userTraining);
-    }
     UserTrainingEntity userTrainingEntity = userProfileMapper.toTrainingEntity(userTraining);
-    UserTrainingEntity updatedTraining =
-        userProfileMapper.partialUpdateTraining(userTrainingEntity, oldTraining);
-    return userProfileMapper.toTraining(userTrainingRepository.save(updatedTraining));
+    if (oldTraining != null) {
+      UserTrainingEntity updatedTraining =
+          userProfileMapper.partialUpdateTraining(userTrainingEntity, oldTraining);
+      return userProfileMapper.toTraining(userTrainingRepository.save(updatedTraining));
+    }
+    return userProfileMapper.toTraining(userTrainingRepository.save(userTrainingEntity));
   }
 
   @Override

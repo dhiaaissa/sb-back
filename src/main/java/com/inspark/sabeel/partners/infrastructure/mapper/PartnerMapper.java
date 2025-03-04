@@ -3,6 +3,7 @@ package com.inspark.sabeel.partners.infrastructure.mapper;
 import com.inspark.sabeel.auth.infra.dto.request.PartnerRequestDto;
 import com.inspark.sabeel.partners.domain.model.Partner;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddPartnerDto;
+import com.inspark.sabeel.partners.infrastructure.dto.request.UpdatePartnerDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerResponseDto;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import java.util.List;
@@ -18,6 +19,8 @@ public interface PartnerMapper {
   Partner toModel(PartnerEntity partnerEntity);
 
   Partner toModelFromAdd(AddPartnerDto partnerDto);
+
+  Partner toModelFromUpdate(UpdatePartnerDto partnerDto);
 
   PartnerResponseDto toDto(Partner partner);
 

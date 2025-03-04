@@ -21,8 +21,8 @@ public class AuthUser {
   private Locale locale;
   private String phoneNumber;
   private String profilePicture;
-  private boolean enabled;
-  private boolean emailVerified;
+  private Boolean enabled;
+  private Boolean emailVerified;
   private Instant createdAt;
   private Map<String, List<String>> attributes;
 

@@ -18,24 +18,19 @@ public class WorkExperienceJpaAdapter implements WorkExperiences {
   private final UserProfileMapper userProfileMapper;
 
   @Override
-  public WorkExperience save(WorkExperience workExperience) {
-    WorkExperienceEntity workExperienceEntity =
-        userProfileMapper.toWorkExperienceEntity(workExperience);
-    return userProfileMapper.toWorkExperience(workExperienceRepository.save(workExperienceEntity));
-  }
-
-  @Override
-  public WorkExperience modify(WorkExperience workExperience, UUID userId) {
+  public WorkExperience save(WorkExperience workExperience, UUID userId) {
     WorkExperienceEntity oldWorkExperience =
         workExperienceRepository.findByUserId(userId).orElse(null);
-    if (oldWorkExperience == null) {
-      return save(workExperience);
-    }
+
     WorkExperienceEntity newWorkExperience =
         userProfileMapper.toWorkExperienceEntity(workExperience);
-    WorkExperienceEntity updatedWorkExperience =
-        userProfileMapper.partialUpdateWorkExperience(newWorkExperience, oldWorkExperience);
-    return userProfileMapper.toWorkExperience(workExperienceRepository.save(updatedWorkExperience));
+    if (oldWorkExperience != null) {
+      WorkExperienceEntity updatedWorkExperience =
+          userProfileMapper.partialUpdateWorkExperience(newWorkExperience, oldWorkExperience);
+      return userProfileMapper.toWorkExperience(
+          workExperienceRepository.save(updatedWorkExperience));
+    }
+    return userProfileMapper.toWorkExperience(workExperienceRepository.save(newWorkExperience));
   }
 
   @Override

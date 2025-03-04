@@ -35,7 +35,8 @@ public class PartnerService implements PartnerUseCases {
     partnerUser.setFirstName(partner.getName());
     partnerUser.setPhoneNumber(partner.getContactPhone());
     partnerUser.setProfilePicture(savedProfilePicture.url());
-    identityProviderService.createPartner(partnerUser);
+    AuthUser savedUser = identityProviderService.createPartner(partnerUser);
+    partner.setId(UUID.fromString(savedUser.getId()));
     return partners.save(partner);
   }
 
@@ -46,17 +47,29 @@ public class PartnerService implements PartnerUseCases {
 
   @Override
   public Partner update(Partner partner, MultipartFile logo) {
+    AuthUser partnerUser = new AuthUser();
+    partnerUser.setId(partner.getId().toString());
+    partnerUser.setEmail(partner.getContactEmail());
+    partnerUser.setUsername(partner.getContactEmail());
+    partnerUser.setLastName(partner.getName());
+    partnerUser.setFirstName(partner.getName());
+    partnerUser.setPhoneNumber(partner.getContactPhone());
+
     if (logo != null) {
-      String oldLogo = findById(partner.getId()).getLogo();
+      Partner OldPartner = findById(partner.getId());
+      String oldLogo = OldPartner.getLogo();
       if (oldLogo != null) {
         String newLogo = cloudStorage.uploadFile(logo).url();
         partner.setLogo(newLogo);
+        partnerUser.setProfilePicture(partner.getLogo());
         cloudStorage.deleteFile(oldLogo);
       }
       Blob savedProfilePicture = cloudStorage.uploadFile(logo);
       partner.setLogo(savedProfilePicture.url());
     }
-    return partners.save(partner);
+    identityProviderService.update(partnerUser);
+
+    return partners.update(partner, partner.getId());
   }
 
   @Override
