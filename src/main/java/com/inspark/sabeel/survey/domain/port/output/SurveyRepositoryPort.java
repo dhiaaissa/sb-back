@@ -15,6 +15,4 @@ public interface SurveyRepositoryPort {
     List<Survey> findSurveysByCategory(String category);
 
     List<Survey> findAllSurveys();
-
-
 }

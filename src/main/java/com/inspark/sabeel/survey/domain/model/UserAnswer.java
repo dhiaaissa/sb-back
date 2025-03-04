@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -13,7 +14,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class UserAnswer extends AbstractAuditingModel {
-  private UUID id;
-  private String answer;
-  private Question question;
+
+    private UUID id;
+    private UUID userId;
+    private UUID surveyId;
+    private UUID questionId;
+    private List<Option> options;
+
 }
