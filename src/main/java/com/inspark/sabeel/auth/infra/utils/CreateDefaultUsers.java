@@ -2,6 +2,7 @@ package com.inspark.sabeel.auth.infra.utils;
 
 import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
+import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.repository.AdminRepository;
@@ -129,6 +130,14 @@ public class CreateDefaultUsers {
         List<RoleRepresentation> userRoles = List.of(userRole);
         keycloak.realm(realm).users().get(userId).roles().realmLevel().add(userRoles);
 
+        Location location = new Location();
+        location.setAddress("Dar Chaabane El Fehri");
+        location.setCity("Dar Chaabane");
+        location.setState("Nabeul");
+        location.setCountry("Tunisia");
+        location.setLatitude(36.4700);
+        location.setLongitude(10.7173);
+
         UserEntity defaultUser =
             UserEntity.builder()
                 .id(UUID.fromString(userId))
@@ -137,6 +146,8 @@ public class CreateDefaultUsers {
                 .username(username)
                 .lastName(userLastName)
                 .locale(locale)
+                .location(location)
+                .villageName("Dar Chaabane")
                 .phoneNumber(userPhoneNumber)
                 .build();
 
