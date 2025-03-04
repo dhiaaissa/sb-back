@@ -9,7 +9,6 @@ import com.inspark.sabeel.codegenerator.infrastructure.entity.CodeEntity;
 import com.inspark.sabeel.codegenerator.infrastructure.repository.CodeRepository;
 import com.inspark.sabeel.exception.ExistsException;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
-import com.inspark.sabeel.users.infrastructure.repository.AdminRepository;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -23,7 +22,6 @@ public class KcSyncService {
   private static final Locale DEFAULT_LOCALE = Locale.ar;
   private final UserRepository userRepository;
   private final CodeRepository codeRepository;
-  private final AdminRepository adminRepository;
 
   public Boolean syncUser(KcSyncRequest request) {
 
@@ -43,7 +41,6 @@ public class KcSyncService {
       UserEntity newUser =
           UserEntity.builder()
               .id(UUID.fromString(request.id()))
-              //            .username(request.username())
               .email(request.email())
               .firstName(request.firstName())
               .lastName(request.lastName())
