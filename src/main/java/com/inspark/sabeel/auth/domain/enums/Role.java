@@ -5,7 +5,8 @@ import java.util.Optional;
 public enum Role {
   super_admin,
   admin,
-  user;
+  user,
+  partner;
 
   public static Optional<Role> fromString(String roleStr) {
     for (Role role : Role.values()) {

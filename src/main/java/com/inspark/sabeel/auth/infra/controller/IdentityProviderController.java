@@ -4,6 +4,7 @@ import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.auth.domain.port.input.IdentityProviderUseCases;
+import com.inspark.sabeel.auth.infra.dto.request.PartnerRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.UpdateUserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.request.UserRequestDto;
 import com.inspark.sabeel.auth.infra.dto.response.UserDto;
@@ -136,6 +137,13 @@ public class IdentityProviderController {
   public ResponseEntity<UserDto> createAdmin(@RequestBody @Valid UserRequestDto userRequestDto) {
     AuthUser authUser = dtoMapper.toAuthUser(userRequestDto);
     authUser = this.identityProviderUseCases.createAdmin(authUser);
+    return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
+  }
+
+  @PostMapping("/create/partners")
+  public ResponseEntity<UserDto> createPartner(@RequestBody @Valid PartnerRequestDto partnerRequestDto) {
+    AuthUser authUser = dtoMapper.toAuthUser(partnerRequestDto);
+    authUser = this.identityProviderUseCases.createPartner(authUser);
     return new ResponseEntity<>(dtoMapper.toUserDto(authUser), HttpStatus.OK);
   }
 

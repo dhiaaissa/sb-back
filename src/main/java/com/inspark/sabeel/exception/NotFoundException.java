@@ -92,6 +92,10 @@ public class NotFoundException extends ApplicationException {
         "error.server.not-found.opportunity.title",
         "error.server.not-found.opportunity.msg",
         "Opportunity not found : {0}"),
+    PARTNER_NOT_FOUND(
+        "error.server.not-found.partner.title",
+        "error.server.not-found.partner.msg",
+        "Partner not found : {0}"),
     JOB_OFFER_NOT_FOUND(
         "error.server.not-found.job-offer.title",
         "error.server.not-found.job-offer.msg",

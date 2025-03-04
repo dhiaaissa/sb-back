@@ -48,6 +48,13 @@ public class IdentityProviderService implements IdentityProviderUseCases {
   }
 
   @Override
+  public AuthUser createPartner(AuthUser authUser) {
+    List<String> requiredActions = List.of("UPDATE_PASSWORD");
+    List<Role> roles = List.of(Role.partner);
+    return iamUserRepository.create(authUser, roles, null, requiredActions, true, true, true);
+  }
+
+  @Override
   public AuthUser update(AuthUser authUser) {
     return iamUserRepository.update(authUser);
   }
