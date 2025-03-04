@@ -20,96 +20,96 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class PartnerService implements PartnerUseCases {
 
-    private final Partners partners;
-    private final CloudStorage cloudStorage;
-    private final IdentityProviderService identityProviderService;
+  private final Partners partners;
+  private final CloudStorage cloudStorage;
+  private final IdentityProviderService identityProviderService;
 
-    @Override
-    public Partner save(Partner partner, MultipartFile logo) {
-        Blob savedProfilePicture = cloudStorage.uploadFile(logo);
-        partner.setLogo(savedProfilePicture.url());
-        AuthUser partnerUser = new AuthUser();
-        partnerUser.setEmail(partner.getContactEmail());
-        partnerUser.setFirstName(partner.getName());
-        partnerUser.setPhoneNumber(partner.getContactPhone());
-        partnerUser.setProfilePicture(savedProfilePicture.url());
-        identityProviderService.createPartner(partnerUser);
-        return partners.save(partner);
-    }
+  @Override
+  public Partner save(Partner partner, MultipartFile logo) {
+    Blob savedProfilePicture = cloudStorage.uploadFile(logo);
+    partner.setLogo(savedProfilePicture.url());
+    AuthUser partnerUser = new AuthUser();
+    partnerUser.setEmail(partner.getContactEmail());
+    partnerUser.setUsername(partner.getName());
+    partnerUser.setFirstName(partner.getName());
+    partnerUser.setPhoneNumber(partner.getContactPhone());
+    partnerUser.setProfilePicture(savedProfilePicture.url());
+    identityProviderService.createPartner(partnerUser);
+    return partners.save(partner);
+  }
 
-    @Override
-    public List<Partner> saveAll(List<Partner> partners) {
-        return this.partners.saveAll(partners);
-    }
+  @Override
+  public List<Partner> saveAll(List<Partner> partners) {
+    return this.partners.saveAll(partners);
+  }
 
-    @Override
-    public Partner update(Partner partner, MultipartFile logo) {
-        if(logo != null) {
-            String oldLogo = findById(partner.getId()).getLogo();
-            if(oldLogo != null) {
-                String newLogo = cloudStorage.uploadFile(logo).url();
-                partner.setLogo(newLogo);
-                cloudStorage.deleteFile(oldLogo);
-            }
-            Blob savedProfilePicture = cloudStorage.uploadFile(logo);
-            partner.setLogo(savedProfilePicture.url());
-        }
-        return partners.save(partner);
+  @Override
+  public Partner update(Partner partner, MultipartFile logo) {
+    if (logo != null) {
+      String oldLogo = findById(partner.getId()).getLogo();
+      if (oldLogo != null) {
+        String newLogo = cloudStorage.uploadFile(logo).url();
+        partner.setLogo(newLogo);
+        cloudStorage.deleteFile(oldLogo);
+      }
+      Blob savedProfilePicture = cloudStorage.uploadFile(logo);
+      partner.setLogo(savedProfilePicture.url());
     }
+    return partners.save(partner);
+  }
 
-    @Override
-    public void deleteById(UUID id) {
-        findById(id);
-        partners.deleteById(id);
-    }
+  @Override
+  public void deleteById(UUID id) {
+    findById(id);
+    partners.deleteById(id);
+  }
 
-    @Override
-    public Partner findById(UUID id) {
-        return partners
-            .findById(id)
-            .orElseThrow(
-                    () -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND)
-            );
-    }
+  @Override
+  public Partner findById(UUID id) {
+    return partners
+        .findById(id)
+        .orElseThrow(
+            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+  }
 
-    @Override
-    public Page<Partner> findAllPaginated(String search, Pageable pageable) {
-        return partners.findAllPaginated(search, pageable);
-    }
+  @Override
+  public Page<Partner> findAllPaginated(String search, Pageable pageable) {
+    return partners.findAllPaginated(search, pageable);
+  }
 
-    @Override
-    public List<Partner> findAll() {
-        return partners.findAll();
-    }
+  @Override
+  public List<Partner> findAll() {
+    return partners.findAll();
+  }
 
-    @Override
-    public Blob updateLogo(UUID partnerId, MultipartFile file) {
-        Partner partner = findById(partnerId);
-        Blob uploadFile = cloudStorage.uploadFile(file);
-        String oldLogo = partner.getLogo();
-        try {
-            partner.setLogo(uploadFile.url());
-            partners.update(partner, partnerId);
-            if (oldLogo != null) {
-                cloudStorage.deleteFile(oldLogo);
-            }
-            return uploadFile;
-        } catch (Exception e) {
-            cloudStorage.deleteFile(uploadFile.url());
-            throw e;
-        }
+  @Override
+  public Blob updateLogo(UUID partnerId, MultipartFile file) {
+    Partner partner = findById(partnerId);
+    Blob uploadFile = cloudStorage.uploadFile(file);
+    String oldLogo = partner.getLogo();
+    try {
+      partner.setLogo(uploadFile.url());
+      partners.update(partner, partnerId);
+      if (oldLogo != null) {
+        cloudStorage.deleteFile(oldLogo);
+      }
+      return uploadFile;
+    } catch (Exception e) {
+      cloudStorage.deleteFile(uploadFile.url());
+      throw e;
     }
+  }
 
-    @Override
-    public Boolean deleteLogo(UUID partnerId) {
-        try{
-            Partner partner = findById(partnerId);
-            cloudStorage.deleteFile(partner.getLogo());
-            partner.setLogo(null);
-            partners.update(partner, partnerId);
-            return true;
-        } catch (Exception e) {
-            throw new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND);
-        }
+  @Override
+  public Boolean deleteLogo(UUID partnerId) {
+    try {
+      Partner partner = findById(partnerId);
+      cloudStorage.deleteFile(partner.getLogo());
+      partner.setLogo(null);
+      partners.update(partner, partnerId);
+      return true;
+    } catch (Exception e) {
+      throw new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND);
     }
+  }
 }

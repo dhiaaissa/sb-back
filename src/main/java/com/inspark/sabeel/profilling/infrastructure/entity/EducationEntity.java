@@ -1,10 +1,7 @@
 package com.inspark.sabeel.profilling.infrastructure.entity;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 @Entity
 @SuperBuilder
+@Table(name = "user_educations")
 public class EducationEntity extends AbstractAuditingEntity {
   @Id @GeneratedValue private UUID id;
 

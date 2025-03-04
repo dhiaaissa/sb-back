@@ -1,16 +1,11 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
-import static jakarta.persistence.EnumType.STRING;
-
-import com.inspark.sabeel.auth.domain.enums.Locale;
-import com.inspark.sabeel.shared.AbstractAuditingEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.SkillEntity;
 import com.inspark.sabeel.shared.entity.Location;
-import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
-import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import jakarta.persistence.*;
 import java.time.LocalDate;
-import java.util.UUID;
+import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,42 +19,10 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @Entity
 @Table(name = "users")
-public class UserEntity extends AbstractAuditingEntity {
-
-  @Id private UUID id;
-
-  @Column(name = "first_name", nullable = false)
-  private String firstName;
-
-  @Column(name = "last_name", nullable = false)
-  private String lastName;
-
-  @Column(name = "email", nullable = false, unique = true)
-  private String email;
-
-  @Column(name = "username", nullable = false, unique = true)
-  private String username;
-
-  @Column(name = "phone_number")
-  private String phoneNumber;
+public class UserEntity extends BaseUserEntity {
 
   @Column(name = "secondary_phone_number")
   private String secondaryPhoneNumber;
-
-  @Column(name = "profile_picture")
-  private String profilePicture;
-
-  @Column(name = "locale")
-  @Enumerated(STRING)
-  private Locale locale;
-
-  @Column(name = "gender")
-  @Enumerated(STRING)
-  private Gender gender;
-
-  @Column(name = "notification_preference")
-  @Enumerated(STRING)
-  private NotificationPreference notificationPreference;
 
   @Column(name = "date_of_birth")
   private LocalDate dateOfBirth;
@@ -73,12 +36,10 @@ public class UserEntity extends AbstractAuditingEntity {
   @Column(name = "village_name")
   private String villageName;
 
-  @Column(name = "street_name")
-  private String streetName;
-
-  @PrePersist
-  @PreUpdate
-  public void setEmailToLowerCase() {
-    this.email = this.email.toLowerCase();
-  }
+  @ManyToMany
+  @JoinTable(
+      name = "user_skills",
+      joinColumns = @JoinColumn(name = "user_id"),
+      inverseJoinColumns = @JoinColumn(name = "skill_id"))
+  private Set<SkillEntity> skills;
 }

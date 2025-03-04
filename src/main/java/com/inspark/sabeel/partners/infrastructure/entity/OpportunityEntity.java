@@ -4,6 +4,7 @@ import static jakarta.persistence.EnumType.STRING;
 
 import com.inspark.sabeel.partners.domain.enums.*;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
+import com.inspark.sabeel.shared.entity.Location;
 import jakarta.persistence.*;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
@@ -32,6 +33,10 @@ public class OpportunityEntity extends AbstractAuditingEntity {
   @Column(name = "domain", nullable = false)
   private String domain;
 
+  @Embedded private Location location;
+
+  private Integer score;
+
   @Enumerated(STRING)
   @Column(nullable = false)
   private OpportunityType type;
@@ -43,8 +48,4 @@ public class OpportunityEntity extends AbstractAuditingEntity {
   @Enumerated(STRING)
   @Column(nullable = false)
   private AudienceType targetAudience;
-
-  @Enumerated(STRING)
-  @Column(nullable = false)
-  private DurationType duration;
 }

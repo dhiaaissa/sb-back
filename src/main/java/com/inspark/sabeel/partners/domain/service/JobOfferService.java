@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.input.JobOfferUseCases;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
@@ -18,6 +19,7 @@ public class JobOfferService implements JobOfferUseCases {
 
   @Override
   public JobOffer create(JobOffer joboffer) {
+    joboffer.setType(OpportunityType.JOB_OFFER);
     return this.joboffers.create(joboffer);
   }
 

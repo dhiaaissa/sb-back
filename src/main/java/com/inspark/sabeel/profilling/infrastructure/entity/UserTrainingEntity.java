@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional
 @Entity
-@Table(name = "training_entity")
+@Table(name = "user_trainings")
 public class UserTrainingEntity extends AbstractAuditingEntity {
   @Id @GeneratedValue private UUID id;
 

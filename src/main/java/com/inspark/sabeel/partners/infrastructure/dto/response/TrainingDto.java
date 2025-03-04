@@ -1,11 +1,12 @@
 package com.inspark.sabeel.partners.infrastructure.dto.response;
 
 import com.inspark.sabeel.partners.domain.enums.AudienceType;
-import com.inspark.sabeel.partners.domain.enums.DurationType;
 import com.inspark.sabeel.partners.domain.enums.OpportunityType;
+import com.inspark.sabeel.partners.domain.enums.TrainingCost;
 import com.inspark.sabeel.partners.domain.enums.TrainingRequirement;
-
+import com.inspark.sabeel.shared.entity.Location;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 public record TrainingDto(
@@ -15,7 +16,12 @@ public record TrainingDto(
     String domain,
     OpportunityType type,
     AudienceType targetAudience,
-    DurationType duration,
+    LocalDate startDate,
+    Integer durationInDays,
+    TrainingCost cost,
+    Location location,
+    Integer score,
+    String villageName,
     TrainingRequirement requirement,
     Instant createdAt,
     Instant updatedAt) {}

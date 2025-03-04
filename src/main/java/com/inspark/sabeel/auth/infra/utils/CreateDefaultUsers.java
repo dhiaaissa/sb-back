@@ -65,7 +65,7 @@ public class CreateDefaultUsers {
         adminRepresentation.setRequiredActions(Collections.singletonList("UPDATE_PASSWORD"));
         adminRepresentation.setGroups(Collections.singletonList("admins"));
         CredentialRepresentation adminCredentialRepresentation =
-            KeycloakUtils.createPasswordCredentials("2cO9cpWytVHgp9x", true);
+            KeycloakUtils.createPasswordCredentials("Admin123", true);
         adminRepresentation.setCredentials(
             Collections.singletonList(adminCredentialRepresentation));
         Response adminResponse = keycloak.realm(realm).users().create(adminRepresentation);
