@@ -2,6 +2,10 @@ package com.inspark.sabeel.auth.infra.utils;
 
 import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.enums.Role;
+import com.inspark.sabeel.partners.domain.enums.PartnerCategory;
+import com.inspark.sabeel.partners.domain.enums.PartnerType;
+import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
+import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
 import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
@@ -34,11 +38,15 @@ public class CreateDefaultUsers {
   @Bean
   @Transactional
   public CommandLineRunner run(
-      Keycloak keycloak, AdminRepository adminRepository, UserRepository userRepository) {
+      Keycloak keycloak,
+      AdminRepository adminRepository,
+      UserRepository userRepository,
+      PartnerRepository partnerRepository) {
     return args -> {
       log.info("Creating default admin and user");
       createDefaultAdmin(keycloak, adminRepository);
       createDefaultUser(keycloak, userRepository);
+      createDefaultPartner(keycloak, partnerRepository);
     };
   }
 
@@ -154,6 +162,77 @@ public class CreateDefaultUsers {
         userRepository.save(defaultUser);
       } catch (WebApplicationException e) {
         log.error("Error creating default user", e);
+      }
+    }
+  }
+
+  private void createDefaultPartner(Keycloak keycloak, PartnerRepository partnerRepository) {
+    Locale locale = Locale.ar;
+    String contactPhoneNumber = "54750528";
+    String contactEmail = "sabeel@contact.tn";
+    String contactFirstName = "Sabeel";
+    String contactLastName = "Contact";
+    String contactUsername = "sabeel";
+
+    if (!keycloak.realm(realm).users().searchByEmail(contactEmail, true).isEmpty()) {
+      log.info("Partner already exists");
+    } else {
+      try {
+        UserRepresentation partnerRepresentation = new UserRepresentation();
+        partnerRepresentation.setEmail(contactEmail);
+        partnerRepresentation.setUsername(contactUsername);
+        partnerRepresentation.setFirstName(contactFirstName);
+        partnerRepresentation.setLastName(contactLastName);
+        partnerRepresentation.setEnabled(true);
+        partnerRepresentation.setEmailVerified(true);
+        partnerRepresentation.setAttributes(
+            Map.of("phoneNumber", List.of(contactPhoneNumber), "locale", List.of(locale.name())));
+
+        CredentialRepresentation userCredentialRepresentation =
+            KeycloakUtils.createPasswordCredentials("Sabeel123", false);
+        partnerRepresentation.setCredentials(
+            Collections.singletonList(userCredentialRepresentation));
+
+        Response partnerResponse = keycloak.realm(realm).users().create(partnerRepresentation);
+        String partnerId = CreatedResponseUtil.getCreatedId(partnerResponse);
+
+        // Assign partner role (or any other roles as needed)
+        RoleRepresentation partnerRole =
+            keycloak.realm(realm).roles().get("partner").toRepresentation();
+        RoleRepresentation userRole =
+            keycloak.realm(realm).roles().get(String.valueOf(Role.user)).toRepresentation();
+        List<RoleRepresentation> partnerRoles = List.of(partnerRole, userRole);
+        keycloak.realm(realm).users().get(partnerId).roles().realmLevel().add(partnerRoles);
+
+        Location location = new Location();
+        location.setAddress("Dar Chaabane El Fehri");
+        location.setCity("Dar Chaabane");
+        location.setState("Nabeul");
+        location.setCountry("Tunisia");
+        location.setLatitude(36.4700);
+        location.setLongitude(10.7173);
+
+        PartnerEntity partnerEntity =
+            PartnerEntity.builder()
+                .id(UUID.fromString(partnerId))
+                .name(contactFirstName)
+                .contactName(contactFirstName + " " + contactLastName)
+                .contactEmail(contactEmail)
+                .contactPhone(contactPhoneNumber)
+                .contactOccupation("CEO")
+                .location(location)
+                .category(PartnerCategory.PUBLIC)
+                .type(PartnerType.EDUCATION)
+                .field("Education")
+                .geographicCoverage("Tunisia")
+                .equalOpportunityPolicy("Equal Opportunity Policy")
+                .plansToHireNextYear("Plans to hire next year")
+                .supportTypes(List.of("Support Type 1", "Support Type 2"))
+                .isUser(true)
+                .build();
+        partnerRepository.save(partnerEntity);
+      } catch (WebApplicationException e) {
+        log.error("Error creating default partner", e);
       }
     }
   }
