@@ -11,6 +11,7 @@ spring:
   docker:
     compose:
       lifecycle-management: start_only
+      file: docker-dev/compose.yaml
   cloud:
     azure:
       storage:

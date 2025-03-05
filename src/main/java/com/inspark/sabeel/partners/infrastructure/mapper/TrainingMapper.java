@@ -1,9 +1,13 @@
 package com.inspark.sabeel.partners.infrastructure.mapper;
 
 import com.inspark.sabeel.partners.domain.model.Training;
+import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddTrainingDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.TrainingDto;
 import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
+import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
+import com.inspark.sabeel.shared.DoIgnore;
 import org.mapstruct.*;
 
 @Mapper(
@@ -11,9 +15,22 @@ import org.mapstruct.*;
     componentModel = MappingConstants.ComponentModel.SPRING)
 public interface TrainingMapper {
 
-  TrainingEntity toEntity(Training training);
+  TrainingEntity mapToTrainingEntity(
+      Training training, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  Training toModel(TrainingEntity trainingEntity);
+  Training mapToTraining(
+      TrainingEntity trainingEntity,
+      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
+  @DoIgnore
+  default TrainingEntity toEntity(Training training) {
+    return mapToTrainingEntity(training, new CycleAvoidingMappingContext());
+  }
+
+  @DoIgnore
+  default Training toModel(TrainingEntity trainingEntity) {
+    return mapToTraining(trainingEntity, new CycleAvoidingMappingContext());
+  }
 
   Training toModelFromTrainingDto(AddTrainingDto trainingDto);
 

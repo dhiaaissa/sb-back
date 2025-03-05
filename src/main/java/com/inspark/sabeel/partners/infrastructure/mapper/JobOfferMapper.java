@@ -4,15 +4,31 @@ import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddJobOfferDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.JobOfferDto;
 import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
+import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
+import com.inspark.sabeel.shared.DoIgnore;
 import org.mapstruct.*;
 
 @Mapper(
     unmappedTargetPolicy = ReportingPolicy.IGNORE,
     componentModel = MappingConstants.ComponentModel.SPRING)
 public interface JobOfferMapper {
-  JobOfferEntity toEntity(JobOffer jobOffer);
 
-  JobOffer toModel(JobOfferEntity jobOfferEntity);
+  JobOfferEntity mapToJobOfferEntity(
+      JobOffer jobOffer, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
+  JobOffer mapToJobOffer(
+      JobOfferEntity jobOfferEntity,
+      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
+  @DoIgnore
+  default JobOfferEntity toEntity(JobOffer jobOffer) {
+    return mapToJobOfferEntity(jobOffer, new CycleAvoidingMappingContext());
+  }
+
+  @DoIgnore
+  default JobOffer toModel(JobOfferEntity jobOfferEntity) {
+    return mapToJobOffer(jobOfferEntity, new CycleAvoidingMappingContext());
+  }
 
   JobOffer toModelFromJobOfferDto(AddJobOfferDto jobOfferDto);
 

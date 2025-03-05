@@ -24,6 +24,10 @@ import lombok.experimental.SuperBuilder;
 public class OpportunityEntity extends AbstractAuditingEntity {
   @Id @GeneratedValue private UUID id;
 
+  @ManyToOne
+  @JoinColumn(name = "partner_id")
+  private PartnerEntity partner;
+
   @Column(name = "title", nullable = false)
   private String title;
 

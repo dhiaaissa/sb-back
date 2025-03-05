@@ -16,6 +16,8 @@ public interface Trainings {
 
   List<Training> findAll();
 
+  Page<Training> findNearbyTrainings(double latitude, double longitude, double distance, int limit);
+
   Page<Training> findAllPaginated(String search, Pageable pageable);
 
   void deleteById(UUID id);

@@ -1,8 +1,9 @@
 package com.inspark.sabeel.partners.infrastructure.repository;
 
 import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
-import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -22,9 +23,10 @@ public interface JobOfferRepository
               + "JOIN FETCH jo.location loc "
               + "WHERE earth_distance("
               + "ll_to_earth(:userLatitude, :userLongitude), "
-              + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters")
-  List<JobOfferEntity> findNearbyJobOffers(
+              + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters ORDER BY jo.createdAt DESC")
+  Page<JobOfferEntity> findNearbyJobOffers(
       @Param("userLatitude") Double userLatitude,
       @Param("userLongitude") Double userLongitude,
-      @Param("distanceInMeters") Double distanceInMeters);
+      @Param("distanceInMeters") Double distanceInMeters,
+      Pageable pageable);
 }
