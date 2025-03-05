@@ -23,6 +23,12 @@ import lombok.experimental.SuperBuilder;
 public class PartnerEntity extends AbstractAuditingEntity {
   @Id private UUID id;
 
+  @OneToMany(mappedBy = "partner")
+  private List<JobOfferEntity> jobOffers;
+
+  @OneToMany(mappedBy = "partner")
+  private List<TrainingEntity> trainings;
+
   @Column(name = "name", nullable = false)
   private String name;
 

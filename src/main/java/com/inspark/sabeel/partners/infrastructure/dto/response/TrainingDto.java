@@ -11,6 +11,7 @@ import java.util.UUID;
 
 public record TrainingDto(
     UUID id,
+    PartnerForOpportunityDto partner,
     String title,
     String description,
     String domain,

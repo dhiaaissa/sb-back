@@ -1,0 +1,132 @@
+package com.inspark.sabeel.matching.domain.service;
+
+import static com.inspark.sabeel.matching.domain.utils.GeoUtils.*;
+import static com.inspark.sabeel.matching.domain.utils.GeoUtils.roundTravelTime;
+
+import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.matching.domain.enums.DistanceCategory;
+import com.inspark.sabeel.matching.domain.model.MatchedTraining;
+import com.inspark.sabeel.matching.domain.utils.GeoUtils;
+import com.inspark.sabeel.partners.domain.model.Training;
+import com.inspark.sabeel.partners.domain.port.output.Trainings;
+import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.port.output.Users;
+import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class TrainingMatchingService {
+
+  private final Trainings trainings;
+  private final Users users;
+
+  /**
+   * Generic recommendation method
+   *
+   * @param userId User ID
+   * @return A sorted list of recommended items
+   */
+  public Page<MatchedTraining> matchTrainings(
+      UUID userId,
+      int limit,
+      Double currentLatitude,
+      Double currentLongitude,
+      Boolean matchWithCurrentLocation,
+      int searchDistanceInKm) {
+    User user =
+        users
+            .findById(userId)
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+
+    if (user.getLocation() == null && !matchWithCurrentLocation) {
+      log.error("Cannot match job offers without a location");
+      return new PageImpl<>(Collections.emptyList());
+    }
+
+    Page<Training> page =
+        findTrainings(
+            user,
+            limit,
+            currentLatitude,
+            currentLongitude,
+            matchWithCurrentLocation,
+            searchDistanceInKm * 1000);
+
+    List<MatchedTraining> matchedTrainings =
+        page.stream()
+            .map(training -> createMatchedTraining(training, user))
+            .sorted(
+                Comparator.comparing(MatchedTraining::getDistanceInKm, Comparator.reverseOrder()))
+            .toList();
+
+    return new PageImpl<>(matchedTrainings, page.getPageable(), page.getTotalElements());
+  }
+
+  private Page<Training> findTrainings(
+      User user,
+      int limit,
+      Double currentLatitude,
+      Double currentLongitude,
+      Boolean matchWithCurrentLocation,
+      int searchDistanceInKm) {
+
+    if (matchWithCurrentLocation) {
+      return trainings.findNearbyTrainings(
+          currentLatitude, currentLongitude, searchDistanceInKm, limit);
+    } else {
+      return trainings.findNearbyTrainings(
+          user.getLocation().getLatitude(),
+          user.getLocation().getLongitude(),
+          searchDistanceInKm,
+          limit);
+    }
+  }
+
+  private MatchedTraining createMatchedTraining(Training training, User user) {
+    double distanceInMeters = calculateDistanceInMeters(user, training);
+    DistanceCategory distanceCategory = categorizeDistance(distanceInMeters);
+    BigDecimal roundedDistanceInMeters = roundDistance(distanceInMeters);
+    BigDecimal roundedDistanceInKm = roundDistance(distanceInMeters / 1000);
+    double travelTimeByCar =
+        GeoUtils.calculateEstimatedTCarTravelTime(roundedDistanceInKm.doubleValue());
+    double travelTimeByBike =
+        GeoUtils.calculateEstimatedBikeTravelTime(roundedDistanceInKm.doubleValue());
+    double travelTimeByFoot =
+        GeoUtils.calculateEstimatedFootTravelTime(roundedDistanceInKm.doubleValue());
+    BigDecimal roundedTravelTimeByCar = roundTravelTime(travelTimeByCar);
+    BigDecimal roundedTravelTimeByBike = roundTravelTime(travelTimeByBike);
+    BigDecimal roundedTravelTimeByFoot = roundTravelTime(travelTimeByFoot);
+
+    return new MatchedTraining(
+        training,
+        roundedDistanceInMeters.doubleValue(),
+        roundedDistanceInKm.doubleValue(),
+        roundedTravelTimeByCar.doubleValue(),
+        roundedTravelTimeByBike.doubleValue(),
+        roundedTravelTimeByFoot.doubleValue(),
+        distanceCategory,
+        Duration.between(training.getCreatedAt(), Instant.now()).toDays());
+  }
+
+  private double calculateDistanceInMeters(User user, Training training) {
+    return GeoUtils.calculateDistanceInMeters(
+        user.getLocation().getLatitude(),
+        user.getLocation().getLongitude(),
+        training.getLocation().getLatitude(),
+        training.getLocation().getLongitude());
+  }
+}

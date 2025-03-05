@@ -19,17 +19,11 @@ import lombok.experimental.SuperBuilder;
 public class Opportunity extends AbstractAuditingModel {
 
   private UUID id;
-
   private String title;
-
   private String description;
-
   private String domain;
-
   private OpportunityType type;
-
-  //  private PartnerEntity partner;
-
+  private Partner partner;
   private Integer score;
   private Location location;
   private AudienceType targetAudience;

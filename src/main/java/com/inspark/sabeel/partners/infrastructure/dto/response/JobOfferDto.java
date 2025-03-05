@@ -7,6 +7,7 @@ import java.util.UUID;
 
 public record JobOfferDto(
     UUID id,
+    PartnerForOpportunityDto partner,
     String title,
     String description,
     String domain,

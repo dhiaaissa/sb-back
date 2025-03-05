@@ -11,12 +11,15 @@ import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class TrainingJpaAdapter implements Trainings {
   private final TrainingRepository trainingRepository;
   private final TrainingMapper trainingMapper;
@@ -42,6 +45,15 @@ public class TrainingJpaAdapter implements Trainings {
   @Override
   public List<Training> findAll() {
     return this.trainingRepository.findAll().stream().map(trainingMapper::toModel).toList();
+  }
+
+  @Override
+  public Page<Training> findNearbyTrainings(
+      double latitude, double longitude, double distance, int limit) {
+    Pageable pageable = PageRequest.of(0, limit);
+    return trainingRepository
+        .findNearbyTrainings(latitude, longitude, distance, pageable)
+        .map(trainingMapper::toModel);
   }
 
   @Override
