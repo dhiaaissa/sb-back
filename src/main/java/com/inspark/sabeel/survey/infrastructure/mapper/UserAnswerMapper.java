@@ -14,22 +14,21 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class UserAnswerMapper {
 
-  public abstract QuestionEntity mapToQuestionEntity(
-      Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract QuestionEntity mapToQuestionEntity(
+            Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract OptionsEntity mapToAnswerOptionEntity(
-      Option option, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract OptionsEntity mapToAnswerOptionEntity(
+            Option option, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract UserAnswerEntity mapToUserAnswerEntity(
-      UserAnswer userAnswer, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract UserAnswerEntity mapToUserAnswerEntity(
+            UserAnswer userAnswer, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract UserAnswer mapToUserAnswer(
-      UserAnswerEntity userAnswerEntity,
-      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract UserAnswer mapToUserAnswer(
+            UserAnswerEntity userAnswerEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public UserAnswer mapToUserAnswer(UserAnswerEntity userAnswerEntity) {
-    return this.mapToUserAnswer(userAnswerEntity, new CycleAvoidingMappingContext());
-  }
+    public UserAnswer mapToUserAnswer(UserAnswerEntity userAnswerEntity) {
+        return this.mapToUserAnswer(userAnswerEntity, new CycleAvoidingMappingContext());
+    }
 
-  public abstract AnswerResponseDto toAnswerResponseDto(UserAnswer userAnswer);
+    public abstract AnswerResponseDto toAnswerResponseDto(UserAnswer userAnswer);
 }

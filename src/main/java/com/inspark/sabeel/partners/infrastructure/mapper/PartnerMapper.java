@@ -14,26 +14,26 @@ import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface PartnerMapper {
-  PartnerEntity toEntity(Partner partner);
+    PartnerEntity toEntity(Partner partner);
 
-  Partner toModel(PartnerEntity partnerEntity);
+    Partner toModel(PartnerEntity partnerEntity);
 
-  Partner toModelFromAdd(AddPartnerDto partnerDto);
+    Partner toModelFromAdd(AddPartnerDto partnerDto);
 
-  Partner toModelFromUpdate(UpdatePartnerDto partnerDto);
+    Partner toModelFromUpdate(UpdatePartnerDto partnerDto);
 
-  PartnerResponseDto toDto(Partner partner);
+    PartnerResponseDto toDto(Partner partner);
 
-  List<PartnerEntity> toEntities(List<Partner> partners);
+    List<PartnerEntity> toEntities(List<Partner> partners);
 
-  List<Partner> toModels(List<PartnerEntity> partnerEntities);
+    List<Partner> toModels(List<PartnerEntity> partnerEntities);
 
-  List<PartnerResponseDto> toDtos(List<Partner> partners);
+    List<PartnerResponseDto> toDtos(List<Partner> partners);
 
-  List<Partner> toModelsFromAdd(List<AddPartnerDto> partnerDtos);
+    List<Partner> toModelsFromAdd(List<AddPartnerDto> partnerDtos);
 
-  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-  PartnerEntity partialUpdate(PartnerEntity partner, @MappingTarget PartnerEntity partnerEntity);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    PartnerEntity partialUpdate(PartnerEntity partner, @MappingTarget PartnerEntity partnerEntity);
 
-  PartnerRequestDto toPartnerRequestDto(Partner partner);
+    PartnerRequestDto toPartnerRequestDto(Partner partner);
 }

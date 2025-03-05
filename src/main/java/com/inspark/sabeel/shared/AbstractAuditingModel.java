@@ -14,9 +14,9 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public abstract class AbstractAuditingModel {
 
-  private String createdBy;
-  private String lastModifiedBy;
-  private Instant createdAt;
-  private Instant updatedAt;
-  private Short version;
+    private String createdBy;
+    private String lastModifiedBy;
+    private Instant createdAt;
+    private Instant updatedAt;
+    private Short version;
 }

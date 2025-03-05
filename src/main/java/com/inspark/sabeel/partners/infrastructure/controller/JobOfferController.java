@@ -23,55 +23,54 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class JobOfferController {
 
-  private final JobOfferUseCases jobOfferUseCases;
-  private final JobOfferMapper jobOfferMapper;
+    private final JobOfferUseCases jobOfferUseCases;
+    private final JobOfferMapper jobOfferMapper;
 
-  @GetMapping
-  public ResponseEntity<List<JobOfferDto>> findAll() {
-    List<JobOfferDto> jobOffers =
-        this.jobOfferUseCases.findAll().stream().map(jobOfferMapper::toDto).toList();
-    return ResponseEntity.ok(jobOffers);
-  }
+    @GetMapping
+    public ResponseEntity<List<JobOfferDto>> findAll() {
+        List<JobOfferDto> jobOffers = this.jobOfferUseCases.findAll().stream()
+                .map(jobOfferMapper::toDto)
+                .toList();
+        return ResponseEntity.ok(jobOffers);
+    }
 
-  @GetMapping("/page")
-  public ResponseEntity<CustomPage<JobOfferDto>> findAllPaginated(
-      @RequestParam(defaultValue = "10") int size,
-      @RequestParam(defaultValue = "") String search,
-      @RequestParam(defaultValue = "0") int page,
-      @RequestParam(defaultValue = "id", required = false) String sort,
-      @RequestParam(defaultValue = "ASC") String sortDirection) {
+    @GetMapping("/page")
+    public ResponseEntity<CustomPage<JobOfferDto>> findAllPaginated(
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "") String search,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "id", required = false) String sort,
+            @RequestParam(defaultValue = "ASC") String sortDirection) {
 
-    Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
+        Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
-    Page<JobOfferDto> jobOffers =
-        this.jobOfferUseCases.findAllPaginated(search, pageable).map(jobOfferMapper::toDto);
-    return ResponseEntity.ok(PageMapper.toCustomPage(jobOffers));
-  }
+        Page<JobOfferDto> jobOffers =
+                this.jobOfferUseCases.findAllPaginated(search, pageable).map(jobOfferMapper::toDto);
+        return ResponseEntity.ok(PageMapper.toCustomPage(jobOffers));
+    }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<JobOfferDto> findById(@PathVariable UUID id) {
-    return new ResponseEntity<>(jobOfferMapper.toDto(jobOfferUseCases.findById(id)), HttpStatus.OK);
-  }
+    @GetMapping("/{id}")
+    public ResponseEntity<JobOfferDto> findById(@PathVariable UUID id) {
+        return new ResponseEntity<>(jobOfferMapper.toDto(jobOfferUseCases.findById(id)), HttpStatus.OK);
+    }
 
-  @PostMapping
-  public ResponseEntity<JobOfferDto> create(@RequestBody AddJobOfferDto addJobOfferDto) {
-    return new ResponseEntity<>(
-        jobOfferMapper.toDto(
-            jobOfferUseCases.create(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
-        HttpStatus.CREATED);
-  }
+    @PostMapping
+    public ResponseEntity<JobOfferDto> create(@RequestBody AddJobOfferDto addJobOfferDto) {
+        return new ResponseEntity<>(
+                jobOfferMapper.toDto(jobOfferUseCases.create(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
+                HttpStatus.CREATED);
+    }
 
-  @PutMapping
-  public ResponseEntity<JobOfferDto> update(@RequestBody AddJobOfferDto addJobOfferDto) {
-    return new ResponseEntity<>(
-        jobOfferMapper.toDto(
-            jobOfferUseCases.update(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
-        HttpStatus.OK);
-  }
+    @PutMapping
+    public ResponseEntity<JobOfferDto> update(@RequestBody AddJobOfferDto addJobOfferDto) {
+        return new ResponseEntity<>(
+                jobOfferMapper.toDto(jobOfferUseCases.update(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
+                HttpStatus.OK);
+    }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteById(@PathVariable UUID id) {
-    jobOfferUseCases.deleteById(id);
-    return ResponseEntity.noContent().build();
-  }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable UUID id) {
+        jobOfferUseCases.deleteById(id);
+        return ResponseEntity.noContent().build();
+    }
 }

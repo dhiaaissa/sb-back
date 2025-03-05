@@ -10,19 +10,19 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Codes {
-  Code save(Code code);
+    Code save(Code code);
 
-  Optional<Code> findById(UUID id);
+    Optional<Code> findById(UUID id);
 
-  Optional<Code> findByCode(String code);
+    Optional<Code> findByCode(String code);
 
-  boolean existsByCode(String code);
+    boolean existsByCode(String code);
 
-  Page<Code> findAll(Pageable pageable);
+    Page<Code> findAll(Pageable pageable);
 
-  List<Code> findCodesByUserId(UUID userId);
+    List<Code> findCodesByUserId(UUID userId);
 
-  Map<String, Object> getQrCodesStats();
+    Map<String, Object> getQrCodesStats();
 
-  BufferedImage generateQRCodeImage(String code);
+    BufferedImage generateQRCodeImage(String code);
 }

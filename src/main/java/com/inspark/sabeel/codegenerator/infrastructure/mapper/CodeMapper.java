@@ -8,9 +8,9 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface CodeMapper {
 
-  CodeResponse toDTO(Code code);
+    CodeResponse toDTO(Code code);
 
-  Code toModel(CodeEntity codeEntity);
+    Code toModel(CodeEntity codeEntity);
 
-  CodeEntity toEntity(Code code);
+    CodeEntity toEntity(Code code);
 }

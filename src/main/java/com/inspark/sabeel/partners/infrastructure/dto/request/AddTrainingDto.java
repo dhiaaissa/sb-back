@@ -7,14 +7,14 @@ import com.inspark.sabeel.shared.entity.Location;
 import java.time.LocalDate;
 
 public record AddTrainingDto(
-    String title,
-    String description,
-    String domain,
-    AudienceType targetAudience,
-    String villageName,
-    Location location,
-    Integer score,
-    TrainingCost cost,
-    LocalDate startDate,
-    Integer durationInDays,
-    TrainingRequirement requirement) {}
+        String title,
+        String description,
+        String domain,
+        AudienceType targetAudience,
+        String villageName,
+        Location location,
+        Integer score,
+        TrainingCost cost,
+        LocalDate startDate,
+        Integer durationInDays,
+        TrainingRequirement requirement) {}

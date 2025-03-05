@@ -6,11 +6,11 @@ import java.util.UUID;
 
 public interface UserTrainings {
 
-  UserTraining save(UserTraining userTraining, UUID userId);
+    UserTraining save(UserTraining userTraining, UUID userId);
 
-  UserTraining getByUserId(UUID userId);
+    UserTraining getByUserId(UUID userId);
 
-  Optional<UserTraining> getById(UUID id);
+    Optional<UserTraining> getById(UUID id);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 }

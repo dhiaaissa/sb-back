@@ -29,104 +29,85 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class TrainingMatchingService {
 
-  private final Trainings trainings;
-  private final Users users;
+    private final Trainings trainings;
+    private final Users users;
 
-  /**
-   * Generic recommendation method
-   *
-   * @param userId User ID
-   * @return A sorted list of recommended items
-   */
-  public Page<MatchedTraining> matchTrainings(
-      UUID userId,
-      int limit,
-      Double currentLatitude,
-      Double currentLongitude,
-      Boolean matchWithCurrentLocation,
-      int searchDistanceInKm) {
-    User user =
-        users
-            .findById(userId)
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+    /**
+     * Generic recommendation method
+     *
+     * @param userId User ID
+     * @return A sorted list of recommended items
+     */
+    public Page<MatchedTraining> matchTrainings(
+            UUID userId,
+            int limit,
+            Double currentLatitude,
+            Double currentLongitude,
+            Boolean matchWithCurrentLocation,
+            int searchDistanceInKm) {
+        User user = users.findById(userId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
-    if (user.getLocation() == null && !matchWithCurrentLocation) {
-      log.error("Cannot match job offers without a location");
-      return new PageImpl<>(Collections.emptyList());
+        if (user.getLocation() == null && !matchWithCurrentLocation) {
+            log.error("Cannot match job offers without a location");
+            return new PageImpl<>(Collections.emptyList());
+        }
+
+        Page<Training> page = findTrainings(
+                user, limit, currentLatitude, currentLongitude, matchWithCurrentLocation, searchDistanceInKm * 1000);
+
+        List<MatchedTraining> matchedTrainings = page.stream()
+                .map(training -> createMatchedTraining(training, user))
+                .sorted(Comparator.comparing(MatchedTraining::getDistanceInKm, Comparator.reverseOrder()))
+                .toList();
+
+        return new PageImpl<>(matchedTrainings, page.getPageable(), page.getTotalElements());
     }
 
-    Page<Training> page =
-        findTrainings(
-            user,
-            limit,
-            currentLatitude,
-            currentLongitude,
-            matchWithCurrentLocation,
-            searchDistanceInKm * 1000);
+    private Page<Training> findTrainings(
+            User user,
+            int limit,
+            Double currentLatitude,
+            Double currentLongitude,
+            Boolean matchWithCurrentLocation,
+            int searchDistanceInKm) {
 
-    List<MatchedTraining> matchedTrainings =
-        page.stream()
-            .map(training -> createMatchedTraining(training, user))
-            .sorted(
-                Comparator.comparing(MatchedTraining::getDistanceInKm, Comparator.reverseOrder()))
-            .toList();
-
-    return new PageImpl<>(matchedTrainings, page.getPageable(), page.getTotalElements());
-  }
-
-  private Page<Training> findTrainings(
-      User user,
-      int limit,
-      Double currentLatitude,
-      Double currentLongitude,
-      Boolean matchWithCurrentLocation,
-      int searchDistanceInKm) {
-
-    if (matchWithCurrentLocation) {
-      return trainings.findNearbyTrainings(
-          currentLatitude, currentLongitude, searchDistanceInKm, limit);
-    } else {
-      return trainings.findNearbyTrainings(
-          user.getLocation().getLatitude(),
-          user.getLocation().getLongitude(),
-          searchDistanceInKm,
-          limit);
+        if (matchWithCurrentLocation) {
+            return trainings.findNearbyTrainings(currentLatitude, currentLongitude, searchDistanceInKm, limit);
+        } else {
+            return trainings.findNearbyTrainings(
+                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), searchDistanceInKm, limit);
+        }
     }
-  }
 
-  private MatchedTraining createMatchedTraining(Training training, User user) {
-    double distanceInMeters = calculateDistanceInMeters(user, training);
-    DistanceCategory distanceCategory = categorizeDistance(distanceInMeters);
-    BigDecimal roundedDistanceInMeters = roundDistance(distanceInMeters);
-    BigDecimal roundedDistanceInKm = roundDistance(distanceInMeters / 1000);
-    double travelTimeByCar =
-        GeoUtils.calculateEstimatedTCarTravelTime(roundedDistanceInKm.doubleValue());
-    double travelTimeByBike =
-        GeoUtils.calculateEstimatedBikeTravelTime(roundedDistanceInKm.doubleValue());
-    double travelTimeByFoot =
-        GeoUtils.calculateEstimatedFootTravelTime(roundedDistanceInKm.doubleValue());
-    BigDecimal roundedTravelTimeByCar = roundTravelTime(travelTimeByCar);
-    BigDecimal roundedTravelTimeByBike = roundTravelTime(travelTimeByBike);
-    BigDecimal roundedTravelTimeByFoot = roundTravelTime(travelTimeByFoot);
+    private MatchedTraining createMatchedTraining(Training training, User user) {
+        double distanceInMeters = calculateDistanceInMeters(user, training);
+        DistanceCategory distanceCategory = categorizeDistance(distanceInMeters);
+        BigDecimal roundedDistanceInMeters = roundDistance(distanceInMeters);
+        BigDecimal roundedDistanceInKm = roundDistance(distanceInMeters / 1000);
+        double travelTimeByCar = GeoUtils.calculateEstimatedTCarTravelTime(roundedDistanceInKm.doubleValue());
+        double travelTimeByBike = GeoUtils.calculateEstimatedBikeTravelTime(roundedDistanceInKm.doubleValue());
+        double travelTimeByFoot = GeoUtils.calculateEstimatedFootTravelTime(roundedDistanceInKm.doubleValue());
+        BigDecimal roundedTravelTimeByCar = roundTravelTime(travelTimeByCar);
+        BigDecimal roundedTravelTimeByBike = roundTravelTime(travelTimeByBike);
+        BigDecimal roundedTravelTimeByFoot = roundTravelTime(travelTimeByFoot);
 
-    return new MatchedTraining(
-        training,
-        roundedDistanceInMeters.doubleValue(),
-        roundedDistanceInKm.doubleValue(),
-        roundedTravelTimeByCar.doubleValue(),
-        roundedTravelTimeByBike.doubleValue(),
-        roundedTravelTimeByFoot.doubleValue(),
-        distanceCategory,
-        Duration.between(training.getCreatedAt(), Instant.now()).toDays());
-  }
+        return new MatchedTraining(
+                training,
+                roundedDistanceInMeters.doubleValue(),
+                roundedDistanceInKm.doubleValue(),
+                roundedTravelTimeByCar.doubleValue(),
+                roundedTravelTimeByBike.doubleValue(),
+                roundedTravelTimeByFoot.doubleValue(),
+                distanceCategory,
+                Duration.between(training.getCreatedAt(), Instant.now()).toDays());
+    }
 
-  private double calculateDistanceInMeters(User user, Training training) {
-    return GeoUtils.calculateDistanceInMeters(
-        user.getLocation().getLatitude(),
-        user.getLocation().getLongitude(),
-        training.getLocation().getLatitude(),
-        training.getLocation().getLongitude());
-  }
+    private double calculateDistanceInMeters(User user, Training training) {
+        return GeoUtils.calculateDistanceInMeters(
+                user.getLocation().getLatitude(),
+                user.getLocation().getLongitude(),
+                training.getLocation().getLatitude(),
+                training.getLocation().getLongitude());
+    }
 }

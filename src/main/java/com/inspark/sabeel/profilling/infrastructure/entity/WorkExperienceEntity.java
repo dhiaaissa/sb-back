@@ -16,26 +16,28 @@ import org.springframework.transaction.annotation.Transactional;
 @Entity
 @Table(name = "user_work_experiences")
 public class WorkExperienceEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Column(name = "user_id", nullable = false)
-  private UUID userId;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
-  @Column(name = "has_work_experience")
-  private Boolean hasWorkExperience;
+    @Column(name = "has_work_experience")
+    private Boolean hasWorkExperience;
 
-  @Column(name = "work_category")
-  private String workCategory;
+    @Column(name = "work_category")
+    private String workCategory;
 
-  @Column(name = "start_year")
-  private LocalDateTime startYear;
+    @Column(name = "start_year")
+    private LocalDateTime startYear;
 
-  @Column(name = "end_year")
-  private LocalDateTime endYear;
+    @Column(name = "end_year")
+    private LocalDateTime endYear;
 
-  @Column(name = "has_related_work_training")
-  private Boolean hasRelatedWorkTraining;
+    @Column(name = "has_related_work_training")
+    private Boolean hasRelatedWorkTraining;
 
-  @Column(name = "related_work_training")
-  private String relatedWorkTraining;
+    @Column(name = "related_work_training")
+    private String relatedWorkTraining;
 }

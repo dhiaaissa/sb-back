@@ -14,14 +14,14 @@ import lombok.experimental.SuperBuilder;
 @Setter
 public class WorkExperience extends AbstractAuditingModel {
 
-  private UUID id;
-  private UUID userId;
+    private UUID id;
+    private UUID userId;
 
-  private Boolean hasWorkExperience;
-  private String workCategory;
+    private Boolean hasWorkExperience;
+    private String workCategory;
 
-  private LocalDateTime startYear;
-  private LocalDateTime endYear;
-  private Boolean hasRelatedWorkTraining;
-  private String relatedWorkTraining;
+    private LocalDateTime startYear;
+    private LocalDateTime endYear;
+    private Boolean hasRelatedWorkTraining;
+    private String relatedWorkTraining;
 }

@@ -26,67 +26,62 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class CodesController {
 
-  private final CodeUseCase codeuseCases;
-  private final CodeMapper codeMapper;
+    private final CodeUseCase codeuseCases;
+    private final CodeMapper codeMapper;
 
-  @GetMapping("/all")
-  public ResponseEntity<CustomPage<CodeResponse>> getAllCodes(
-      @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
-    Pageable pageable = PageRequest.of(page, size);
-    Page<Code> codes = codeuseCases.findAll(pageable);
-    Page<CodeResponse> response = codes.map(codeMapper::toDTO);
-    return ResponseEntity.ok(PageMapper.toCustomPage(response));
-  }
+    @GetMapping("/all")
+    public ResponseEntity<CustomPage<CodeResponse>> getAllCodes(
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Code> codes = codeuseCases.findAll(pageable);
+        Page<CodeResponse> response = codes.map(codeMapper::toDTO);
+        return ResponseEntity.ok(PageMapper.toCustomPage(response));
+    }
 
-  @GetMapping("/user/{userId}")
-  public ResponseEntity<List<CodeResponse>> getUserCodes(@PathVariable UUID userId) {
-    List<Code> codes = codeuseCases.findCodesByUserId(userId);
-    List<CodeResponse> response =
-        codes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
-    return ResponseEntity.ok(response);
-  }
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<CodeResponse>> getUserCodes(@PathVariable UUID userId) {
+        List<Code> codes = codeuseCases.findCodesByUserId(userId);
+        List<CodeResponse> response = codes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
+        return ResponseEntity.ok(response);
+    }
 
-  @GetMapping("/stats")
-  public ResponseEntity<Map<String, Object>> getStats() {
-    return ResponseEntity.ok(codeuseCases.getQrCodesStats());
-  }
+    @GetMapping("/stats")
+    public ResponseEntity<Map<String, Object>> getStats() {
+        return ResponseEntity.ok(codeuseCases.getQrCodesStats());
+    }
 
-  @PostMapping("/generate/{validityPeriodInMonths}")
-  public ResponseEntity<CodeResponse> createCode(
-      @PathVariable @Min(1) Short validityPeriodInMonths) {
-    Code createdCode = codeuseCases.generateQRCode(validityPeriodInMonths);
-    CodeResponse response = codeMapper.toDTO(createdCode);
-    return ResponseEntity.ok(response);
-  }
+    @PostMapping("/generate/{validityPeriodInMonths}")
+    public ResponseEntity<CodeResponse> createCode(@PathVariable @Min(1) Short validityPeriodInMonths) {
+        Code createdCode = codeuseCases.generateQRCode(validityPeriodInMonths);
+        CodeResponse response = codeMapper.toDTO(createdCode);
+        return ResponseEntity.ok(response);
+    }
 
-  @PostMapping()
-  public ResponseEntity<List<CodeResponse>> createCodes(
-      @RequestBody @Valid GenerateRequest request) {
-    List<Code> createdCodes =
-        codeuseCases.generateBulk(request.amount(), request.validityPeriodInMonths());
+    @PostMapping()
+    public ResponseEntity<List<CodeResponse>> createCodes(@RequestBody @Valid GenerateRequest request) {
+        List<Code> createdCodes = codeuseCases.generateBulk(request.amount(), request.validityPeriodInMonths());
 
-    List<CodeResponse> response =
-        createdCodes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
+        List<CodeResponse> response =
+                createdCodes.stream().map(codeMapper::toDTO).collect(Collectors.toList());
 
-    return ResponseEntity.ok(response);
-  }
+        return ResponseEntity.ok(response);
+    }
 
-  @PostMapping("/verify/{code}")
-  public ResponseEntity<CodeResponse> verify(@PathVariable String code) {
-    Code verifiedCode = codeuseCases.verifyCode(code);
-    return ResponseEntity.ok(this.codeMapper.toDTO(verifiedCode));
-  }
+    @PostMapping("/verify/{code}")
+    public ResponseEntity<CodeResponse> verify(@PathVariable String code) {
+        Code verifiedCode = codeuseCases.verifyCode(code);
+        return ResponseEntity.ok(this.codeMapper.toDTO(verifiedCode));
+    }
 
-  @PostMapping("/link/{code}/{userId}")
-  public ResponseEntity<CodeResponse> link(@PathVariable String code, @PathVariable UUID userId) {
-    Code linkedCode = codeuseCases.linkCode(code, userId);
-    return ResponseEntity.ok(this.codeMapper.toDTO(linkedCode));
-  }
+    @PostMapping("/link/{code}/{userId}")
+    public ResponseEntity<CodeResponse> link(@PathVariable String code, @PathVariable UUID userId) {
+        Code linkedCode = codeuseCases.linkCode(code, userId);
+        return ResponseEntity.ok(this.codeMapper.toDTO(linkedCode));
+    }
 
-  @PostMapping("/extend")
-  public ResponseEntity<CodeResponse> extend(@RequestBody @Valid ExtendCodeRequest request) {
-    Code extendedCode =
-        codeuseCases.extendCodeDuration(request.codeId(), request.validityPeriodInMonths());
-    return ResponseEntity.ok(this.codeMapper.toDTO(extendedCode));
-  }
+    @PostMapping("/extend")
+    public ResponseEntity<CodeResponse> extend(@RequestBody @Valid ExtendCodeRequest request) {
+        Code extendedCode = codeuseCases.extendCodeDuration(request.codeId(), request.validityPeriodInMonths());
+        return ResponseEntity.ok(this.codeMapper.toDTO(extendedCode));
+    }
 }

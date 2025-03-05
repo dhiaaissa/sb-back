@@ -12,31 +12,29 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserConstraintService implements UserConstraintUseCases {
 
-  private final UserConstraints userConstraints;
+    private final UserConstraints userConstraints;
 
-  @Override
-  public UserConstraint save(UserConstraint userConstraint) {
-    return userConstraints.save(userConstraint, userConstraint.getUserId());
-  }
+    @Override
+    public UserConstraint save(UserConstraint userConstraint) {
+        return userConstraints.save(userConstraint, userConstraint.getUserId());
+    }
 
-  @Override
-  public UserConstraint getByUserId(UUID userId) {
-    return userConstraints.getByUserId(userId);
-  }
+    @Override
+    public UserConstraint getByUserId(UUID userId) {
+        return userConstraints.getByUserId(userId);
+    }
 
-  @Override
-  public UserConstraint getById(UUID id) {
-    return userConstraints
-        .getById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(
-                    NotFoundException.NotFoundExceptionType.USER_CONSTRAINT_NOT_FOUND));
-  }
+    @Override
+    public UserConstraint getById(UUID id) {
+        return userConstraints
+                .getById(id)
+                .orElseThrow(
+                        () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_CONSTRAINT_NOT_FOUND));
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    this.getById(id);
-    userConstraints.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        this.getById(id);
+        userConstraints.deleteById(id);
+    }
 }

@@ -10,12 +10,12 @@ import org.springframework.context.annotation.Configuration;
 @Log4j2
 public class EmailTypeConfig {
 
-  @Value("${application.frontend.url}")
-  private String frontendUrl;
+    @Value("${application.frontend.url}")
+    private String frontendUrl;
 
-  @PostConstruct
-  public void init() {
-    log.info("Setting frontend URL for email types on the url: {}", frontendUrl);
-    EmailType.setFrontendUrl(frontendUrl);
-  }
+    @PostConstruct
+    public void init() {
+        log.info("Setting frontend URL for email types on the url: {}", frontendUrl);
+        EmailType.setFrontendUrl(frontendUrl);
+    }
 }

@@ -14,17 +14,17 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class DtoMapper {
 
-  public abstract AccessTokenDto toTokenEntityFromDomain(AccessToken accessToken);
+    public abstract AccessTokenDto toTokenEntityFromDomain(AccessToken accessToken);
 
-  public abstract UserDto toUserDto(AuthUser user);
+    public abstract UserDto toUserDto(AuthUser user);
 
-  public abstract AuthUser toAuthUser(SignupDto signupDto);
+    public abstract AuthUser toAuthUser(SignupDto signupDto);
 
-  public abstract AuthUser toAuthUser(UserRequestDto userRequestDto);
+    public abstract AuthUser toAuthUser(UserRequestDto userRequestDto);
 
-  public abstract AuthUser toAuthUser(UpdateUserRequestDto userRequestDto);
+    public abstract AuthUser toAuthUser(UpdateUserRequestDto userRequestDto);
 
-  public abstract AuthUser toAuthUser(PartnerRequestDto partnerRequestDto);
+    public abstract AuthUser toAuthUser(PartnerRequestDto partnerRequestDto);
 
-  public abstract List<UserDto> toUserDtoList(List<AuthUser> users);
+    public abstract List<UserDto> toUserDtoList(List<AuthUser> users);
 }

@@ -12,30 +12,28 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserTrainingService implements UserTrainingUseCases {
 
-  private final UserTrainings userTrainings;
+    private final UserTrainings userTrainings;
 
-  @Override
-  public UserTraining save(UserTraining userTraining) {
-    return userTrainings.save(userTraining, userTraining.getUserId());
-  }
+    @Override
+    public UserTraining save(UserTraining userTraining) {
+        return userTrainings.save(userTraining, userTraining.getUserId());
+    }
 
-  @Override
-  public UserTraining getByUserId(UUID userId) {
-    return userTrainings.getByUserId(userId);
-  }
+    @Override
+    public UserTraining getByUserId(UUID userId) {
+        return userTrainings.getByUserId(userId);
+    }
 
-  @Override
-  public UserTraining getById(UUID id) {
-    return userTrainings
-        .getById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
-  }
+    @Override
+    public UserTraining getById(UUID id) {
+        return userTrainings
+                .getById(id)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    this.getById(id);
-    userTrainings.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        this.getById(id);
+        userTrainings.deleteById(id);
+    }
 }

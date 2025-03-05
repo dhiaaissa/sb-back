@@ -21,55 +21,55 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PartnerJpaAdapter implements Partners {
 
-  private final PartnerRepository partnerRepository;
-  private final PartnerMapper partnerMapper;
+    private final PartnerRepository partnerRepository;
+    private final PartnerMapper partnerMapper;
 
-  @Override
-  public Partner save(Partner partner) {
-    PartnerEntity partnerEntity = partnerMapper.toEntity(partner);
-    PartnerEntity savedPartnerEntity = partnerRepository.save(partnerEntity);
-    return partnerMapper.toModel(savedPartnerEntity);
-  }
-
-  @Override
-  public List<Partner> saveAll(List<Partner> partners) {
-    List<PartnerEntity> partnerEntities = partnerMapper.toEntities(partners);
-    List<PartnerEntity> savedPartnerEntities = partnerRepository.saveAll(partnerEntities);
-    return partnerMapper.toModels(savedPartnerEntities);
-  }
-
-  @Override
-  public Partner update(Partner partner, UUID id) {
-    PartnerEntity oldPartner = partnerRepository.findById(id).orElse(null);
-    if (oldPartner == null) {
-      return save(partner);
+    @Override
+    public Partner save(Partner partner) {
+        PartnerEntity partnerEntity = partnerMapper.toEntity(partner);
+        PartnerEntity savedPartnerEntity = partnerRepository.save(partnerEntity);
+        return partnerMapper.toModel(savedPartnerEntity);
     }
-    PartnerEntity newPartner = partnerMapper.toEntity(partner);
-    PartnerEntity updatedPartner = partnerMapper.partialUpdate(newPartner, oldPartner);
-    if (partner.getLogo() == null) {
-      updatedPartner.setLogo(null);
+
+    @Override
+    public List<Partner> saveAll(List<Partner> partners) {
+        List<PartnerEntity> partnerEntities = partnerMapper.toEntities(partners);
+        List<PartnerEntity> savedPartnerEntities = partnerRepository.saveAll(partnerEntities);
+        return partnerMapper.toModels(savedPartnerEntities);
     }
-    return partnerMapper.toModel(partnerRepository.save(updatedPartner));
-  }
 
-  @Override
-  public void deleteById(UUID id) {
-    partnerRepository.deleteById(id);
-  }
+    @Override
+    public Partner update(Partner partner, UUID id) {
+        PartnerEntity oldPartner = partnerRepository.findById(id).orElse(null);
+        if (oldPartner == null) {
+            return save(partner);
+        }
+        PartnerEntity newPartner = partnerMapper.toEntity(partner);
+        PartnerEntity updatedPartner = partnerMapper.partialUpdate(newPartner, oldPartner);
+        if (partner.getLogo() == null) {
+            updatedPartner.setLogo(null);
+        }
+        return partnerMapper.toModel(partnerRepository.save(updatedPartner));
+    }
 
-  @Override
-  public Optional<Partner> findById(UUID id) {
-    return partnerRepository.findById(id).map(partnerMapper::toModel);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        partnerRepository.deleteById(id);
+    }
 
-  @Override
-  public List<Partner> findAll() {
-    return partnerMapper.toModels(partnerRepository.findAll());
-  }
+    @Override
+    public Optional<Partner> findById(UUID id) {
+        return partnerRepository.findById(id).map(partnerMapper::toModel);
+    }
 
-  @Override
-  public Page<Partner> findAllPaginated(String search, Pageable pageable) {
-    Specification<PartnerEntity> spec = PartnerSpecification.search(search);
-    return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
-  }
+    @Override
+    public List<Partner> findAll() {
+        return partnerMapper.toModels(partnerRepository.findAll());
+    }
+
+    @Override
+    public Page<Partner> findAllPaginated(String search, Pageable pageable) {
+        Specification<PartnerEntity> spec = PartnerSpecification.search(search);
+        return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
+    }
 }

@@ -15,11 +15,14 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "surveys")
 public class SurveyEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
-  private String title;
-  private String description;
-  private String category;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @OneToMany(mappedBy = "survey", cascade = CascadeType.ALL, orphanRemoval = true)
-  private List<QuestionEntity> questions;
+    private String title;
+    private String description;
+    private String category;
+
+    @OneToMany(mappedBy = "survey", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<QuestionEntity> questions;
 }

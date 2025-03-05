@@ -6,5 +6,5 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EducationRepository extends JpaRepository<EducationEntity, UUID> {
-  Optional<EducationEntity> findByUserId(UUID userId);
+    Optional<EducationEntity> findByUserId(UUID userId);
 }

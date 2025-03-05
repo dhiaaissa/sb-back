@@ -18,19 +18,22 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "survey_questions")
 public class QuestionEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
-  private String value;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Column(name = "question_order")
-  private Integer order;
+    private String value;
 
-  @Column(name = "question_type")
-  private String type;
+    @Column(name = "question_order")
+    private Integer order;
 
-  @ManyToOne
-  @JoinColumn(name = "survey_id")
-  private SurveyEntity survey;
+    @Column(name = "question_type")
+    private String type;
 
-  @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
-  private List<OptionsEntity> options;
+    @ManyToOne
+    @JoinColumn(name = "survey_id")
+    private SurveyEntity survey;
+
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OptionsEntity> options;
 }

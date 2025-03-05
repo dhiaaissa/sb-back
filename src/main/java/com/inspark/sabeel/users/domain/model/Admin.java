@@ -8,6 +8,6 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 @AllArgsConstructor
-//@NoArgsConstructor
+// @NoArgsConstructor
 @SuperBuilder
 public class Admin extends BaseUser {}

@@ -24,20 +24,20 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "trainings")
 public class TrainingEntity extends OpportunityEntity {
 
-  @Enumerated(STRING)
-  @Column(name = "requirement", nullable = false)
-  private TrainingRequirement requirement;
+    @Enumerated(STRING)
+    @Column(name = "requirement", nullable = false)
+    private TrainingRequirement requirement;
 
-  @Enumerated(STRING)
-  @Column(name = "cost", nullable = false)
-  private TrainingCost cost;
+    @Enumerated(STRING)
+    @Column(name = "cost", nullable = false)
+    private TrainingCost cost;
 
-  @Column(name = "village_name")
-  private String villageName;
+    @Column(name = "village_name")
+    private String villageName;
 
-  @Column(nullable = false, name = "start_date")
-  private LocalDate startDate;
+    @Column(nullable = false, name = "start_date")
+    private LocalDate startDate;
 
-  @Column(nullable = false, name = "duration_in_days")
-  private Integer durationInDays;
+    @Column(nullable = false, name = "duration_in_days")
+    private Integer durationInDays;
 }

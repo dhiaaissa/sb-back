@@ -26,7 +26,8 @@ public class UniqueValidator implements ConstraintValidator<UniqueConstraint, Ob
     }
 
     // Here you can put whatever logic you want to execute
-    // The first element need to be the type that we will receive, in this case I'll not limit what I can receive
+    // The first element need to be the type that we will receive, in this case I'll not limit what I
+    // can receive
     @Override
     public boolean isValid(Object value, ConstraintValidatorContext constraintValidatorContext) {
         // If the value is null we return true,

@@ -6,13 +6,13 @@ import com.inspark.sabeel.shared.entity.Location;
 import java.util.UUID;
 
 public record PartnerForOpportunityDto(
-    UUID id,
-    String name,
-    Location location,
-    String contactName,
-    String contactOccupation,
-    String contactPhone,
-    String contactEmail,
-    PartnerCategory category,
-    PartnerType type,
-    String logo) {}
+        UUID id,
+        String name,
+        Location location,
+        String contactName,
+        String contactOccupation,
+        String contactPhone,
+        String contactEmail,
+        PartnerCategory category,
+        PartnerType type,
+        String logo) {}

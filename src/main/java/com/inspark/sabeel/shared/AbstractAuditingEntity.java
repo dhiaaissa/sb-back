@@ -22,23 +22,23 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @SuperBuilder
 public abstract class AbstractAuditingEntity {
 
-  @CreatedBy
-  @Column(name = "created_by", updatable = false)
-  private String createdBy;
+    @CreatedBy
+    @Column(name = "created_by", updatable = false)
+    private String createdBy;
 
-  @LastModifiedBy
-  @Column(name = "last_modified_by")
-  private String lastModifiedBy;
+    @LastModifiedBy
+    @Column(name = "last_modified_by")
+    private String lastModifiedBy;
 
-  @CreatedDate
-  @Column(name = "created_at", updatable = false)
-  private Instant createdAt;
+    @CreatedDate
+    @Column(name = "created_at", updatable = false)
+    private Instant createdAt;
 
-  @LastModifiedDate
-  @Column(name = "updated_at", insertable = false)
-  private Instant updatedAt;
+    @LastModifiedDate
+    @Column(name = "updated_at", insertable = false)
+    private Instant updatedAt;
 
-  @Version
-  @Column(name = "version", nullable = false)
-  private Short version;
+    @Version
+    @Column(name = "version", nullable = false)
+    private Short version;
 }

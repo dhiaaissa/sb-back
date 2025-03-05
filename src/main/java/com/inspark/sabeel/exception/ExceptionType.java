@@ -1,9 +1,9 @@
 package com.inspark.sabeel.exception;
 
 public interface ExceptionType {
-  String getTitleKey();
+    String getTitleKey();
 
-  String getMessageKey();
+    String getMessageKey();
 
-  String getMessageCause();
+    String getMessageCause();
 }

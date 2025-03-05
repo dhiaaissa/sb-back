@@ -7,8 +7,8 @@ import lombok.Setter;
 @Getter
 public class AccessToken {
 
-  protected String token;
-  protected long expiresIn;
-  protected long refreshExpiresIn;
-  protected String refreshToken;
+    protected String token;
+    protected long expiresIn;
+    protected long refreshExpiresIn;
+    protected String refreshToken;
 }

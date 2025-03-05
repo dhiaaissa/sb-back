@@ -20,66 +20,61 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SkillsJpaAdapter implements Skills {
 
-  private final SkillsRepository skillRepository;
-  private final SkillsMapper mapper;
+    private final SkillsRepository skillRepository;
+    private final SkillsMapper mapper;
 
-  @Override
-  public Skill create(Skill skill) {
-    return mapper.toModel(skillRepository.save(mapper.toEntity(skill)));
-  }
+    @Override
+    public Skill create(Skill skill) {
+        return mapper.toModel(skillRepository.save(mapper.toEntity(skill)));
+    }
 
-  @Override
-  public List<Skill> create(List<Skill> skills) {
-    return mapper.toModelsFromEntities(skillRepository.saveAll(mapper.toEntities(skills)));
-  }
+    @Override
+    public List<Skill> create(List<Skill> skills) {
+        return mapper.toModelsFromEntities(skillRepository.saveAll(mapper.toEntities(skills)));
+    }
 
-  @Override
-  public Skill update(Skill skill) {
-    findById(skill.getId())
-        .orElseThrow(
-            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.SKILL_NOT_FOUND));
-    return mapper.toModel(skillRepository.save(mapper.toEntity(skill)));
-  }
+    @Override
+    public Skill update(Skill skill) {
+        findById(skill.getId())
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.SKILL_NOT_FOUND));
+        return mapper.toModel(skillRepository.save(mapper.toEntity(skill)));
+    }
 
-  @Override
-  public Optional<Skill> findById(UUID id) {
-    return skillRepository.findById(id).map(mapper::toModel);
-  }
+    @Override
+    public Optional<Skill> findById(UUID id) {
+        return skillRepository.findById(id).map(mapper::toModel);
+    }
 
-  @Override
-  public List<Skill> findAll() {
-    return mapper.toModelsFromEntities(skillRepository.findAll());
-  }
+    @Override
+    public List<Skill> findAll() {
+        return mapper.toModelsFromEntities(skillRepository.findAll());
+    }
 
-  @Override
-  public Page<Skill> findAllPaginated(String search, Pageable pageable) {
-    Specification<SkillEntity> spec = SkillsSpecification.search(search);
-    return this.skillRepository.findAll(spec, pageable).map(mapper::toModel);
-  }
+    @Override
+    public Page<Skill> findAllPaginated(String search, Pageable pageable) {
+        Specification<SkillEntity> spec = SkillsSpecification.search(search);
+        return this.skillRepository.findAll(spec, pageable).map(mapper::toModel);
+    }
 
-  @Override
-  public void incrementProfileUsageCount(List<Skill> skills) {
-    List<SkillEntity> skillEntities = mapper.toEntities(skills);
-    skillEntities.forEach(
-        skillEntity -> {
-          skillEntity.setPopularityScore(
-              skillEntity.calculatePopularityScore(skillEntity.getProfileUsageCount()));
-          skillEntity.setProfileUsageCount(skillEntity.getProfileUsageCount() + 1);
+    @Override
+    public void incrementProfileUsageCount(List<Skill> skills) {
+        List<SkillEntity> skillEntities = mapper.toEntities(skills);
+        skillEntities.forEach(skillEntity -> {
+            skillEntity.setPopularityScore(skillEntity.calculatePopularityScore(skillEntity.getProfileUsageCount()));
+            skillEntity.setProfileUsageCount(skillEntity.getProfileUsageCount() + 1);
         });
 
-    skillRepository.saveAll(skillEntities);
-  }
+        skillRepository.saveAll(skillEntities);
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    findById(id)
-        .orElseThrow(
-            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.SKILL_NOT_FOUND));
-    skillRepository.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        findById(id).orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.SKILL_NOT_FOUND));
+        skillRepository.deleteById(id);
+    }
 
-  @Override
-  public void deleteAll() {
-    skillRepository.deleteAll();
-  }
+    @Override
+    public void deleteAll() {
+        skillRepository.deleteAll();
+    }
 }

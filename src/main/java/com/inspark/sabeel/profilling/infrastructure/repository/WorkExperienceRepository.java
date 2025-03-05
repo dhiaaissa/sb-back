@@ -6,5 +6,5 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface WorkExperienceRepository extends JpaRepository<WorkExperienceEntity, UUID> {
-  Optional<WorkExperienceEntity> findByUserId(UUID userId);
+    Optional<WorkExperienceEntity> findByUserId(UUID userId);
 }

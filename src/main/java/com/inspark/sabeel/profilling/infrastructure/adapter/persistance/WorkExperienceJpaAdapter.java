@@ -14,40 +14,38 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WorkExperienceJpaAdapter implements WorkExperiences {
 
-  private final WorkExperienceRepository workExperienceRepository;
-  private final UserProfileMapper userProfileMapper;
+    private final WorkExperienceRepository workExperienceRepository;
+    private final UserProfileMapper userProfileMapper;
 
-  @Override
-  public WorkExperience save(WorkExperience workExperience, UUID userId) {
-    WorkExperienceEntity oldWorkExperience =
-        workExperienceRepository.findByUserId(userId).orElse(null);
+    @Override
+    public WorkExperience save(WorkExperience workExperience, UUID userId) {
+        WorkExperienceEntity oldWorkExperience =
+                workExperienceRepository.findByUserId(userId).orElse(null);
 
-    WorkExperienceEntity newWorkExperience =
-        userProfileMapper.toWorkExperienceEntity(workExperience);
-    if (oldWorkExperience != null) {
-      WorkExperienceEntity updatedWorkExperience =
-          userProfileMapper.partialUpdateWorkExperience(newWorkExperience, oldWorkExperience);
-      return userProfileMapper.toWorkExperience(
-          workExperienceRepository.save(updatedWorkExperience));
+        WorkExperienceEntity newWorkExperience = userProfileMapper.toWorkExperienceEntity(workExperience);
+        if (oldWorkExperience != null) {
+            WorkExperienceEntity updatedWorkExperience =
+                    userProfileMapper.partialUpdateWorkExperience(newWorkExperience, oldWorkExperience);
+            return userProfileMapper.toWorkExperience(workExperienceRepository.save(updatedWorkExperience));
+        }
+        return userProfileMapper.toWorkExperience(workExperienceRepository.save(newWorkExperience));
     }
-    return userProfileMapper.toWorkExperience(workExperienceRepository.save(newWorkExperience));
-  }
 
-  @Override
-  public WorkExperience getByUserId(UUID userId) {
-    return workExperienceRepository
-        .findByUserId(userId)
-        .map(userProfileMapper::toWorkExperience)
-        .orElse(null);
-  }
+    @Override
+    public WorkExperience getByUserId(UUID userId) {
+        return workExperienceRepository
+                .findByUserId(userId)
+                .map(userProfileMapper::toWorkExperience)
+                .orElse(null);
+    }
 
-  @Override
-  public Optional<WorkExperience> getById(UUID id) {
-    return workExperienceRepository.findById(id).map(userProfileMapper::toWorkExperience);
-  }
+    @Override
+    public Optional<WorkExperience> getById(UUID id) {
+        return workExperienceRepository.findById(id).map(userProfileMapper::toWorkExperience);
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    workExperienceRepository.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        workExperienceRepository.deleteById(id);
+    }
 }

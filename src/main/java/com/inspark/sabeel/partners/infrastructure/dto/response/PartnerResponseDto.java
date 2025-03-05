@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record PartnerResponseDto(
-        UUID id, 
+        UUID id,
         String name,
         Location location,
         String contactName,
@@ -22,5 +22,4 @@ public record PartnerResponseDto(
         String equalOpportunityPolicy,
         String plansToHireNextYear,
         String logo,
-        Boolean isUser
-) {}
+        Boolean isUser) {}

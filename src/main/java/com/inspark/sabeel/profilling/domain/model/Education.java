@@ -13,9 +13,9 @@ import lombok.experimental.SuperBuilder;
 @Setter
 public class Education extends AbstractAuditingModel {
 
-  private UUID id;
-  private UUID userId;
+    private UUID id;
+    private UUID userId;
 
-  private String levelOfEducation;
-  private String typeOfEducation;
+    private String levelOfEducation;
+    private String typeOfEducation;
 }

@@ -9,16 +9,16 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class MatchedJobOffer {
-  private JobOffer jobOffer;
-  private double distanceInMeters;
-  private double distanceInKm;
-  private boolean isExactMatch;
-  private double matchingScore;
-  private List<String> matchingCriteria;
-  private List<String> missingUserData;
-  private double estimatedTravelTimeByCarInMinutes;
-  private double estimatedTravelTimeByBikeInMinutes;
-  private double estimatedTravelTimeByFootInMinutes;
-  private DistanceCategory distanceCategory;
-  private long daysSincePosted;
+    private JobOffer jobOffer;
+    private double distanceInMeters;
+    private double distanceInKm;
+    private boolean isExactMatch;
+    private double matchingScore;
+    private List<String> matchingCriteria;
+    private List<String> missingUserData;
+    private double estimatedTravelTimeByCarInMinutes;
+    private double estimatedTravelTimeByBikeInMinutes;
+    private double estimatedTravelTimeByFootInMinutes;
+    private DistanceCategory distanceCategory;
+    private long daysSincePosted;
 }

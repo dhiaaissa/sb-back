@@ -13,15 +13,15 @@ import org.springframework.data.domain.Pageable;
 @RequiredArgsConstructor
 public class OpportunityService implements OpportunityUseCases {
 
-  private final Opportunities opportunities;
+    private final Opportunities opportunities;
 
-  @Override
-  public List<Opportunity> findAll() {
-    return this.opportunities.findAll();
-  }
+    @Override
+    public List<Opportunity> findAll() {
+        return this.opportunities.findAll();
+    }
 
-  @Override
-  public Page<Opportunity> findAllPaginated(String search, Pageable pageable) {
-    return this.opportunities.findAllPaginated(search, pageable);
-  }
+    @Override
+    public Page<Opportunity> findAllPaginated(String search, Pageable pageable) {
+        return this.opportunities.findAllPaginated(search, pageable);
+    }
 }

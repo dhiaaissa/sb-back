@@ -14,10 +14,10 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class Skill extends AbstractAuditingModel {
-  private UUID id;
-  private String name;
+    private UUID id;
+    private String name;
 
-  private int profileUsageCount;
+    private int profileUsageCount;
 
-  private double popularityScore;
+    private double popularityScore;
 }

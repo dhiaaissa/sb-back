@@ -9,34 +9,32 @@ import com.inspark.sabeel.partners.infrastructure.entity.OpportunityEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
 import org.mapstruct.*;
 
-@Mapper(
-    unmappedTargetPolicy = ReportingPolicy.IGNORE,
-    componentModel = MappingConstants.ComponentModel.SPRING)
+@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
 public interface OpportunityMapper {
 
-  TrainingEntity toTrainingEntity(Training opportunity);
+    TrainingEntity toTrainingEntity(Training opportunity);
 
-  Training toTrainingEntity(TrainingEntity trainingEntity);
+    Training toTrainingEntity(TrainingEntity trainingEntity);
 
-  JobOfferEntity toJobOfferEntity(JobOffer opportunity);
+    JobOfferEntity toJobOfferEntity(JobOffer opportunity);
 
-  JobOffer toJobOfferEntity(JobOfferEntity jobOfferEntity);
+    JobOffer toJobOfferEntity(JobOfferEntity jobOfferEntity);
 
-  default OpportunityEntity toEntity(Opportunity opportunity) {
-    if (opportunity instanceof Training) {
-      return toTrainingEntity((Training) opportunity);
-    } else {
-      return toJobOfferEntity((JobOffer) opportunity);
+    default OpportunityEntity toEntity(Opportunity opportunity) {
+        if (opportunity instanceof Training) {
+            return toTrainingEntity((Training) opportunity);
+        } else {
+            return toJobOfferEntity((JobOffer) opportunity);
+        }
     }
-  }
 
-  default Opportunity toModel(OpportunityEntity opportunity) {
-    if (opportunity instanceof TrainingEntity) {
-      return toTrainingEntity((TrainingEntity) opportunity);
-    } else {
-      return toJobOfferEntity((JobOfferEntity) opportunity);
+    default Opportunity toModel(OpportunityEntity opportunity) {
+        if (opportunity instanceof TrainingEntity) {
+            return toTrainingEntity((TrainingEntity) opportunity);
+        } else {
+            return toJobOfferEntity((JobOfferEntity) opportunity);
+        }
     }
-  }
 
-  TrainingDto toDto(Opportunity opportunity);
+    TrainingDto toDto(Opportunity opportunity);
 }

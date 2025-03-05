@@ -16,17 +16,19 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class OpportunityJpaAdapter implements Opportunities {
-  private final OpportunityRepository opportunityRepository;
-  private final OpportunityMapper opportunityMapper;
+    private final OpportunityRepository opportunityRepository;
+    private final OpportunityMapper opportunityMapper;
 
-  @Override
-  public List<Opportunity> findAll() {
-    return this.opportunityRepository.findAll().stream().map(opportunityMapper::toModel).toList();
-  }
+    @Override
+    public List<Opportunity> findAll() {
+        return this.opportunityRepository.findAll().stream()
+                .map(opportunityMapper::toModel)
+                .toList();
+    }
 
-  @Override
-  public Page<Opportunity> findAllPaginated(String search, Pageable pageable) {
-    Specification<OpportunityEntity> spec = OpportunitySpecification.search(search);
-    return opportunityRepository.findAll(spec, pageable).map(opportunityMapper::toModel);
-  }
+    @Override
+    public Page<Opportunity> findAllPaginated(String search, Pageable pageable) {
+        Specification<OpportunityEntity> spec = OpportunitySpecification.search(search);
+        return opportunityRepository.findAll(spec, pageable).map(opportunityMapper::toModel);
+    }
 }

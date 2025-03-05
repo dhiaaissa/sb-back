@@ -26,61 +26,49 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MatchingController {
 
-  private final JobOfferMatchingService jobOfferMatchingService;
-  private final TrainingMatchingService trainingMatchingService;
-  private final MatchingMapper matchingMapper;
+    private final JobOfferMatchingService jobOfferMatchingService;
+    private final TrainingMatchingService trainingMatchingService;
+    private final MatchingMapper matchingMapper;
 
-  @GetMapping("/job-offers")
-  public ResponseEntity<CustomPage<MatchedJobOfferDto>> matchJobOffers(
-      @RequestParam(defaultValue = "5") int limit,
-      @RequestParam(required = false) Double currentLatitude,
-      @RequestParam(required = false) Double currentLongitude,
-      @RequestParam(defaultValue = "false") Boolean matchWithCurrentLocation,
-      @RequestParam(defaultValue = "5") int distanceInKm) {
+    @GetMapping("/job-offers")
+    public ResponseEntity<CustomPage<MatchedJobOfferDto>> matchJobOffers(
+            @RequestParam(defaultValue = "5") int limit,
+            @RequestParam(required = false) Double currentLatitude,
+            @RequestParam(required = false) Double currentLongitude,
+            @RequestParam(defaultValue = "false") Boolean matchWithCurrentLocation,
+            @RequestParam(defaultValue = "5") int distanceInKm) {
 
-    if (matchWithCurrentLocation && (currentLatitude == null || currentLongitude == null)) {
-      throw new IllegalArgumentException(
-          "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
+        if (matchWithCurrentLocation && (currentLatitude == null || currentLongitude == null)) {
+            throw new IllegalArgumentException(
+                    "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
+        }
+
+        UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
+        Page<MatchedJobOffer> matchedJobOffers = this.jobOfferMatchingService.matchJobOffers(
+                userId, limit, currentLatitude, currentLongitude, matchWithCurrentLocation, distanceInKm);
+        Page<MatchedJobOfferDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
+
+        return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
     }
 
-    UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-    Page<MatchedJobOffer> matchedJobOffers =
-        this.jobOfferMatchingService.matchJobOffers(
-            userId,
-            limit,
-            currentLatitude,
-            currentLongitude,
-            matchWithCurrentLocation,
-            distanceInKm);
-    Page<MatchedJobOfferDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
+    @GetMapping("/trainings")
+    public ResponseEntity<CustomPage<MatchedTrainingDto>> matchTrainings(
+            @RequestParam(defaultValue = "5") int limit,
+            @RequestParam(required = false) Double currentLatitude,
+            @RequestParam(required = false) Double currentLongitude,
+            @RequestParam(defaultValue = "false") Boolean matchWithCurrentLocation,
+            @RequestParam(defaultValue = "5") int distanceInKm) {
 
-    return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
-  }
+        if (matchWithCurrentLocation && (currentLatitude == null || currentLongitude == null)) {
+            throw new IllegalArgumentException(
+                    "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
+        }
 
-  @GetMapping("/trainings")
-  public ResponseEntity<CustomPage<MatchedTrainingDto>> matchTrainings(
-      @RequestParam(defaultValue = "5") int limit,
-      @RequestParam(required = false) Double currentLatitude,
-      @RequestParam(required = false) Double currentLongitude,
-      @RequestParam(defaultValue = "false") Boolean matchWithCurrentLocation,
-      @RequestParam(defaultValue = "5") int distanceInKm) {
+        UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
+        Page<MatchedTraining> matchedJobOffers = this.trainingMatchingService.matchTrainings(
+                userId, limit, currentLatitude, currentLongitude, matchWithCurrentLocation, distanceInKm);
+        Page<MatchedTrainingDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
 
-    if (matchWithCurrentLocation && (currentLatitude == null || currentLongitude == null)) {
-      throw new IllegalArgumentException(
-          "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
+        return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
     }
-
-    UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-    Page<MatchedTraining> matchedJobOffers =
-        this.trainingMatchingService.matchTrainings(
-            userId,
-            limit,
-            currentLatitude,
-            currentLongitude,
-            matchWithCurrentLocation,
-            distanceInKm);
-    Page<MatchedTrainingDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
-
-    return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
-  }
 }

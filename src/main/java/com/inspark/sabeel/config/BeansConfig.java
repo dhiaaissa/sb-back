@@ -25,17 +25,17 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @Configuration
 public class BeansConfig {
 
-  @Bean
-  public AuditorAware<String> auditorAware() {
-    return new ApplicationAuditAware();
-  }
+    @Bean
+    public AuditorAware<String> auditorAware() {
+        return new ApplicationAuditAware();
+    }
 
-  @Bean
-  public ObjectMapper objectMapper() {
-    ObjectMapper mapper = new ObjectMapper();
-    mapper.registerModule(new JavaTimeModule());
-    // Needed for Java 8 date/time serialization
-    mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-    return mapper;
-  }
+    @Bean
+    public ObjectMapper objectMapper() {
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule());
+        // Needed for Java 8 date/time serialization
+        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        return mapper;
+    }
 }

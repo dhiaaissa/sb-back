@@ -19,33 +19,26 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserAnswerService implements UserAnswerUseCases {
 
-  private final UserAnswerRepositoryPort userAnswerRepositoryPort;
-  private final SurveyRepositoryPort surveyRepositoryPort;
-  private final QuestionRepositoryPort questionRepositoryPort;
-  private final UserJpaAdapter userJpaAdapter;
+    private final UserAnswerRepositoryPort userAnswerRepositoryPort;
+    private final SurveyRepositoryPort surveyRepositoryPort;
+    private final QuestionRepositoryPort questionRepositoryPort;
+    private final UserJpaAdapter userJpaAdapter;
 
-  @Override
-  public void saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
-    User user =
-        userJpaAdapter
-            .findById(userId)
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+    @Override
+    public void saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
+        User user = userJpaAdapter
+                .findById(userId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
-    Survey survey =
-        surveyRepositoryPort
-            .findSurveyById(surveyId)
-            .orElseThrow(
-                () ->
-                    new NotFoundException(
-                        NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND));
+        Survey survey = surveyRepositoryPort
+                .findSurveyById(surveyId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND));
 
-    userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
-  }
+        userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
+    }
 
-  @Override
-  public List<UserAnswer> findAnswersByUserId(UUID id) {
-    return userAnswerRepositoryPort.findAnswersByUserId(id);
-  }
+    @Override
+    public List<UserAnswer> findAnswersByUserId(UUID id) {
+        return userAnswerRepositoryPort.findAnswersByUserId(id);
+    }
 }

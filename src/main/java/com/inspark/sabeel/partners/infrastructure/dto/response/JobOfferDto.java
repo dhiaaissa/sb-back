@@ -6,17 +6,17 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record JobOfferDto(
-    UUID id,
-    PartnerForOpportunityDto partner,
-    String title,
-    String description,
-    String domain,
-    OpportunityType type,
-    AudienceType targetAudience,
-    EmploymentType employmentType,
-    JobOfferType jobOfferType,
-    Location location,
-    Integer score,
-    DiplomaType requiredDiploma,
-    Instant createdAt,
-    Instant updatedAt) {}
+        UUID id,
+        PartnerForOpportunityDto partner,
+        String title,
+        String description,
+        String domain,
+        OpportunityType type,
+        AudienceType targetAudience,
+        EmploymentType employmentType,
+        JobOfferType jobOfferType,
+        Location location,
+        Integer score,
+        DiplomaType requiredDiploma,
+        Instant createdAt,
+        Instant updatedAt) {}

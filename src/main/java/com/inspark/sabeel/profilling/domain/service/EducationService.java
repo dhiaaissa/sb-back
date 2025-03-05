@@ -12,30 +12,28 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class EducationService implements EducationUseCases {
 
-  private final Educations educations;
+    private final Educations educations;
 
-  @Override
-  public Education save(Education education) {
-    return educations.save(education, education.getUserId());
-  }
+    @Override
+    public Education save(Education education) {
+        return educations.save(education, education.getUserId());
+    }
 
-  @Override
-  public Education getByUserId(UUID userId) {
-    return educations.getByUserId(userId);
-  }
+    @Override
+    public Education getByUserId(UUID userId) {
+        return educations.getByUserId(userId);
+    }
 
-  @Override
-  public Education getById(UUID id) {
-    return educations
-        .getById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(NotFoundException.NotFoundExceptionType.EDUCATION_NOT_FOUND));
-  }
+    @Override
+    public Education getById(UUID id) {
+        return educations
+                .getById(id)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.EDUCATION_NOT_FOUND));
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    this.getById(id);
-    educations.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        this.getById(id);
+        educations.deleteById(id);
+    }
 }

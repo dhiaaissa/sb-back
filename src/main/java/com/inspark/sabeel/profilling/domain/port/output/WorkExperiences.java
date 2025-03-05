@@ -6,11 +6,11 @@ import java.util.UUID;
 
 public interface WorkExperiences {
 
-  WorkExperience save(WorkExperience workExperience, UUID userId);
+    WorkExperience save(WorkExperience workExperience, UUID userId);
 
-  WorkExperience getByUserId(UUID userId);
+    WorkExperience getByUserId(UUID userId);
 
-  Optional<WorkExperience> getById(UUID id);
+    Optional<WorkExperience> getById(UUID id);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 }

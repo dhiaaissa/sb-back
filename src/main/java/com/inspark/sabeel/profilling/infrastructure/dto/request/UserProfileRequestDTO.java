@@ -8,6 +8,4 @@ public record UserProfileRequestDTO(
         List<EducationRequestDTO> educations,
         List<TrainingRequestDTO> trainings,
         UserConstraintsRequestDTO userConstraints,
-        List<WorkExperienceRequestDTO> workExperiences
-) {
-}
+        List<WorkExperienceRequestDTO> workExperiences) {}

@@ -21,49 +21,50 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional
 public class TrainingJpaAdapter implements Trainings {
-  private final TrainingRepository trainingRepository;
-  private final TrainingMapper trainingMapper;
+    private final TrainingRepository trainingRepository;
+    private final TrainingMapper trainingMapper;
 
-  @Override
-  public Training create(Training training) {
-    TrainingEntity trainingEntity = trainingMapper.toEntity(training);
-    TrainingEntity savedEntity = trainingRepository.save(trainingEntity);
-    return trainingMapper.toModel(savedEntity);
-  }
+    @Override
+    public Training create(Training training) {
+        TrainingEntity trainingEntity = trainingMapper.toEntity(training);
+        TrainingEntity savedEntity = trainingRepository.save(trainingEntity);
+        return trainingMapper.toModel(savedEntity);
+    }
 
-  @Override
-  public Training update(Training training) {
-    TrainingEntity trainingEntity = trainingRepository.save(trainingMapper.toEntity(training));
-    return trainingMapper.toModel(trainingEntity);
-  }
+    @Override
+    public Training update(Training training) {
+        TrainingEntity trainingEntity = trainingRepository.save(trainingMapper.toEntity(training));
+        return trainingMapper.toModel(trainingEntity);
+    }
 
-  @Override
-  public Optional<Training> findById(UUID id) {
-    return trainingRepository.findById(id).map(trainingMapper::toModel);
-  }
+    @Override
+    public Optional<Training> findById(UUID id) {
+        return trainingRepository.findById(id).map(trainingMapper::toModel);
+    }
 
-  @Override
-  public List<Training> findAll() {
-    return this.trainingRepository.findAll().stream().map(trainingMapper::toModel).toList();
-  }
+    @Override
+    public List<Training> findAll() {
+        return this.trainingRepository.findAll().stream()
+                .map(trainingMapper::toModel)
+                .toList();
+    }
 
-  @Override
-  public Page<Training> findNearbyTrainings(
-      double latitude, double longitude, double distance, int limit) {
-    Pageable pageable = PageRequest.of(0, limit);
-    return trainingRepository
-        .findNearbyTrainings(latitude, longitude, distance, pageable)
-        .map(trainingMapper::toModel);
-  }
+    @Override
+    public Page<Training> findNearbyTrainings(double latitude, double longitude, double distance, int limit) {
+        Pageable pageable = PageRequest.of(0, limit);
+        return trainingRepository
+                .findNearbyTrainings(latitude, longitude, distance, pageable)
+                .map(trainingMapper::toModel);
+    }
 
-  @Override
-  public Page<Training> findAllPaginated(String search, Pageable pageable) {
-    Specification<TrainingEntity> spec = TrainingSpecification.search(search);
-    return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
-  }
+    @Override
+    public Page<Training> findAllPaginated(String search, Pageable pageable) {
+        Specification<TrainingEntity> spec = TrainingSpecification.search(search);
+        return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    trainingRepository.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        trainingRepository.deleteById(id);
+    }
 }

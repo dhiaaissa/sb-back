@@ -10,11 +10,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @Log4j2
 public class WsNotificationSender implements WsNotification {
-  private final SimpMessagingTemplate simpMessagingTemplate;
+    private final SimpMessagingTemplate simpMessagingTemplate;
 
-  @Override
-  public void send(String userId, Object payload) {
-    log.info("Sending message to user: {}", userId);
-    simpMessagingTemplate.convertAndSendToUser(userId, "/notifications", payload);
-  }
+    @Override
+    public void send(String userId, Object payload) {
+        log.info("Sending message to user: {}", userId);
+        simpMessagingTemplate.convertAndSendToUser(userId, "/notifications", payload);
+    }
 }

@@ -16,9 +16,9 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class Training extends Opportunity {
 
-  private TrainingRequirement requirement;
-  private TrainingCost cost;
-  private String villageName;
-  private LocalDate startDate;
-  private Integer durationInDays;
+    private TrainingRequirement requirement;
+    private TrainingCost cost;
+    private String villageName;
+    private LocalDate startDate;
+    private Integer durationInDays;
 }

@@ -2,5 +2,5 @@ package com.inspark.sabeel.shared;
 
 public class Constants {
 
-  public static final int CODE_LENGTH = 6;
+    public static final int CODE_LENGTH = 6;
 }
