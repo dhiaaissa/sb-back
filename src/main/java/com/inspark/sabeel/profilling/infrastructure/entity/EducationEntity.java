@@ -17,14 +17,16 @@ import org.springframework.transaction.annotation.Transactional;
 @SuperBuilder
 @Table(name = "user_educations")
 public class EducationEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Column(name = "user_id", nullable = false)
-  private UUID userId;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
-  @Column(name = "level_of_education")
-  private String levelOfEducation;
+    @Column(name = "level_of_education")
+    private String levelOfEducation;
 
-  @Column(name = "type_of_education")
-  private String typeOfEducation;
+    @Column(name = "type_of_education")
+    private String typeOfEducation;
 }

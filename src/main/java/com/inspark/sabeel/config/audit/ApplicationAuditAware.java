@@ -9,18 +9,18 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 public class ApplicationAuditAware implements AuditorAware<String> {
 
-  public static final String SYSTEM = "system";
+    public static final String SYSTEM = "system";
 
-  @Override
-  @NonNull
-  public Optional<String> getCurrentAuditor() {
-    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-    if (authentication == null
-        || !authentication.isAuthenticated()
-        || authentication instanceof AnonymousAuthenticationToken) {
-      return SYSTEM.describeConstable();
+    @Override
+    @NonNull
+    public Optional<String> getCurrentAuditor() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null
+                || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            return SYSTEM.describeConstable();
+        }
+        String id = authentication.getName();
+        return Optional.of(id);
     }
-    String id = authentication.getName();
-    return Optional.of(id);
-  }
 }

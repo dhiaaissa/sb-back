@@ -1,11 +1,11 @@
 package com.inspark.sabeel.partners.domain.enums;
 
 public enum DiplomaType {
-  NONE,
-  CAP,
-  BTP,
-  BTS,
-  BACHELOR,
-  MASTER,
-  PHD
+    NONE,
+    CAP,
+    BTP,
+    BTS,
+    BACHELOR,
+    MASTER,
+    PHD
 }

@@ -16,40 +16,38 @@ import org.springframework.data.domain.Pageable;
 @RequiredArgsConstructor
 public class TrainingService implements TrainingUseCases {
 
-  private final Trainings trainings;
+    private final Trainings trainings;
 
-  @Override
-  public Training create(Training training) {
-    training.setType(OpportunityType.TRAINING);
-    return this.trainings.create(training);
-  }
+    @Override
+    public Training create(Training training) {
+        training.setType(OpportunityType.TRAINING);
+        return this.trainings.create(training);
+    }
 
-  @Override
-  public Training update(Training training) {
-    return this.trainings.update(training);
-  }
+    @Override
+    public Training update(Training training) {
+        return this.trainings.update(training);
+    }
 
-  @Override
-  public Training findById(UUID id) {
-    return this.trainings
-        .findById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
-  }
+    @Override
+    public Training findById(UUID id) {
+        return this.trainings
+                .findById(id)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
+    }
 
-  @Override
-  public List<Training> findAll() {
-    return this.trainings.findAll();
-  }
+    @Override
+    public List<Training> findAll() {
+        return this.trainings.findAll();
+    }
 
-  @Override
-  public Page<Training> findAllPaginated(String search, Pageable pageable) {
-    return this.trainings.findAllPaginated(search, pageable);
-  }
+    @Override
+    public Page<Training> findAllPaginated(String search, Pageable pageable) {
+        return this.trainings.findAllPaginated(search, pageable);
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    this.trainings.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        this.trainings.deleteById(id);
+    }
 }

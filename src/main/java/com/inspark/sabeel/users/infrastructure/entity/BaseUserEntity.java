@@ -18,33 +18,34 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public abstract class BaseUserEntity extends AbstractAuditingEntity {
 
-  @Id private UUID id;
+    @Id
+    private UUID id;
 
-  @Column(name = "first_name", nullable = false)
-  private String firstName;
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
 
-  @Column(name = "last_name", nullable = false)
-  private String lastName;
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
 
-  @Column(name = "email", nullable = false, unique = true)
-  private String email;
+    @Column(name = "email", nullable = false, unique = true)
+    private String email;
 
-  @Column(name = "username", nullable = false, unique = true)
-  private String username;
+    @Column(name = "username", nullable = false, unique = true)
+    private String username;
 
-  @Column(name = "phone_number")
-  private String phoneNumber;
+    @Column(name = "phone_number")
+    private String phoneNumber;
 
-  @Column(name = "profile_picture")
-  private String profilePicture;
+    @Column(name = "profile_picture")
+    private String profilePicture;
 
-  @Enumerated(EnumType.STRING)
-  @Column(name = "locale")
-  private Locale locale;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "locale")
+    private Locale locale;
 
-  @PrePersist
-  @PreUpdate
-  public void setEmailToLowerCase() {
-    this.email = this.email.toLowerCase();
-  }
+    @PrePersist
+    @PreUpdate
+    public void setEmailToLowerCase() {
+        this.email = this.email.toLowerCase();
+    }
 }

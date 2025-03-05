@@ -8,12 +8,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
-@Mapper(
-    unmappedTargetPolicy = ReportingPolicy.IGNORE,
-    componentModel = MappingConstants.ComponentModel.SPRING)
+@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
 public interface MatchingMapper {
 
-  MatchedJobOfferDto toDto(MatchedJobOffer matchedJobOffer);
+    MatchedJobOfferDto toDto(MatchedJobOffer matchedJobOffer);
 
-  MatchedTrainingDto toDto(MatchedTraining matchedTraining);
+    MatchedTrainingDto toDto(MatchedTraining matchedTraining);
 }

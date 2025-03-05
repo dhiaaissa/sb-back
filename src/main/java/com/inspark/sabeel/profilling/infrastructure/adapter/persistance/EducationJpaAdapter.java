@@ -14,36 +14,36 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class EducationJpaAdapter implements Educations {
 
-  private final EducationRepository educationRepository;
-  private final UserProfileMapper userProfileMapper;
+    private final EducationRepository educationRepository;
+    private final UserProfileMapper userProfileMapper;
 
-  @Override
-  public Education save(Education education, UUID userId) {
-    EducationEntity oldEducation = educationRepository.findByUserId(userId).orElse(null);
-    EducationEntity educationEntity = userProfileMapper.toEducationEntity(education);
-    if (oldEducation != null) {
-      EducationEntity updatedEducationEntity =
-          userProfileMapper.partialUpdateEducation(educationEntity, oldEducation);
-      return userProfileMapper.toEducation(educationRepository.save(updatedEducationEntity));
+    @Override
+    public Education save(Education education, UUID userId) {
+        EducationEntity oldEducation = educationRepository.findByUserId(userId).orElse(null);
+        EducationEntity educationEntity = userProfileMapper.toEducationEntity(education);
+        if (oldEducation != null) {
+            EducationEntity updatedEducationEntity =
+                    userProfileMapper.partialUpdateEducation(educationEntity, oldEducation);
+            return userProfileMapper.toEducation(educationRepository.save(updatedEducationEntity));
+        }
+        return userProfileMapper.toEducation(educationRepository.save(educationEntity));
     }
-    return userProfileMapper.toEducation(educationRepository.save(educationEntity));
-  }
 
-  @Override
-  public Education getByUserId(UUID userId) {
-    return educationRepository
-        .findByUserId(userId)
-        .map(userProfileMapper::toEducation)
-        .orElse(null);
-  }
+    @Override
+    public Education getByUserId(UUID userId) {
+        return educationRepository
+                .findByUserId(userId)
+                .map(userProfileMapper::toEducation)
+                .orElse(null);
+    }
 
-  @Override
-  public Optional<Education> getById(UUID id) {
-    return educationRepository.findById(id).map(userProfileMapper::toEducation);
-  }
+    @Override
+    public Optional<Education> getById(UUID id) {
+        return educationRepository.findById(id).map(userProfileMapper::toEducation);
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    educationRepository.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        educationRepository.deleteById(id);
+    }
 }

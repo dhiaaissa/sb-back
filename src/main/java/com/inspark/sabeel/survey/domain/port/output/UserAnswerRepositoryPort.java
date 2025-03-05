@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface UserAnswerRepositoryPort {
-  void saveUserAnswers(List<AnswerDto> answers, Survey survey, User user);
+    void saveUserAnswers(List<AnswerDto> answers, Survey survey, User user);
 
-  List<UserAnswer> findAnswersByUserId(UUID id);
+    List<UserAnswer> findAnswersByUserId(UUID id);
 }

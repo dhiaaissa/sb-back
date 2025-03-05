@@ -15,14 +15,16 @@ import org.springframework.transaction.annotation.Transactional;
 @Entity
 @Table(name = "user_constraints")
 public class UserConstraintEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Column(name = "user_id", nullable = false)
-  private UUID userId;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
-  @Column(name = "constraints_type")
-  private String constraintsType;
+    @Column(name = "constraints_type")
+    private String constraintsType;
 
-  @Column(name = "availability_type")
-  private String availabilityType;
+    @Column(name = "availability_type")
+    private String availabilityType;
 }

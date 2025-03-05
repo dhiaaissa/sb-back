@@ -10,21 +10,18 @@ import org.mapstruct.*;
 @Mapper(componentModel = "spring")
 public abstract class AuthMapper {
 
-  public abstract AccessToken toToken(AccessTokenResponse user);
+    public abstract AccessToken toToken(AccessTokenResponse user);
 
-  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-  public abstract AuthUser partialUpdate(AuthUser user, @MappingTarget AuthUser authUser);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    public abstract AuthUser partialUpdate(AuthUser user, @MappingTarget AuthUser authUser);
 
-  public abstract UserRepresentation toUserRepresentation(AuthUser user);
+    public abstract UserRepresentation toUserRepresentation(AuthUser user);
 
-  @Mapping(
-      target = "createdAt",
-      source = "createdTimestamp",
-      qualifiedByName = "getCreatedTimeStamp")
-  public abstract AuthUser toAuthUser(UserRepresentation userRepresentation);
+    @Mapping(target = "createdAt", source = "createdTimestamp", qualifiedByName = "getCreatedTimeStamp")
+    public abstract AuthUser toAuthUser(UserRepresentation userRepresentation);
 
-  @Named("getCreatedTimeStamp")
-  public Instant getCreatedTimeStamp(Long createdTimestamp) {
-    return Instant.ofEpochMilli(createdTimestamp);
-  }
+    @Named("getCreatedTimeStamp")
+    public Instant getCreatedTimeStamp(Long createdTimestamp) {
+        return Instant.ofEpochMilli(createdTimestamp);
+    }
 }

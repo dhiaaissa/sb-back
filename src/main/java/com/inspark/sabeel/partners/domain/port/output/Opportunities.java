@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 
 public interface Opportunities {
 
-  List<Opportunity> findAll();
+    List<Opportunity> findAll();
 
-  Page<Opportunity> findAllPaginated(String search, Pageable pageable);
+    Page<Opportunity> findAllPaginated(String search, Pageable pageable);
 }

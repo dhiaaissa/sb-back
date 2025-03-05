@@ -8,17 +8,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Partners {
-  Partner save(Partner partner);
+    Partner save(Partner partner);
 
-  List<Partner> saveAll(List<Partner> partners);
+    List<Partner> saveAll(List<Partner> partners);
 
-  Partner update(Partner partner, UUID id);
+    Partner update(Partner partner, UUID id);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 
-  Optional<Partner> findById(UUID id);
+    Optional<Partner> findById(UUID id);
 
-  List<Partner> findAll();
+    List<Partner> findAll();
 
-  Page<Partner> findAllPaginated(String search, Pageable pageable);
+    Page<Partner> findAllPaginated(String search, Pageable pageable);
 }

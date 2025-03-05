@@ -19,13 +19,16 @@ import lombok.experimental.SuperBuilder;
 @Entity
 public class UserAnswerEntity extends AbstractAuditingEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
-  private UUID id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID id;
 
-  @ManyToOne private UserEntity user;
+    @ManyToOne
+    private UserEntity user;
 
-  @ManyToOne private QuestionEntity question;
+    @ManyToOne
+    private QuestionEntity question;
 
-  @ManyToOne private OptionsEntity option;
+    @ManyToOne
+    private OptionsEntity option;
 }

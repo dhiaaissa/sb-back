@@ -10,6 +10,4 @@ public record WorkExperienceResponseDTO(
         LocalDateTime startYear,
         LocalDateTime endYear,
         Boolean hasRelatedWorkTraining,
-        String relatedWorkTraining
-) {
-}
+        String relatedWorkTraining) {}

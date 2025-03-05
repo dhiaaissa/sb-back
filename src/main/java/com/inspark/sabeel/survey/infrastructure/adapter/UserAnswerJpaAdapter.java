@@ -27,55 +27,46 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class UserAnswerJpaAdapter implements UserAnswerRepositoryPort {
 
-  private final UserAnswerJpaRepository userAnswerJpaRepository;
-  private final UserAnswerMapper userAnswerMapper;
-  private final QuestionRepositoryPort questionRepositoryPort;
-  private final UserMapper userMapper;
-  private final SurveyMapper surveyMapper;
-  private final QuestionRepository questionRepository;
+    private final UserAnswerJpaRepository userAnswerJpaRepository;
+    private final UserAnswerMapper userAnswerMapper;
+    private final QuestionRepositoryPort questionRepositoryPort;
+    private final UserMapper userMapper;
+    private final SurveyMapper surveyMapper;
+    private final QuestionRepository questionRepository;
 
-  @Override
-  public void saveUserAnswers(List<AnswerDto> answers, Survey survey, User user) {
-    if (answers.isEmpty()) {
-      throw new IllegalArgumentException("User answers cannot be empty");
-    }
-    UserEntity userEntity = userMapper.toUserEntity(user);
-    //    SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
+    @Override
+    public void saveUserAnswers(List<AnswerDto> answers, Survey survey, User user) {
+        if (answers.isEmpty()) {
+            throw new IllegalArgumentException("User answers cannot be empty");
+        }
+        UserEntity userEntity = userMapper.toUserEntity(user);
+        //    SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
 
-    answers.forEach(
-        answer -> {
-          QuestionEntity questionEntity =
-              questionRepository
-                  .findById(answer.questionId())
-                  .orElseThrow(
-                      () ->
-                          new NotFoundException(
-                              NotFoundException.NotFoundExceptionType.QUESTION_NOT_FOUND));
+        answers.forEach(answer -> {
+            QuestionEntity questionEntity = questionRepository
+                    .findById(answer.questionId())
+                    .orElseThrow(
+                            () -> new NotFoundException(NotFoundException.NotFoundExceptionType.QUESTION_NOT_FOUND));
 
-          OptionsEntity option =
-              questionEntity.getOptions().stream()
-                  .filter(opt -> opt.getId().equals(answer.optionId()))
-                  .findFirst()
-                  .orElseThrow(
-                      () ->
-                          new NotFoundException(
-                              NotFoundException.NotFoundExceptionType.OPTION_NOT_FOUND));
+            OptionsEntity option = questionEntity.getOptions().stream()
+                    .filter(opt -> opt.getId().equals(answer.optionId()))
+                    .findFirst()
+                    .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.OPTION_NOT_FOUND));
 
-          UserAnswerEntity userAnswerEntity =
-              UserAnswerEntity.builder()
-                  .question(questionEntity)
-                  .user(userEntity)
-                  .option(option)
-                  .build();
-          this.userAnswerJpaRepository.save(userAnswerEntity);
+            UserAnswerEntity userAnswerEntity = UserAnswerEntity.builder()
+                    .question(questionEntity)
+                    .user(userEntity)
+                    .option(option)
+                    .build();
+            this.userAnswerJpaRepository.save(userAnswerEntity);
         });
-  }
+    }
 
-  @Override
-  public List<UserAnswer> findAnswersByUserId(UUID id) {
+    @Override
+    public List<UserAnswer> findAnswersByUserId(UUID id) {
 
-    return userAnswerJpaRepository.findByUserId(id).stream()
-        .map(userAnswerMapper::mapToUserAnswer)
-        .toList();
-  }
+        return userAnswerJpaRepository.findByUserId(id).stream()
+                .map(userAnswerMapper::mapToUserAnswer)
+                .toList();
+    }
 }

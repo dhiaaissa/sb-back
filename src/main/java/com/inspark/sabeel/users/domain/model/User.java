@@ -19,11 +19,11 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class User extends BaseUser {
 
-  private String secondaryPhoneNumber;
-  private Gender gender;
-  private Location location;
-  private LocalDate dateOfBirth;
-  private MaritalState maritalStatus;
-  private String villageName;
-  private Set<Skill> skills;
+    private String secondaryPhoneNumber;
+    private Gender gender;
+    private Location location;
+    private LocalDate dateOfBirth;
+    private MaritalState maritalStatus;
+    private String villageName;
+    private Set<Skill> skills;
 }

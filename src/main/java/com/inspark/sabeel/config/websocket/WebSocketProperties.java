@@ -9,9 +9,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "application.websocket")
 public class WebSocketProperties {
 
-  private String endpoint;
-  private String allowedOrigins;
-  private String applicationDestinationPrefix;
-  private String userDestinationPrefix;
-  private String[] broker;
+    private String endpoint;
+    private String allowedOrigins;
+    private String applicationDestinationPrefix;
+    private String userDestinationPrefix;
+    private String[] broker;
 }

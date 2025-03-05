@@ -10,26 +10,24 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 @Log4j2
 public class RequestLoggingFilter extends OncePerRequestFilter {
-  @Override
-  protected void doFilterInternal(
-      HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-      throws ServletException, IOException {
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
 
-    long startTime = System.currentTimeMillis();
-    try {
-      filterChain.doFilter(request, response);
-    } catch (Exception e) {
-      log.error("Exception occurred during request processing: {}", e.getMessage(), e);
-      throw e;
+        long startTime = System.currentTimeMillis();
+        try {
+            filterChain.doFilter(request, response);
+        } catch (Exception e) {
+            log.error("Exception occurred during request processing: {}", e.getMessage(), e);
+            throw e;
+        }
+
+        long duration = System.currentTimeMillis() - startTime;
+        String logInfo = String.format(
+                "Request: %s %s, Response status: %d, duration : %d ms",
+                request.getMethod(), request.getRequestURL(), response.getStatus(), duration);
+
+        // Log response information
+        log.info(logInfo);
     }
-
-    long duration = System.currentTimeMillis() - startTime;
-    String logInfo =
-        String.format(
-            "Request: %s %s, Response status: %d, duration : %d ms",
-            request.getMethod(), request.getRequestURL(), response.getStatus(), duration);
-
-    // Log response information
-    log.info(logInfo);
-  }
 }

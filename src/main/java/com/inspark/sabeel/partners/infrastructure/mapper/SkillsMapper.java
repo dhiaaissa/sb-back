@@ -10,25 +10,25 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public abstract class SkillsMapper {
-  public abstract Skill toModelFromAdd(AddSkillDto addSkillDto);
+    public abstract Skill toModelFromAdd(AddSkillDto addSkillDto);
 
-  public abstract List<Skill> toModelsFromAdd(List<AddSkillDto> addSkillDtoList);
+    public abstract List<Skill> toModelsFromAdd(List<AddSkillDto> addSkillDtoList);
 
-  public abstract Skill toModel(SkillDto skillDto);
+    public abstract Skill toModel(SkillDto skillDto);
 
-  public abstract Skill fromRequestDto(SkillRequestDto skillRequestDto);
+    public abstract Skill fromRequestDto(SkillRequestDto skillRequestDto);
 
-  public abstract List<Skill> toModels(List<SkillDto> skillDtoList);
+    public abstract List<Skill> toModels(List<SkillDto> skillDtoList);
 
-  public abstract Skill toModel(SkillEntity skillEntity);
+    public abstract Skill toModel(SkillEntity skillEntity);
 
-  public abstract List<Skill> toModelsFromEntities(List<SkillEntity> skillList);
+    public abstract List<Skill> toModelsFromEntities(List<SkillEntity> skillList);
 
-  public abstract SkillEntity toEntity(Skill skill);
+    public abstract SkillEntity toEntity(Skill skill);
 
-  public abstract List<SkillEntity> toEntities(List<Skill> skillList);
+    public abstract List<SkillEntity> toEntities(List<Skill> skillList);
 
-  public abstract SkillDto toDto(Skill skill);
+    public abstract SkillDto toDto(Skill skill);
 
-  public abstract List<SkillDto> toDtos(List<Skill> skillList);
+    public abstract List<SkillDto> toDtos(List<Skill> skillList);
 }

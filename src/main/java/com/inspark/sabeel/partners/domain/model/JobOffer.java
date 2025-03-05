@@ -17,7 +17,7 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class JobOffer extends Opportunity {
 
-  private EmploymentType employmentType;
-  private JobOfferType jobOfferType;
-  private DiplomaType requiredDiploma;
+    private EmploymentType employmentType;
+    private JobOfferType jobOfferType;
+    private DiplomaType requiredDiploma;
 }

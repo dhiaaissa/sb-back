@@ -7,21 +7,18 @@ import com.inspark.sabeel.psychologist.infrastructure.dto.response.PsychologistD
 import com.inspark.sabeel.psychologist.infrastructure.entity.PsychologistEntity;
 import org.mapstruct.*;
 
-@Mapper(
-    unmappedTargetPolicy = ReportingPolicy.IGNORE,
-    componentModel = MappingConstants.ComponentModel.SPRING)
+@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
 public interface PsychologistMapper {
-  PsychologistEntity toEntity(Psychologist psychologist);
+    PsychologistEntity toEntity(Psychologist psychologist);
 
-  Psychologist toModel(PsychologistEntity psychologistEntity);
+    Psychologist toModel(PsychologistEntity psychologistEntity);
 
-  PsychologistDto toDto(Psychologist psychologist);
+    PsychologistDto toDto(Psychologist psychologist);
 
-  Psychologist toModelFromRequest(PsychologistRequestDto psychologistRequestDto);
+    Psychologist toModelFromRequest(PsychologistRequestDto psychologistRequestDto);
 
-  Psychologist toModelFromUpdateRequest(PsychologistUpdateRequest psychologistRequestDto);
+    Psychologist toModelFromUpdateRequest(PsychologistUpdateRequest psychologistRequestDto);
 
-  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-  PsychologistEntity partialUpdate(
-      Psychologist psychologist, @MappingTarget PsychologistEntity psychologistEntity);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    PsychologistEntity partialUpdate(Psychologist psychologist, @MappingTarget PsychologistEntity psychologistEntity);
 }

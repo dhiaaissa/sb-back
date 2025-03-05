@@ -19,14 +19,17 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class Code extends AbstractAuditingModel {
 
-  @Id @GeneratedValue private UUID id;
-  private String code;
-  private LocalDateTime expirationDate;
-  private Short validityPeriodInMonths;
-  private UUID userId;
-  private String imageUrl;
-  private LocalDateTime activatedAt;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Enumerated(EnumType.STRING)
-  private PinCodeStatus status;
+    private String code;
+    private LocalDateTime expirationDate;
+    private Short validityPeriodInMonths;
+    private UUID userId;
+    private String imageUrl;
+    private LocalDateTime activatedAt;
+
+    @Enumerated(EnumType.STRING)
+    private PinCodeStatus status;
 }

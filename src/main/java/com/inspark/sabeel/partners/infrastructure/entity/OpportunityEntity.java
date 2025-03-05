@@ -22,34 +22,37 @@ import lombok.experimental.SuperBuilder;
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @Table(name = "opportunities")
 public class OpportunityEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @ManyToOne
-  @JoinColumn(name = "partner_id")
-  private PartnerEntity partner;
+    @ManyToOne
+    @JoinColumn(name = "partner_id")
+    private PartnerEntity partner;
 
-  @Column(name = "title", nullable = false)
-  private String title;
+    @Column(name = "title", nullable = false)
+    private String title;
 
-  @Column(name = "description", nullable = false)
-  private String description;
+    @Column(name = "description", nullable = false)
+    private String description;
 
-  @Column(name = "domain", nullable = false)
-  private String domain;
+    @Column(name = "domain", nullable = false)
+    private String domain;
 
-  @Embedded private Location location;
+    @Embedded
+    private Location location;
 
-  private Integer score;
+    private Integer score;
 
-  @Enumerated(STRING)
-  @Column(nullable = false)
-  private OpportunityType type;
+    @Enumerated(STRING)
+    @Column(nullable = false)
+    private OpportunityType type;
 
-  //  @ManyToOne
-  //  @JoinColumn(name = "partner_id", nullable = false)
-  //  private PartnerEntity partner;
+    //  @ManyToOne
+    //  @JoinColumn(name = "partner_id", nullable = false)
+    //  private PartnerEntity partner;
 
-  @Enumerated(STRING)
-  @Column(nullable = false)
-  private AudienceType targetAudience;
+    @Enumerated(STRING)
+    @Column(nullable = false)
+    private AudienceType targetAudience;
 }

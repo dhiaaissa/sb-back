@@ -10,16 +10,21 @@ import lombok.Setter;
 @Setter
 public class Location {
 
-  @Column(nullable = false)
-  private String address;
+    @Column(nullable = false)
+    private String address;
 
-  @Column private String city;
+    @Column
+    private String city;
 
-  @Column private String state;
+    @Column
+    private String state;
 
-  @Column private String country;
+    @Column
+    private String country;
 
-  @Column private Double latitude;
+    @Column
+    private Double latitude;
 
-  @Column private Double longitude;
+    @Column
+    private Double longitude;
 }

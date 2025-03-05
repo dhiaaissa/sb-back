@@ -20,14 +20,14 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "job_offers")
 public class JobOfferEntity extends OpportunityEntity {
-  @Enumerated(STRING)
-  @Column(name = "employment_type", nullable = false)
-  private EmploymentType employmentType;
+    @Enumerated(STRING)
+    @Column(name = "employment_type", nullable = false)
+    private EmploymentType employmentType;
 
-  @Enumerated(STRING)
-  private JobOfferType jobOfferType;
+    @Enumerated(STRING)
+    private JobOfferType jobOfferType;
 
-  @Enumerated(STRING)
-  @Column(name = "required_diploma", nullable = false)
-  private DiplomaType requiredDiploma;
+    @Enumerated(STRING)
+    @Column(name = "required_diploma", nullable = false)
+    private DiplomaType requiredDiploma;
 }

@@ -23,59 +23,58 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class PsychologistJpaAdapter implements Psychologists {
 
-  private final PsychologistRepository psychologistRepository;
-  private final PsychologistMapper mapper;
+    private final PsychologistRepository psychologistRepository;
+    private final PsychologistMapper mapper;
 
-  @Override
-  public Psychologist create(Psychologist psychologist) {
-    PsychologistEntity psychologistEntity = mapper.toEntity(psychologist);
-    return mapper.toModel(psychologistRepository.save(psychologistEntity));
-  }
-
-  @Override
-  public Psychologist update(Psychologist psychologist) {
-    try {
-      PsychologistEntity psychologistEntity =
-          psychologistRepository
-              .findById(psychologist.getId())
-              .orElseThrow(
-                  () ->
-                      new NotFoundException(
-                          NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
-      psychologistEntity = mapper.partialUpdate(psychologist, psychologistEntity);
-      return mapper.toModel(psychologistRepository.save(psychologistEntity));
-    } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
-      throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+    @Override
+    public Psychologist create(Psychologist psychologist) {
+        PsychologistEntity psychologistEntity = mapper.toEntity(psychologist);
+        return mapper.toModel(psychologistRepository.save(psychologistEntity));
     }
-  }
 
-  @Override
-  public Optional<Psychologist> findById(UUID id) {
-    return psychologistRepository.findById(id).map(mapper::toModel);
-  }
+    @Override
+    public Psychologist update(Psychologist psychologist) {
+        try {
+            PsychologistEntity psychologistEntity = psychologistRepository
+                    .findById(psychologist.getId())
+                    .orElseThrow(() ->
+                            new NotFoundException(NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
+            psychologistEntity = mapper.partialUpdate(psychologist, psychologistEntity);
+            return mapper.toModel(psychologistRepository.save(psychologistEntity));
+        } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
+            throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+        }
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    psychologistRepository.deleteById(id);
-  }
+    @Override
+    public Optional<Psychologist> findById(UUID id) {
+        return psychologistRepository.findById(id).map(mapper::toModel);
+    }
 
-  @Override
-  public List<Psychologist> findAll() {
-    return this.psychologistRepository.findAll().stream().map(mapper::toModel).toList();
-  }
+    @Override
+    public void deleteById(UUID id) {
+        psychologistRepository.deleteById(id);
+    }
 
-  @Override
-  public List<Psychologist> batchCreate(List<Psychologist> psychologists) {
-    return this.psychologistRepository
-        .saveAll(psychologists.stream().map(mapper::toEntity).toList())
-        .stream()
-        .map(mapper::toModel)
-        .toList();
-  }
+    @Override
+    public List<Psychologist> findAll() {
+        return this.psychologistRepository.findAll().stream()
+                .map(mapper::toModel)
+                .toList();
+    }
 
-  @Override
-  public Page<Psychologist> findAll(Pageable pageable, String search) {
-    Specification<PsychologistEntity> spec = PsychologistSpecification.search(search);
-    return psychologistRepository.findAll(spec, pageable).map(mapper::toModel);
-  }
+    @Override
+    public List<Psychologist> batchCreate(List<Psychologist> psychologists) {
+        return this.psychologistRepository
+                .saveAll(psychologists.stream().map(mapper::toEntity).toList())
+                .stream()
+                .map(mapper::toModel)
+                .toList();
+    }
+
+    @Override
+    public Page<Psychologist> findAll(Pageable pageable, String search) {
+        Specification<PsychologistEntity> spec = PsychologistSpecification.search(search);
+        return psychologistRepository.findAll(spec, pageable).map(mapper::toModel);
+    }
 }

@@ -13,11 +13,11 @@ import lombok.experimental.SuperBuilder;
 @Setter
 public class UserTraining extends AbstractAuditingModel {
 
-  private UUID id;
-  private UUID userId;
+    private UUID id;
+    private UUID userId;
 
-  private Boolean hasTraining;
-  private String trainingName;
-  private Boolean hasDesiredTraining;
-  private String desiredTrainingName;
+    private Boolean hasTraining;
+    private String trainingName;
+    private Boolean hasDesiredTraining;
+    private String desiredTrainingName;
 }

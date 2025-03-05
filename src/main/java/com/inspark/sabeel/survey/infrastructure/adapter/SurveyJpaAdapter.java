@@ -29,27 +29,22 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
         SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
 
         if (survey.getQuestions() != null) {
-            surveyEntity.setQuestions(
-                    survey.getQuestions().stream()
-                            .map(
-                                    question -> {
-                                        QuestionEntity questionEntity = surveyMapper.toQuestionEntity(question);
-                                        questionEntity.setSurvey(surveyEntity);
-                                        if (question.getOptions() != null) {
-                                            questionEntity.setOptions(
-                                                    question.getOptions().stream()
-                                                            .map(
-                                                                    answerOption -> {
-                                                                        OptionsEntity optionsEntity =
-                                                                                surveyMapper.toAnswerOptionEntity(answerOption);
-                                                                        optionsEntity.setQuestion(questionEntity);
-                                                                        return optionsEntity;
-                                                                    })
-                                                            .collect(Collectors.toList()));
-                                        }
-                                        return questionEntity;
+            surveyEntity.setQuestions(survey.getQuestions().stream()
+                    .map(question -> {
+                        QuestionEntity questionEntity = surveyMapper.toQuestionEntity(question);
+                        questionEntity.setSurvey(surveyEntity);
+                        if (question.getOptions() != null) {
+                            questionEntity.setOptions(question.getOptions().stream()
+                                    .map(answerOption -> {
+                                        OptionsEntity optionsEntity = surveyMapper.toAnswerOptionEntity(answerOption);
+                                        optionsEntity.setQuestion(questionEntity);
+                                        return optionsEntity;
                                     })
-                            .collect(Collectors.toList()));
+                                    .collect(Collectors.toList()));
+                        }
+                        return questionEntity;
+                    })
+                    .collect(Collectors.toList()));
         }
 
         SurveyEntity savedSurveyEntity = surveyRepository.save(surveyEntity);
@@ -59,10 +54,7 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
 
     @Override
     public Optional<Survey> findSurveyById(UUID id) {
-        return
-                surveyRepository
-                        .findById(id)
-                        .map(surveyMapper::toSurvey);
+        return surveyRepository.findById(id).map(surveyMapper::toSurvey);
     }
 
     @Override
@@ -73,16 +65,12 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
     @Override
     public List<Survey> findSurveysByCategory(String category) {
         List<SurveyEntity> surveyEntities = surveyRepository.findByCategory(category);
-        return surveyEntities.stream()
-                .map(surveyMapper::toSurvey)
-                .collect(Collectors.toList());
+        return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
     }
 
     @Override
     public List<Survey> findAllSurveys() {
         List<SurveyEntity> surveyEntities = surveyRepository.findAll();
-        return surveyEntities.stream()
-                .map(surveyMapper::toSurvey)
-                .collect(Collectors.toList());
+        return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
     }
 }

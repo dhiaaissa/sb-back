@@ -17,47 +17,41 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WorkExperienceService implements WorkExperienceUseCases {
 
-  private final WorkExperiences workExperiences;
-  private final Users users;
-  private final Skills skills;
+    private final WorkExperiences workExperiences;
+    private final Users users;
+    private final Skills skills;
 
-  @Override
-  public WorkExperience save(WorkExperience workExperience, Set<Skill> skillsSet, UUID userId) {
-    User user =
-        users
-            .findById(userId)
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-    user.setSkills(skillsSet);
-    skills.incrementProfileUsageCount(skillsSet.stream().toList());
-    users.update(user);
-    return workExperiences.save(workExperience, userId);
-  }
+    @Override
+    public WorkExperience save(WorkExperience workExperience, Set<Skill> skillsSet, UUID userId) {
+        User user = users.findById(userId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+        user.setSkills(skillsSet);
+        skills.incrementProfileUsageCount(skillsSet.stream().toList());
+        users.update(user);
+        return workExperiences.save(workExperience, userId);
+    }
 
-  @Override
-  public WorkExperience modify(WorkExperience workExperience, UUID userId) {
-    return workExperiences.save(workExperience, userId);
-  }
+    @Override
+    public WorkExperience modify(WorkExperience workExperience, UUID userId) {
+        return workExperiences.save(workExperience, userId);
+    }
 
-  @Override
-  public WorkExperience getByUserId(UUID userId) {
-    return workExperiences.getByUserId(userId);
-  }
+    @Override
+    public WorkExperience getByUserId(UUID userId) {
+        return workExperiences.getByUserId(userId);
+    }
 
-  @Override
-  public WorkExperience getById(UUID id) {
-    return workExperiences
-        .getById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(
-                    NotFoundException.NotFoundExceptionType.WORK_EXPERIENCE_NOT_FOUND));
-  }
+    @Override
+    public WorkExperience getById(UUID id) {
+        return workExperiences
+                .getById(id)
+                .orElseThrow(
+                        () -> new NotFoundException(NotFoundException.NotFoundExceptionType.WORK_EXPERIENCE_NOT_FOUND));
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    this.getById(id);
-    workExperiences.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        this.getById(id);
+        workExperiences.deleteById(id);
+    }
 }

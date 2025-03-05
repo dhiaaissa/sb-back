@@ -6,5 +6,5 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserConstraintRepository extends JpaRepository<UserConstraintEntity, UUID> {
-  Optional<UserConstraintEntity> findByUserId(UUID userId);
+    Optional<UserConstraintEntity> findByUserId(UUID userId);
 }

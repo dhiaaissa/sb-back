@@ -10,9 +10,9 @@ import java.lang.annotation.*;
 @Constraint(validatedBy = BucketExistenceValidator.class)
 public @interface BucketExists {
 
-  String message() default "No bucket exists with the configured name.";
+    String message() default "No bucket exists with the configured name.";
 
-  Class<?>[] groups() default {};
+    Class<?>[] groups() default {};
 
-  Class<? extends Payload>[] payload() default {};
+    Class<? extends Payload>[] payload() default {};
 }

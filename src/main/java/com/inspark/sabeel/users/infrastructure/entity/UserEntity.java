@@ -21,25 +21,26 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "users")
 public class UserEntity extends BaseUserEntity {
 
-  @Column(name = "secondary_phone_number")
-  private String secondaryPhoneNumber;
+    @Column(name = "secondary_phone_number")
+    private String secondaryPhoneNumber;
 
-  @Column(name = "date_of_birth")
-  private LocalDate dateOfBirth;
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
 
-  @Embedded private Location location;
+    @Embedded
+    private Location location;
 
-  @Enumerated(EnumType.STRING)
-  @Column(name = "marital_status")
-  private MaritalState maritalStatus;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "marital_status")
+    private MaritalState maritalStatus;
 
-  @Column(name = "village_name")
-  private String villageName;
+    @Column(name = "village_name")
+    private String villageName;
 
-  @ManyToMany
-  @JoinTable(
-      name = "user_skills",
-      joinColumns = @JoinColumn(name = "user_id"),
-      inverseJoinColumns = @JoinColumn(name = "skill_id"))
-  private Set<SkillEntity> skills;
+    @ManyToMany
+    @JoinTable(
+            name = "user_skills",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id"))
+    private Set<SkillEntity> skills;
 }

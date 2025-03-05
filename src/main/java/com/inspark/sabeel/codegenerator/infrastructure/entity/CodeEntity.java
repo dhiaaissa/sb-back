@@ -18,26 +18,27 @@ import lombok.Setter;
 @Table(name = "codes")
 public class CodeEntity extends AbstractAuditingEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
-  private UUID id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID id;
 
-  @Column(name = "code", nullable = false, unique = true)
-  private String code;
+    @Column(name = "code", nullable = false, unique = true)
+    private String code;
 
-  private LocalDateTime expirationDate;
+    private LocalDateTime expirationDate;
 
-  private UUID userId;
+    private UUID userId;
 
-  @Column(name = "validity_period_in_months")
-  private Integer validityPeriodInMonths;
+    @Column(name = "validity_period_in_months")
+    private Integer validityPeriodInMonths;
 
-  @Column private String imageUrl;
+    @Column
+    private String imageUrl;
 
-  @Enumerated(EnumType.STRING)
-  @Column(name = "status", nullable = false)
-  private PinCodeStatus status;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private PinCodeStatus status;
 
-  @Column(name = "activated_at")
-  private LocalDateTime activatedAt;
+    @Column(name = "activated_at")
+    private LocalDateTime activatedAt;
 }

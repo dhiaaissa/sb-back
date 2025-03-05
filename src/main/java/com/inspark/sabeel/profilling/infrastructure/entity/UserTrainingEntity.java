@@ -15,20 +15,22 @@ import org.springframework.transaction.annotation.Transactional;
 @Entity
 @Table(name = "user_trainings")
 public class UserTrainingEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  @Column(name = "user_id", nullable = false)
-  private UUID userId;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
 
-  @Column(name = "has_training")
-  private Boolean hasTraining;
+    @Column(name = "has_training")
+    private Boolean hasTraining;
 
-  @Column(name = "training_name")
-  private String trainingName;
+    @Column(name = "training_name")
+    private String trainingName;
 
-  @Column(name = "has_desired_training")
-  private Boolean hasDesiredTraining;
+    @Column(name = "has_desired_training")
+    private Boolean hasDesiredTraining;
 
-  @Column(name = "desired_training_name")
-  private String desiredTrainingName;
+    @Column(name = "desired_training_name")
+    private String desiredTrainingName;
 }

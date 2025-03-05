@@ -2,11 +2,10 @@ package com.inspark.sabeel.survey.infrastructure.entities;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import jakarta.persistence.*;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-
-import java.util.UUID;
 
 @Setter
 @Getter
@@ -17,6 +16,7 @@ public class OptionsEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue
     private UUID id;
+
     private String value;
 
     @Column(name = "option_order")
@@ -28,5 +28,4 @@ public class OptionsEntity extends AbstractAuditingEntity {
 
     @Column(name = "option_score")
     private Integer score;
-
 }

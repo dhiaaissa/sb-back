@@ -6,9 +6,9 @@ import jakarta.validation.constraints.NotNull;
 import java.util.UUID;
 
 public record PsychologistUpdateRequest(
-    @NotNull UUID id,
-    @NotBlank String firstName,
-    @NotBlank String lastName,
-    @Email String email,
-    String address,
-    String phoneNumber) {}
+        @NotNull UUID id,
+        @NotBlank String firstName,
+        @NotBlank String lastName,
+        @Email String email,
+        String address,
+        String phoneNumber) {}

@@ -32,14 +32,11 @@ public class UserController {
     private final UserUseCases usersUseCases;
     private final UserMapper userMapper;
 
-    @Operation(
-            summary = "Find user by ID",
-            description = "Retrieve user information by their unique ID.")
+    @Operation(summary = "Find user by ID", description = "Retrieve user information by their unique ID.")
     @GetMapping("{id}")
     public ResponseEntity<UserDto> findById(@PathVariable UUID id) {
         return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findById(id)));
     }
-
 
     @Operation(
             summary = "Get current authenticated user",
@@ -52,16 +49,13 @@ public class UserController {
 
     @Operation(
             summary = "Update user profile",
-            description =
-                    "Update profile details such as name, email, etc., for the current authenticated user.")
+            description = "Update profile details such as name, email, etc., for the current authenticated user.")
     @PatchMapping("/update-profile")
-    public ResponseEntity<UserDto> updateProfile(
-            @Valid @RequestBody UpdateProfileRequest updatedProfileRequest) {
+    public ResponseEntity<UserDto> updateProfile(@Valid @RequestBody UpdateProfileRequest updatedProfileRequest) {
         UUID id = getCurrentAuthenticatedUserId();
         User user = usersUseCases.updateProfile(id, updatedProfileRequest);
         return new ResponseEntity<>(userMapper.toUserDto(user), HttpStatus.OK);
     }
-
 
     @Operation(
             summary = "Update user profile picture",
@@ -92,8 +86,7 @@ public class UserController {
 
     @Operation(
             summary = "Upload personal information",
-            description = "Upload personal information  for the current authenticated user."
-    )
+            description = "Upload personal information  for the current authenticated user.")
     @PostMapping("/upload-personal-information")
     public ResponseEntity<UserDto> uploadPersonalInformation(@RequestBody UploadProfileRequest request) {
         User user = usersUseCases.uploadPersonalInformation(request.id(), request);

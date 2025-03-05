@@ -15,17 +15,17 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class BaseUser extends AbstractAuditingModel {
-  private UUID id;
-  private String firstName;
-  private String lastName;
-  private String email;
-  private String username;
-  private String phoneNumber;
-  private String profilePicture;
-  private Locale locale;
-  private NotificationPreference notificationPreference;
+    private UUID id;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String username;
+    private String phoneNumber;
+    private String profilePicture;
+    private Locale locale;
+    private NotificationPreference notificationPreference;
 
-  public String getFullName() {
-    return capitalize(firstName) + " " + capitalize(lastName);
-  }
+    public String getFullName() {
+        return capitalize(firstName) + " " + capitalize(lastName);
+    }
 }

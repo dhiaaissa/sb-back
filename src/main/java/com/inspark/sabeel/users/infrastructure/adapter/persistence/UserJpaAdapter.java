@@ -26,103 +26,88 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class UserJpaAdapter implements Users {
 
-  private final UserRepository userRepository;
-  private final AdminRepository adminRepository;
-  private final UserMapper userMapper;
+    private final UserRepository userRepository;
+    private final AdminRepository adminRepository;
+    private final UserMapper userMapper;
 
-  @Override
-  @Transactional
-  public Optional<User> findById(UUID id) {
-    UserEntity userEntity =
-        userRepository
-            .findById(id)
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+    @Override
+    @Transactional
+    public Optional<User> findById(UUID id) {
+        UserEntity userEntity = userRepository
+                .findById(id)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
-    return Optional.of(userMapper.toUser(userEntity));
-  }
-
-  @Override
-  public void createFromAuthUser(AuthUser user) {
-    UserEntity userEntity = userMapper.toUserFromAuthUsedr(user);
-    userRepository.save(userEntity);
-  }
-
-  @Override
-  public void createAdminFromAuthUser(AuthUser user) {
-    AdminEntity adminEntity = userMapper.toAdminFromAuthUsedr(user);
-    adminRepository.save(adminEntity);
-  }
-
-  @Override
-  public Optional<User> findByEmail(String email) {
-    return userRepository.findByEmail(email).map(userMapper::toUser);
-  }
-
-  @Override
-  public void deleteById(UUID id) {
-    userRepository.deleteById(id);
-  }
-
-  @Override
-  public User update(User user) {
-    try {
-      UserEntity userEntity = userMapper.toUserEntity(user);
-      var savedUser = userRepository.save(userEntity);
-      return userMapper.toUser(savedUser);
-    } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
-      throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+        return Optional.of(userMapper.toUser(userEntity));
     }
-  }
 
-  @Override
-  public User updateProfile(UpdateProfileRequest updateProfileRequest) {
-    try {
-      UserEntity existingUser =
-          userRepository
-              .findById(updateProfileRequest.id())
-              .orElseThrow(
-                  () ->
-                      new NotFoundException(
-                          NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-      UserEntity user =
-          userMapper.updateUserFromProfileUpdateRequest(updateProfileRequest, existingUser);
-      var savedUser = userRepository.save(user);
-      return userMapper.toUser(savedUser);
-    } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
-      throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+    @Override
+    public void createFromAuthUser(AuthUser user) {
+        UserEntity userEntity = userMapper.toUserFromAuthUsedr(user);
+        userRepository.save(userEntity);
     }
-  }
 
-  @Override
-  public void updateNotificationPreference(
-      UUID id, User user, NotificationPreference notificationPreference) {
-    user.setNotificationPreference(notificationPreference);
-    this.update(user);
-  }
+    @Override
+    public void createAdminFromAuthUser(AuthUser user) {
+        AdminEntity adminEntity = userMapper.toAdminFromAuthUsedr(user);
+        adminRepository.save(adminEntity);
+    }
 
-  @Override
-  public void updateLocale(String id, Locale locale) {
-    UserEntity userEntity =
-        userRepository
-            .findById(UUID.fromString(id))
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-    userEntity.setLocale(locale);
-    userRepository.save(userEntity);
-  }
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return userRepository.findByEmail(email).map(userMapper::toUser);
+    }
 
-  @Override
-  public void updateAdminLocale(String id, Locale locale) {
-    AdminEntity adminEntity =
-        adminRepository
-            .findById(UUID.fromString(id))
-            .orElseThrow(
-                () ->
-                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-    adminEntity.setLocale(locale);
-    adminRepository.save(adminEntity);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        userRepository.deleteById(id);
+    }
+
+    @Override
+    public User update(User user) {
+        try {
+            UserEntity userEntity = userMapper.toUserEntity(user);
+            var savedUser = userRepository.save(userEntity);
+            return userMapper.toUser(savedUser);
+        } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
+            throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+        }
+    }
+
+    @Override
+    public User updateProfile(UpdateProfileRequest updateProfileRequest) {
+        try {
+            UserEntity existingUser = userRepository
+                    .findById(updateProfileRequest.id())
+                    .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+            UserEntity user = userMapper.updateUserFromProfileUpdateRequest(updateProfileRequest, existingUser);
+            var savedUser = userRepository.save(user);
+            return userMapper.toUser(savedUser);
+        } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
+            throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+        }
+    }
+
+    @Override
+    public void updateNotificationPreference(UUID id, User user, NotificationPreference notificationPreference) {
+        user.setNotificationPreference(notificationPreference);
+        this.update(user);
+    }
+
+    @Override
+    public void updateLocale(String id, Locale locale) {
+        UserEntity userEntity = userRepository
+                .findById(UUID.fromString(id))
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+        userEntity.setLocale(locale);
+        userRepository.save(userEntity);
+    }
+
+    @Override
+    public void updateAdminLocale(String id, Locale locale) {
+        AdminEntity adminEntity = adminRepository
+                .findById(UUID.fromString(id))
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+        adminEntity.setLocale(locale);
+        adminRepository.save(adminEntity);
+    }
 }

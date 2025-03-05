@@ -8,21 +8,21 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Skills {
-  Skill create(Skill skill);
+    Skill create(Skill skill);
 
-  List<Skill> create(List<Skill> skills);
+    List<Skill> create(List<Skill> skills);
 
-  Skill update(Skill skill);
+    Skill update(Skill skill);
 
-  Optional<Skill> findById(UUID id);
+    Optional<Skill> findById(UUID id);
 
-  List<Skill> findAll();
+    List<Skill> findAll();
 
-  Page<Skill> findAllPaginated(String search, Pageable pageable);
+    Page<Skill> findAllPaginated(String search, Pageable pageable);
 
-  void incrementProfileUsageCount(List<Skill> skills);
+    void incrementProfileUsageCount(List<Skill> skills);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 
-  void deleteAll();
+    void deleteAll();
 }

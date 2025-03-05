@@ -1,19 +1,14 @@
 package com.inspark.sabeel.partners.domain.port.input;
 
-import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.partners.domain.model.Partner;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
-/**
- * Interface defining the use cases for managing Partner entities.
- */
+/** Interface defining the use cases for managing Partner entities. */
 public interface PartnerUseCases {
 
     /**

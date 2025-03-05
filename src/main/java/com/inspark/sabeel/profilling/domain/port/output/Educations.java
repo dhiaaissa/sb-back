@@ -5,11 +5,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface Educations {
-  Education save(Education education, UUID userId);
+    Education save(Education education, UUID userId);
 
-  Education getByUserId(UUID userId);
+    Education getByUserId(UUID userId);
 
-  Optional<Education> getById(UUID id);
+    Optional<Education> getById(UUID id);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 }

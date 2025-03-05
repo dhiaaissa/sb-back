@@ -19,20 +19,20 @@ import lombok.experimental.SuperBuilder;
 @MappedSuperclass
 public class DocumentEntity {
 
-  @Id
-  @GeneratedValue
-  @Column(name = "id", nullable = false, unique = true)
-  private UUID id;
+    @Id
+    @GeneratedValue
+    @Column(name = "id", nullable = false, unique = true)
+    private UUID id;
 
-  @Column(name = "url", nullable = false)
-  private String url;
+    @Column(name = "url", nullable = false)
+    private String url;
 
-  @Column(name = "name", nullable = false)
-  private String name;
+    @Column(name = "name", nullable = false)
+    private String name;
 
-  @Column(name = "extension", nullable = false)
-  private String extension;
+    @Column(name = "extension", nullable = false)
+    private String extension;
 
-  @Column(name = "size", nullable = false)
-  private Long size;
+    @Column(name = "size", nullable = false)
+    private Long size;
 }

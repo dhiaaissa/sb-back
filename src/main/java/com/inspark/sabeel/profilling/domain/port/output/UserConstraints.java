@@ -6,11 +6,11 @@ import java.util.UUID;
 
 public interface UserConstraints {
 
-  UserConstraint save(UserConstraint userConstraints, UUID userId);
+    UserConstraint save(UserConstraint userConstraints, UUID userId);
 
-  UserConstraint getByUserId(UUID userId);
+    UserConstraint getByUserId(UUID userId);
 
-  Optional<UserConstraint> getById(UUID id);
+    Optional<UserConstraint> getById(UUID id);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 }

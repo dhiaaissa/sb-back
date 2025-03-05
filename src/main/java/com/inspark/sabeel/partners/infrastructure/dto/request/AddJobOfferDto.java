@@ -7,12 +7,12 @@ import com.inspark.sabeel.partners.domain.enums.JobOfferType;
 import com.inspark.sabeel.shared.entity.Location;
 
 public record AddJobOfferDto(
-    String title,
-    String description,
-    String domain,
-    AudienceType targetAudience,
-    EmploymentType employmentType,
-    Integer score,
-    Location location,
-    JobOfferType jobOfferType,
-    DiplomaType requiredDiploma) {}
+        String title,
+        String description,
+        String domain,
+        AudienceType targetAudience,
+        EmploymentType employmentType,
+        Integer score,
+        Location location,
+        JobOfferType jobOfferType,
+        DiplomaType requiredDiploma) {}

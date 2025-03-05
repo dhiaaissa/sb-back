@@ -13,13 +13,13 @@ import java.lang.annotation.*;
 @Target({ElementType.METHOD, ElementType.FIELD})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface UniqueConstraint {
-  String message() default "The value already exists";
+    String message() default "The value already exists";
 
-  String method();
+    String method();
 
-  Class<?> repository();
+    Class<?> repository();
 
-  Class<?>[] groups() default {};
+    Class<?>[] groups() default {};
 
-  Class<? extends Payload>[] payload() default {};
+    Class<? extends Payload>[] payload() default {};
 }

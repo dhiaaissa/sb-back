@@ -9,12 +9,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 public interface CodeRepository extends JpaRepository<CodeEntity, UUID> {
-  Optional<CodeEntity> findByCode(String code);
+    Optional<CodeEntity> findByCode(String code);
 
-  boolean existsByCode(String code);
+    boolean existsByCode(String code);
 
-  @Query("SELECT COUNT(c) FROM CodeEntity c WHERE c.status = :status")
-  Integer countByStatus(PinCodeStatus status);
+    @Query("SELECT COUNT(c) FROM CodeEntity c WHERE c.status = :status")
+    Integer countByStatus(PinCodeStatus status);
 
-  List<CodeEntity> findByUserId(UUID userId);
+    List<CodeEntity> findByUserId(UUID userId);
 }

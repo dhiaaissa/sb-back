@@ -8,17 +8,17 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface JobOffers {
-  JobOffer create(JobOffer jobOffer);
+    JobOffer create(JobOffer jobOffer);
 
-  JobOffer update(JobOffer jobOffer);
+    JobOffer update(JobOffer jobOffer);
 
-  Optional<JobOffer> findById(UUID id);
+    Optional<JobOffer> findById(UUID id);
 
-  List<JobOffer> findAll();
+    List<JobOffer> findAll();
 
-  Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, int limit);
+    Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, int limit);
 
-  Page<JobOffer> findAllPaginated(String search, Pageable pageable);
+    Page<JobOffer> findAllPaginated(String search, Pageable pageable);
 
-  void deleteById(UUID id);
+    void deleteById(UUID id);
 }

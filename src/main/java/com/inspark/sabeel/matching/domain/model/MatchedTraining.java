@@ -8,12 +8,12 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class MatchedTraining {
-  private Training training;
-  private double distanceInMeters;
-  private double distanceInKm;
-  private double estimatedTravelTimeByCarInMinutes;
-  private double estimatedTravelTimeByBikeInMinutes;
-  private double estimatedTravelTimeByFootInMinutes;
-  private DistanceCategory distanceCategory;
-  private long daysSincePosted;
+    private Training training;
+    private double distanceInMeters;
+    private double distanceInKm;
+    private double estimatedTravelTimeByCarInMinutes;
+    private double estimatedTravelTimeByBikeInMinutes;
+    private double estimatedTravelTimeByFootInMinutes;
+    private DistanceCategory distanceCategory;
+    private long daysSincePosted;
 }

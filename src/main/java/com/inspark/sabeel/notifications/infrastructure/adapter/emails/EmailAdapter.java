@@ -23,46 +23,45 @@ import org.thymeleaf.context.Context;
 @Log4j2
 public class EmailAdapter implements Emails {
 
-  private static final int RETRY_DELAY = 2000;
-  private static final int MAX_ATTEMPTS = 4;
-  private final JavaMailSender emailSender;
-  private final TemplateEngine templateEngine;
+    private static final int RETRY_DELAY = 2000;
+    private static final int MAX_ATTEMPTS = 4;
+    private final JavaMailSender emailSender;
+    private final TemplateEngine templateEngine;
 
-  @Value("${spring.mail.username}")
-  private String from;
+    @Value("${spring.mail.username}")
+    private String from;
 
-  @Async
-  @Retryable(
-      retryFor = MessagingException.class,
-      backoff = @Backoff(delay = RETRY_DELAY), // Retry after 2 seconds
-      maxAttempts = MAX_ATTEMPTS)
-  @Override
-  public void sendEmail(String emailRecipient, EmailType emailType, Map<String, Object> properties)
-      throws MessagingException {
-    log.info("Attempting to send email to: {}", emailRecipient);
+    @Async
+    @Retryable(
+            retryFor = MessagingException.class,
+            backoff = @Backoff(delay = RETRY_DELAY), // Retry after 2 seconds
+            maxAttempts = MAX_ATTEMPTS)
+    @Override
+    public void sendEmail(String emailRecipient, EmailType emailType, Map<String, Object> properties)
+            throws MessagingException {
+        log.info("Attempting to send email to: {}", emailRecipient);
 
-    MimeMessage message = emailSender.createMimeMessage();
-    MimeMessageHelper helper = new MimeMessageHelper(message, true);
+        MimeMessage message = emailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
-    try {
-      helper.setSubject(emailType.getSubject());
-      helper.setFrom(from);
-      helper.setTo(emailRecipient);
-      Context context = new Context();
-      context.setVariables(properties);
-      String template = templateEngine.process(emailType.getTemplateName(), context);
-      helper.setText(template, true);
-      emailSender.send(message);
-      log.info("Email sent successfully to: {}", emailRecipient);
-    } catch (MessagingException e) {
-      log.error("Failed to send email to: {}", emailRecipient, e);
-      throw e;
+        try {
+            helper.setSubject(emailType.getSubject());
+            helper.setFrom(from);
+            helper.setTo(emailRecipient);
+            Context context = new Context();
+            context.setVariables(properties);
+            String template = templateEngine.process(emailType.getTemplateName(), context);
+            helper.setText(template, true);
+            emailSender.send(message);
+            log.info("Email sent successfully to: {}", emailRecipient);
+        } catch (MessagingException e) {
+            log.error("Failed to send email to: {}", emailRecipient, e);
+            throw e;
+        }
     }
-  }
 
-  @Recover
-  public void recover(
-      MessagingException e, String emailRecipient, String code, EmailType emailType) {
-    log.error("Failed to send email after retries to: {}", emailRecipient, e);
-  }
+    @Recover
+    public void recover(MessagingException e, String emailRecipient, String code, EmailType emailType) {
+        log.error("Failed to send email after retries to: {}", emailRecipient, e);
+    }
 }

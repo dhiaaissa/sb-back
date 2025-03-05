@@ -5,14 +5,14 @@ import org.springframework.data.jpa.domain.Specification;
 
 public class JobOfferSpecification {
 
-  private JobOfferSpecification() {}
+    private JobOfferSpecification() {}
 
-  public static Specification<JobOfferEntity> search(String search) {
-    return (root, query, criteriaBuilder) -> {
-      String likePattern = "%" + search.toLowerCase() + "%";
-      return criteriaBuilder.or(
-          criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), likePattern),
-          criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern));
-    };
-  }
+    public static Specification<JobOfferEntity> search(String search) {
+        return (root, query, criteriaBuilder) -> {
+            String likePattern = "%" + search.toLowerCase() + "%";
+            return criteriaBuilder.or(
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), likePattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern));
+        };
+    }
 }

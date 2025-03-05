@@ -14,42 +14,40 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserConstraintJpaAdapter implements UserConstraints {
 
-  private final UserConstraintRepository userConstraintRepository;
-  private final UserProfileMapper userProfileMapper;
+    private final UserConstraintRepository userConstraintRepository;
+    private final UserProfileMapper userProfileMapper;
 
-  @Override
-  public UserConstraint save(UserConstraint userConstraints, UUID userId) {
-    UserConstraintEntity oldUserConstraint =
-        userConstraintRepository.findByUserId(userId).orElse(null);
+    @Override
+    public UserConstraint save(UserConstraint userConstraints, UUID userId) {
+        UserConstraintEntity oldUserConstraint =
+                userConstraintRepository.findByUserId(userId).orElse(null);
 
-    UserConstraintEntity newUserConstraint =
-        userProfileMapper.toUserConstraintEntity(userConstraints);
+        UserConstraintEntity newUserConstraint = userProfileMapper.toUserConstraintEntity(userConstraints);
 
-    if (oldUserConstraint != null) {
-      UserConstraintEntity updatedUserConstraint =
-          userProfileMapper.partialUpdateUserConstraint(newUserConstraint, oldUserConstraint);
-      return userProfileMapper.toUserConstraint(
-          userConstraintRepository.save(updatedUserConstraint));
+        if (oldUserConstraint != null) {
+            UserConstraintEntity updatedUserConstraint =
+                    userProfileMapper.partialUpdateUserConstraint(newUserConstraint, oldUserConstraint);
+            return userProfileMapper.toUserConstraint(userConstraintRepository.save(updatedUserConstraint));
+        }
+
+        return userProfileMapper.toUserConstraint(userConstraintRepository.save(newUserConstraint));
     }
 
-    return userProfileMapper.toUserConstraint(userConstraintRepository.save(newUserConstraint));
-  }
+    @Override
+    public UserConstraint getByUserId(UUID userId) {
+        return userConstraintRepository
+                .findByUserId(userId)
+                .map(userProfileMapper::toUserConstraint)
+                .orElse(null);
+    }
 
-  @Override
-  public UserConstraint getByUserId(UUID userId) {
-    return userConstraintRepository
-        .findByUserId(userId)
-        .map(userProfileMapper::toUserConstraint)
-        .orElse(null);
-  }
+    @Override
+    public Optional<UserConstraint> getById(UUID id) {
+        return userConstraintRepository.findById(id).map(userProfileMapper::toUserConstraint);
+    }
 
-  @Override
-  public Optional<UserConstraint> getById(UUID id) {
-    return userConstraintRepository.findById(id).map(userProfileMapper::toUserConstraint);
-  }
-
-  @Override
-  public void deleteById(UUID id) {
-    userConstraintRepository.deleteById(id);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        userConstraintRepository.deleteById(id);
+    }
 }

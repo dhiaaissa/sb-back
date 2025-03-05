@@ -23,66 +23,65 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/surveys")
 @RequiredArgsConstructor
 public class SurveyController {
-  private final SurveyUseCases surveyService;
-  private final SurveyMapper surveyMapper;
-  private final UserAnswerUseCases userAnswerUseCase;
-  private final UserAnswerMapper userAnswerMapper;
+    private final SurveyUseCases surveyService;
+    private final SurveyMapper surveyMapper;
+    private final UserAnswerUseCases userAnswerUseCase;
+    private final UserAnswerMapper userAnswerMapper;
 
-  @PostMapping("/create")
-  @ResponseStatus(HttpStatus.CREATED)
-  public SurveyResponseDTO createSurvey(@RequestBody SurveyRequestDTO surveyRequestDTO) {
-    Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
-    survey = surveyService.createSurvey(survey);
-    return surveyMapper.toSurveyResponseDTO(survey);
-  }
+    @PostMapping("/create")
+    @ResponseStatus(HttpStatus.CREATED)
+    public SurveyResponseDTO createSurvey(@RequestBody SurveyRequestDTO surveyRequestDTO) {
+        Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
+        survey = surveyService.createSurvey(survey);
+        return surveyMapper.toSurveyResponseDTO(survey);
+    }
 
-  @PutMapping("/update/{id}")
-  @ResponseStatus(HttpStatus.OK)
-  public SurveyResponseDTO updateSurvey(
-      @PathVariable UUID id, @RequestBody SurveyRequestDTO surveyRequestDTO) {
-    Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
-    survey = surveyService.updateSurvey(id, survey);
-    return surveyMapper.toSurveyResponseDTO(survey);
-  }
+    @PutMapping("/update/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public SurveyResponseDTO updateSurvey(@PathVariable UUID id, @RequestBody SurveyRequestDTO surveyRequestDTO) {
+        Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
+        survey = surveyService.updateSurvey(id, survey);
+        return surveyMapper.toSurveyResponseDTO(survey);
+    }
 
-  @DeleteMapping("/delete/{id}")
-  @ResponseStatus(HttpStatus.NO_CONTENT)
-  public void deleteSurvey(@PathVariable UUID id) {
-    surveyService.deleteSurvey(id);
-  }
+    @DeleteMapping("/delete/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteSurvey(@PathVariable UUID id) {
+        surveyService.deleteSurvey(id);
+    }
 
-  @GetMapping("/category/{category}")
-  @ResponseStatus(HttpStatus.OK)
-  public List<SurveyResponseDTO> getSurveysByCategory(@PathVariable String category) {
-    List<Survey> surveys = surveyService.getSurveysByCategory(category);
-    return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
-  }
+    @GetMapping("/category/{category}")
+    @ResponseStatus(HttpStatus.OK)
+    public List<SurveyResponseDTO> getSurveysByCategory(@PathVariable String category) {
+        List<Survey> surveys = surveyService.getSurveysByCategory(category);
+        return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
+    }
 
-  @GetMapping("/all")
-  @ResponseStatus(HttpStatus.OK)
-  public List<SurveyResponseDTO> getAllSurveys() {
-    List<Survey> surveys = surveyService.getAllSurveys();
-    return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
-  }
+    @GetMapping("/all")
+    @ResponseStatus(HttpStatus.OK)
+    public List<SurveyResponseDTO> getAllSurveys() {
+        List<Survey> surveys = surveyService.getAllSurveys();
+        return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
+    }
 
-  @PostMapping("/answer/{surveyId}")
-  public ResponseEntity<Void> saveUserAnswers(
-      @RequestBody UserAnswerRequestDto requestDto, @PathVariable UUID surveyId) {
-    UUID userId = AuthUtils.getCurrentUserId();
-    userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
-    //    List<UserAnswerResponseDto> responseDtos =
-    //        userAnswers.stream()
-    //            .map(userAnswerMapper::toUserAnswerResponseDto)
-    //            .collect(Collectors.toList());
-    return ResponseEntity.ok().build();
-  }
+    @PostMapping("/answer/{surveyId}")
+    public ResponseEntity<Void> saveUserAnswers(
+            @RequestBody UserAnswerRequestDto requestDto, @PathVariable UUID surveyId) {
+        UUID userId = AuthUtils.getCurrentUserId();
+        userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
+        //    List<UserAnswerResponseDto> responseDtos =
+        //        userAnswers.stream()
+        //            .map(userAnswerMapper::toUserAnswerResponseDto)
+        //            .collect(Collectors.toList());
+        return ResponseEntity.ok().build();
+    }
 
-  @GetMapping("/answers")
-  public ResponseEntity<List<AnswerResponseDto>> getUserAnswer() {
-    UUID userId = AuthUtils.getCurrentUserId();
-    List<UserAnswer> userAnswer = userAnswerUseCase.findAnswersByUserId(userId);
-    List<AnswerResponseDto> responseDtos =
-        userAnswer.stream().map(userAnswerMapper::toAnswerResponseDto).toList();
-    return ResponseEntity.ok(responseDtos);
-  }
+    @GetMapping("/answers")
+    public ResponseEntity<List<AnswerResponseDto>> getUserAnswer() {
+        UUID userId = AuthUtils.getCurrentUserId();
+        List<UserAnswer> userAnswer = userAnswerUseCase.findAnswersByUserId(userId);
+        List<AnswerResponseDto> responseDtos =
+                userAnswer.stream().map(userAnswerMapper::toAnswerResponseDto).toList();
+        return ResponseEntity.ok(responseDtos);
+    }
 }

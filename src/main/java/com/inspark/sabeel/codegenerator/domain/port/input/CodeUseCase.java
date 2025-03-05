@@ -9,23 +9,23 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface CodeUseCase {
-  Code generatePINCode();
+    Code generatePINCode();
 
-  Code generateQRCode(Short validityPeriodInMonths);
+    Code generateQRCode(Short validityPeriodInMonths);
 
-  Code findById(UUID id);
+    Code findById(UUID id);
 
-  List<Code> generateBulk(int amount, Short validityPeriodInMonths);
+    List<Code> generateBulk(int amount, Short validityPeriodInMonths);
 
-  Code verifyCode(String code);
+    Code verifyCode(String code);
 
-  Page<Code> findAll(Pageable pageable);
+    Page<Code> findAll(Pageable pageable);
 
-  List<Code> findCodesByUserId(UUID userId);
+    List<Code> findCodesByUserId(UUID userId);
 
-  Code linkCode(String code, UUID userId);
+    Code linkCode(String code, UUID userId);
 
-  Map<String, Object> getQrCodesStats();
+    Map<String, Object> getQrCodesStats();
 
-  Code extendCodeDuration(UUID codeId, @Min(1) Short periodInMonths);
+    Code extendCodeDuration(UUID codeId, @Min(1) Short periodInMonths);
 }
