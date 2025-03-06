@@ -1,5 +1,6 @@
 package com.inspark.sabeel.survey.infrastructure.adapter;
 
+import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.survey.domain.model.Question;
 import com.inspark.sabeel.survey.domain.port.output.QuestionRepositoryPort;
 import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
@@ -11,22 +12,33 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
 @Transactional
 public class QuestionJpaAdapter implements QuestionRepositoryPort {
 
-    private final QuestionRepository questionRepository;
-    private final QuestionMapper questionMapper;
-    private final SurveyRepository surveyRepository;
+  private final QuestionRepository questionRepository;
+  private final QuestionMapper questionMapper;
+  private final SurveyRepository surveyRepository;
 
+  @Override
+  public Question findQuestionBySurveyIdAndOrder(UUID surveyId, Integer order) {
+    QuestionEntity questionEntity =
+        questionRepository
+            .findBySurveyIdAndOrder(surveyId, order)
+            .orElseThrow(() -> new EntityNotFoundException("Question not found"));
+    return questionMapper.toQuestion(questionEntity, new CycleAvoidingMappingContext());
+  }
 
-    @Override
-    public Question findQuestionBySurveyIdAndOrder(UUID surveyId, Integer order) {
-        QuestionEntity questionEntity = questionRepository.findBySurveyIdAndOrder(surveyId, order)
-                .orElseThrow(() -> new EntityNotFoundException("Question not found"));
-        return questionMapper.toQuestion(questionEntity);
-    }
+  @Override
+  public List<Question> findQuestionsBySurveyId(UUID surveyId) {
+    List<QuestionEntity> entities = questionRepository.findBySurveyId(surveyId);
+    return entities.stream()
+        .map(entity -> questionMapper.toQuestion(entity, new CycleAvoidingMappingContext()))
+        .collect(Collectors.toList());
+  }
 }

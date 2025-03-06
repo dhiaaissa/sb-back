@@ -13,7 +13,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class UserAnswer extends AbstractAuditingModel {
-
   private UUID id;
   private User user;
   private Question question;

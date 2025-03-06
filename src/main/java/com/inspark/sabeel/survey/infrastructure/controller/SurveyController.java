@@ -1,5 +1,6 @@
 package com.inspark.sabeel.survey.infrastructure.controller;
 
+import com.inspark.sabeel.survey.domain.model.PsychologicalState;
 import com.inspark.sabeel.survey.domain.model.Survey;
 import com.inspark.sabeel.survey.domain.model.UserAnswer;
 import com.inspark.sabeel.survey.domain.port.input.SurveyUseCases;
@@ -7,17 +8,21 @@ import com.inspark.sabeel.survey.domain.port.input.UserAnswerUseCases;
 import com.inspark.sabeel.survey.infrastructure.dto.request.SurveyRequestDTO;
 import com.inspark.sabeel.survey.infrastructure.dto.request.UserAnswerRequestDto;
 import com.inspark.sabeel.survey.infrastructure.dto.response.AnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.dto.response.PsychologicalStateResponseDTO;
 import com.inspark.sabeel.survey.infrastructure.dto.response.SurveyResponseDTO;
+import com.inspark.sabeel.survey.infrastructure.dto.response.UserAnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.mapper.PsychologicalStateMapper;
 import com.inspark.sabeel.survey.infrastructure.mapper.SurveyMapper;
 import com.inspark.sabeel.survey.infrastructure.mapper.UserAnswerMapper;
 import com.inspark.sabeel.utils.AuthUtils;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/surveys")
@@ -27,6 +32,7 @@ public class SurveyController {
   private final SurveyMapper surveyMapper;
   private final UserAnswerUseCases userAnswerUseCase;
   private final UserAnswerMapper userAnswerMapper;
+  private final PsychologicalStateMapper psychologicalStateMapper;
 
   @PostMapping("/create")
   @ResponseStatus(HttpStatus.CREATED)
@@ -66,15 +72,16 @@ public class SurveyController {
   }
 
   @PostMapping("/answer/{surveyId}")
-  public ResponseEntity<Void> saveUserAnswers(
+  public ResponseEntity<List<AnswerResponseDto>> saveUserAnswers(
       @RequestBody UserAnswerRequestDto requestDto, @PathVariable UUID surveyId) {
     UUID userId = AuthUtils.getCurrentUserId();
-    userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
-    //    List<UserAnswerResponseDto> responseDtos =
-    //        userAnswers.stream()
-    //            .map(userAnswerMapper::toUserAnswerResponseDto)
-    //            .collect(Collectors.toList());
-    return ResponseEntity.ok().build();
+    List<UserAnswer> userAnswers =
+        userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
+    List<AnswerResponseDto> responseDtos =
+        userAnswers.stream()
+            .map(userAnswerMapper::toAnswerResponseDto)
+            .collect(Collectors.toList());
+    return ResponseEntity.ok(responseDtos);
   }
 
   @GetMapping("/answers")
@@ -84,5 +91,18 @@ public class SurveyController {
     List<AnswerResponseDto> responseDtos =
         userAnswer.stream().map(userAnswerMapper::toAnswerResponseDto).toList();
     return ResponseEntity.ok(responseDtos);
+  }
+
+  @GetMapping("/state/{userId}/{surveyId}")
+  public ResponseEntity<PsychologicalStateResponseDTO> getUserPsychologicalState(
+      @PathVariable UUID userId, @PathVariable UUID surveyId) {
+    PsychologicalState state = surveyService.calculateState(userId, surveyId);
+    state = surveyService.saveState(state);
+    List<UserAnswer> userAnswers = userAnswerUseCase.findAnswersByUserId(userId);
+    List<UserAnswerResponseDto> userAnswerResponseDtos =
+        userAnswers.stream().map(userAnswerMapper::toUserAnswerResponseDto).toList();
+    PsychologicalStateResponseDTO response =
+        psychologicalStateMapper.toPsychologicalStateResponseDto(state, userAnswerResponseDtos);
+    return ResponseEntity.ok(response);
   }
 }

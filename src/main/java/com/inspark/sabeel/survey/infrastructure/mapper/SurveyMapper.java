@@ -12,9 +12,6 @@ import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.SurveyEntity;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
-import org.mapstruct.Named;
-
-import java.util.UUID;
 
 @Mapper(componentModel = "spring")
 public abstract class SurveyMapper {

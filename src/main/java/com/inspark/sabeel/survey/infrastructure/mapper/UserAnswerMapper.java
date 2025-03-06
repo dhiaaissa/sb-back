@@ -5,6 +5,7 @@ import com.inspark.sabeel.survey.domain.model.Option;
 import com.inspark.sabeel.survey.domain.model.Question;
 import com.inspark.sabeel.survey.domain.model.UserAnswer;
 import com.inspark.sabeel.survey.infrastructure.dto.response.AnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.dto.response.UserAnswerResponseDto;
 import com.inspark.sabeel.survey.infrastructure.entities.OptionsEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.UserAnswerEntity;
@@ -32,4 +33,6 @@ public abstract class UserAnswerMapper {
   }
 
   public abstract AnswerResponseDto toAnswerResponseDto(UserAnswer userAnswer);
+
+  public abstract UserAnswerResponseDto toUserAnswerResponseDto(UserAnswer userAnswer);
 }

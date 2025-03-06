@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface UserAnswerJpaRepository extends JpaRepository<UserAnswerEntity, UUID> {
 
   List<UserAnswerEntity> findByUserId(UUID userId);
+
+  List<UserAnswerEntity> findByUser_IdAndQuestion_Survey_Id(UUID userId, UUID surveyId);
 }

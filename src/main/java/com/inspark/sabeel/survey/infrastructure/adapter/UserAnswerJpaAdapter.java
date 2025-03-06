@@ -16,11 +16,13 @@ import com.inspark.sabeel.survey.infrastructure.repository.UserAnswerJpaReposito
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.mapper.UserMapper;
-import java.util.List;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component
 @RequiredArgsConstructor
@@ -35,40 +37,45 @@ public class UserAnswerJpaAdapter implements UserAnswerRepositoryPort {
   private final QuestionRepository questionRepository;
 
   @Override
-  public void saveUserAnswers(List<AnswerDto> answers, Survey survey, User user) {
+  public List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, Survey survey, User user) {
     if (answers.isEmpty()) {
       throw new IllegalArgumentException("User answers cannot be empty");
     }
     UserEntity userEntity = userMapper.toUserEntity(user);
-    //    SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
+    List<UserAnswerEntity> userAnswerEntities =
+        answers.stream()
+            .map(
+                answer -> {
+                  QuestionEntity questionEntity =
+                      questionRepository
+                          .findById(answer.questionId())
+                          .orElseThrow(
+                              () ->
+                                  new NotFoundException(
+                                      NotFoundException.NotFoundExceptionType.QUESTION_NOT_FOUND));
 
-    answers.forEach(
-        answer -> {
-          QuestionEntity questionEntity =
-              questionRepository
-                  .findById(answer.questionId())
-                  .orElseThrow(
-                      () ->
-                          new NotFoundException(
-                              NotFoundException.NotFoundExceptionType.QUESTION_NOT_FOUND));
+                  OptionsEntity option =
+                      questionEntity.getOptions().stream()
+                          .filter(opt -> opt.getId().equals(answer.optionId()))
+                          .findFirst()
+                          .orElseThrow(
+                              () ->
+                                  new NotFoundException(
+                                      NotFoundException.NotFoundExceptionType.OPTION_NOT_FOUND));
 
-          OptionsEntity option =
-              questionEntity.getOptions().stream()
-                  .filter(opt -> opt.getId().equals(answer.optionId()))
-                  .findFirst()
-                  .orElseThrow(
-                      () ->
-                          new NotFoundException(
-                              NotFoundException.NotFoundExceptionType.OPTION_NOT_FOUND));
+                  UserAnswerEntity userAnswerEntity =
+                      UserAnswerEntity.builder()
+                          .question(questionEntity)
+                          .user(userEntity)
+                          .option(option)
+                          .build();
+                  return this.userAnswerJpaRepository.save(userAnswerEntity);
+                })
+            .toList();
 
-          UserAnswerEntity userAnswerEntity =
-              UserAnswerEntity.builder()
-                  .question(questionEntity)
-                  .user(userEntity)
-                  .option(option)
-                  .build();
-          this.userAnswerJpaRepository.save(userAnswerEntity);
-        });
+    return userAnswerEntities.stream()
+        .map(userAnswerMapper::mapToUserAnswer)
+        .collect(Collectors.toList());
   }
 
   @Override
@@ -77,5 +84,12 @@ public class UserAnswerJpaAdapter implements UserAnswerRepositoryPort {
     return userAnswerJpaRepository.findByUserId(id).stream()
         .map(userAnswerMapper::mapToUserAnswer)
         .toList();
+  }
+
+  @Override
+  public List<UserAnswer> findAnswersByUserIdAndSurveyId(UUID userId, UUID surveyId) {
+    return userAnswerJpaRepository.findByUser_IdAndQuestion_Survey_Id(userId, surveyId).stream()
+        .map(userAnswerMapper::mapToUserAnswer)
+        .collect(Collectors.toList());
   }
 }

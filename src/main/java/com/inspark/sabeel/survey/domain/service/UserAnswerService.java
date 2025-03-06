@@ -10,10 +10,11 @@ import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.survey.infrastructure.dto.request.AnswerDto;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.adapter.persistence.UserJpaAdapter;
-import java.util.List;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -25,7 +26,7 @@ public class UserAnswerService implements UserAnswerUseCases {
   private final UserJpaAdapter userJpaAdapter;
 
   @Override
-  public void saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
+  public List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
     User user =
         userJpaAdapter
             .findById(userId)
@@ -41,7 +42,7 @@ public class UserAnswerService implements UserAnswerUseCases {
                     new NotFoundException(
                         NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND));
 
-    userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
+    return userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
   }
 
   @Override
