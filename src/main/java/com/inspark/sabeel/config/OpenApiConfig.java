@@ -10,35 +10,35 @@ import io.swagger.v3.oas.annotations.security.*;
 import io.swagger.v3.oas.annotations.servers.Server;
 
 @OpenAPIDefinition(
-        info =
-                @Info(
-                        contact = @Contact(name = "Oussema sahbeni", email = "oussemas@inspark.tn"),
-                        description = "OpenApi documentation for One Saha project",
-                        title = "OpenApi specification",
-                        version = "1.0",
-                        license = @License(name = "Licence name", url = "https://some-url.com"),
-                        termsOfService = "Terms of service"),
-        servers = {
-            @Server(description = "Local ENV", url = "http://localhost:8081"),
-            @Server(description = "Production ENV", url = "https://api.sabeel.org")
-        },
-        security = {@SecurityRequirement(name = "keycloak")})
+    info =
+        @Info(
+            contact = @Contact(name = "Oussema sahbeni", email = "oussemas@inspark.tn"),
+            description = "OpenApi documentation for Sabeel project",
+            title = "OpenApi specification",
+            version = "1.0",
+            license = @License(name = "Licence name", url = "https://some-url.com"),
+            termsOfService = "Terms of service"),
+    servers = {
+      @Server(description = "Local ENV", url = "http://localhost:8081"),
+      @Server(description = "Production ENV", url = "${application.backend.url}")
+    },
+    security = {@SecurityRequirement(name = "keycloak")})
 @SecurityScheme(
-        name = "keycloak",
-        type = SecuritySchemeType.OAUTH2,
-        scheme = "bearer",
-        bearerFormat = "JWT",
-        in = SecuritySchemeIn.HEADER,
-        flows =
-                @OAuthFlows(
-                        authorizationCode =
-                                @OAuthFlow(
-                                        authorizationUrl =
-                                                "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/auth",
-                                        tokenUrl =
-                                                "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/token",
-                                        scopes = {
-                                            @OAuthScope(name = "openid", description = "OpenID Connect scope"),
-                                            @OAuthScope(name = "profile", description = "Profile access")
-                                        })))
+    name = "keycloak",
+    type = SecuritySchemeType.OAUTH2,
+    scheme = "bearer",
+    bearerFormat = "JWT",
+    in = SecuritySchemeIn.HEADER,
+    flows =
+        @OAuthFlows(
+            authorizationCode =
+                @OAuthFlow(
+                    authorizationUrl =
+                        "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/auth",
+                    tokenUrl =
+                        "${keycloak.url}/realms/${keycloak.realm}/protocol/openid-connect/token",
+                    scopes = {
+                      @OAuthScope(name = "openid", description = "OpenID Connect scope"),
+                      @OAuthScope(name = "profile", description = "Profile access")
+                    })))
 public class OpenApiConfig {}
