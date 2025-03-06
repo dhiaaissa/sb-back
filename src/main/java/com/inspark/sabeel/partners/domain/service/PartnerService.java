@@ -8,15 +8,15 @@ import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.Partner;
 import com.inspark.sabeel.partners.domain.port.input.PartnerUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
+import com.inspark.sabeel.shared.annotation.DomainService;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-@Service
+@DomainService
 @RequiredArgsConstructor
 public class PartnerService implements PartnerUseCases {
 
