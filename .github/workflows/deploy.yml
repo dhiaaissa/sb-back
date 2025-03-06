@@ -1,18 +1,27 @@
-name: Test SSH Connection
+name: Deploy to Development
 
-on: workflow_dispatch  # Manually trigger this workflow
+on:
+  push:
+    branches:
+      - development
 
 jobs:
-  test-ssh:
+  deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Connect to Server via SSH
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
+          port: 22 
           script: |
-            echo "SSH connection successful!"
-            hostname
+            cd /home/ubuntu/SB-Back
+            git pull
+            docker compose down
+            docker compose up -d --build
