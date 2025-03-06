@@ -16,9 +16,9 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class Notification extends AbstractAuditingModel {
-  private UUID id;
-  private NotificationType type;
-  private Map<String, Object> data;
-  private UUID userId;
-  private Boolean isRead;
+    private UUID id;
+    private NotificationType type;
+    private Map<String, Object> data;
+    private UUID userId;
+    private Boolean isRead;
 }

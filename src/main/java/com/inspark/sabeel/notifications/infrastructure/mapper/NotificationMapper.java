@@ -8,15 +8,15 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public abstract class NotificationMapper {
-  public abstract NotificationEntity toEntity(Notification notification);
+    public abstract NotificationEntity toEntity(Notification notification);
 
-  public abstract Notification toNotification(NotificationEntity notificationEntity);
+    public abstract Notification toNotification(NotificationEntity notificationEntity);
 
-  public abstract List<NotificationEntity> toEntities(List<Notification> notifications);
+    public abstract List<NotificationEntity> toEntities(List<Notification> notifications);
 
-  public abstract List<Notification> toNotifications(List<NotificationEntity> notificationEntities);
+    public abstract List<Notification> toNotifications(List<NotificationEntity> notificationEntities);
 
-  public abstract List<NotificationDto> toDtos(List<Notification> notifications);
+    public abstract List<NotificationDto> toDtos(List<Notification> notifications);
 
-  public abstract NotificationDto toDto(Notification notification);
+    public abstract NotificationDto toDto(Notification notification);
 }

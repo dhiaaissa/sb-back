@@ -14,46 +14,46 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class KeycloakConfig {
 
-  @Value("${keycloak.url}")
-  public String serverUrl;
+    @Value("${keycloak.url}")
+    public String serverUrl;
 
-  @Value("${keycloak.realm}")
-  public String realm;
+    @Value("${keycloak.realm}")
+    public String realm;
 
-  @Value("${keycloak.client}")
-  public String clientId;
+    @Value("${keycloak.client}")
+    public String clientId;
 
-  @Value("${keycloak.credentials.secret}")
-  public String clientSecret;
+    @Value("${keycloak.credentials.secret}")
+    public String clientSecret;
 
-  /**
-   * this bean creates a Keycloak object. The Keycloak object is used to interact with Keycloak
-   * admin services.
-   */
-  @Bean
-  public Keycloak keycloak() {
-    return KeycloakBuilder.builder()
-        .grantType(CLIENT_CREDENTIALS)
-        .serverUrl(serverUrl)
-        .realm(realm)
-        .clientId(clientId)
-        .clientSecret(clientSecret)
-        .build();
-  }
+    /**
+     * this bean creates a Keycloak object. The Keycloak object is used to interact with Keycloak
+     * admin services.
+     */
+    @Bean
+    public Keycloak keycloak() {
+        return KeycloakBuilder.builder()
+                .grantType(CLIENT_CREDENTIALS)
+                .serverUrl(serverUrl)
+                .realm(realm)
+                .clientId(clientId)
+                .clientSecret(clientSecret)
+                .build();
+    }
 
-  /**
-   * this bean creates an AuthzClient object. The AuthzClient object is used to interact with
-   * Keycloak authorization services.
-   */
-  @Bean
-  public AuthzClient authzClient() {
-    Map<String, Object> clientCredentials = new HashMap<>();
-    clientCredentials.put("secret", clientSecret);
-    clientCredentials.put("provider", "secret");
+    /**
+     * this bean creates an AuthzClient object. The AuthzClient object is used to interact with
+     * Keycloak authorization services.
+     */
+    @Bean
+    public AuthzClient authzClient() {
+        Map<String, Object> clientCredentials = new HashMap<>();
+        clientCredentials.put("secret", clientSecret);
+        clientCredentials.put("provider", "secret");
 
-    org.keycloak.authorization.client.Configuration configuration =
-        new org.keycloak.authorization.client.Configuration(
-            serverUrl, realm, clientId, clientCredentials, null);
-    return AuthzClient.create(configuration);
-  }
+        org.keycloak.authorization.client.Configuration configuration =
+                new org.keycloak.authorization.client.Configuration(
+                        serverUrl, realm, clientId, clientCredentials, null);
+        return AuthzClient.create(configuration);
+    }
 }

@@ -2,39 +2,45 @@ package com.inspark.sabeel.users.infrastructure.mapper;
 
 import static org.mapstruct.NullValuePropertyMappingStrategy.IGNORE;
 
+import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.shared.DoIgnore;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.response.*;
+import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
-import org.mapstruct.Context;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
+import org.mapstruct.*;
 
-@Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = IGNORE)
+@Mapper(
+        unmappedTargetPolicy = ReportingPolicy.IGNORE,
+        componentModel = MappingConstants.ComponentModel.SPRING,
+        nullValuePropertyMappingStrategy = IGNORE)
 public abstract class UserMapper {
 
-  public abstract UserEntity mapToUserEntity(
-      User user, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract UserEntity mapToUserEntity(
+            User user, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract User mapToUser(
-      UserEntity userEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract User mapToUser(
+            UserEntity userEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  @DoIgnore
-  public UserEntity toUserEntity(User user) {
-    return mapToUserEntity(user, new CycleAvoidingMappingContext());
-  }
+    @DoIgnore
+    public UserEntity toUserEntity(User user) {
+        return mapToUserEntity(user, new CycleAvoidingMappingContext());
+    }
 
-  @DoIgnore
-  public User toUser(UserEntity userEntity) {
-    return mapToUser(userEntity, new CycleAvoidingMappingContext());
-  }
+    public abstract UserEntity toUserFromAuthUsedr(AuthUser authUser);
 
-  public abstract UserDto toUserDto(User user);
+    public abstract AdminEntity toAdminFromAuthUsedr(AuthUser authUser);
 
-  @Mapping(target = "id", ignore = true)
-  public abstract UserEntity updateUserFromProfileUpdateRequest(
-      UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
+    @DoIgnore
+    public User toUser(UserEntity userEntity) {
+        return mapToUser(userEntity, new CycleAvoidingMappingContext());
+    }
+
+    public abstract UserDto toUserDto(User user);
+
+    @Mapping(target = "id", ignore = true)
+    public abstract UserEntity updateUserFromProfileUpdateRequest(
+            UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
 }

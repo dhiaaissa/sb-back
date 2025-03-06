@@ -24,30 +24,30 @@ import org.springframework.cache.annotation.Cacheable;
 @SuperBuilder
 @Entity
 @Table(
-    name = "notifications",
-    indexes = {
-      @Index(name = "idx_user_id_on_notifications", columnList = "userId"),
-      @Index(name = "idx_is_read", columnList = "is_read")
-    })
+        name = "notifications",
+        indexes = {
+            @Index(name = "idx_user_id_on_notifications", columnList = "userId"),
+            @Index(name = "idx_is_read", columnList = "is_read")
+        })
 @Cacheable("notifications")
 @org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class NotificationEntity extends AbstractAuditingEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.AUTO)
-  private UUID id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private UUID id;
 
-  @Enumerated(STRING)
-  @Column(name = "type", nullable = false)
-  private NotificationType type;
+    @Enumerated(STRING)
+    @Column(name = "type", nullable = false)
+    private NotificationType type;
 
-  @JdbcTypeCode(JSON)
-  @Column(name = "data", columnDefinition = "jsonb")
-  private Map<String, Object> data;
+    @JdbcTypeCode(JSON)
+    @Column(name = "data", columnDefinition = "jsonb")
+    private Map<String, Object> data;
 
-  @Column(name = "user_id", nullable = false, updatable = false)
-  private UUID userId;
+    @Column(name = "user_id", nullable = false, updatable = false)
+    private UUID userId;
 
-  @Column(name = "is_read", nullable = false)
-  private Boolean isRead;
+    @Column(name = "is_read", nullable = false)
+    private Boolean isRead;
 }

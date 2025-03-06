@@ -9,23 +9,22 @@ import org.springframework.data.jpa.domain.Specification;
  */
 public class UserSpecifications {
 
-  private UserSpecifications() {}
+    private UserSpecifications() {}
 
-  /**
-   * Creates a specification to find users by a search criteria. The criteria is matched against
-   * email, first name, last name, and phone number.
-   *
-   * @param criteria the search criteria
-   * @return a specification for finding users by criteria
-   */
-  public static Specification<UserEntity> hasCriteria(String criteria) {
-    return (root, query, cb) -> {
-      return cb.or(
-          cb.like(cb.lower(root.get("email")), "%" + criteria.toLowerCase() + "%"),
-          cb.like(cb.lower(root.get("firstName")), "%" + criteria.toLowerCase() + "%"),
-          cb.like(cb.lower(root.get("lastName")), "%" + criteria.toLowerCase() + "%"),
-          cb.like(
-              cb.lower(root.get("phoneNumber").get("number")), "%" + criteria.toLowerCase() + "%"));
-    };
-  }
+    /**
+     * Creates a specification to find users by a search criteria. The criteria is matched against
+     * email, first name, last name, and phone number.
+     *
+     * @param criteria the search criteria
+     * @return a specification for finding users by criteria
+     */
+    public static Specification<UserEntity> hasCriteria(String criteria) {
+        return (root, query, cb) -> {
+            return cb.or(
+                    cb.like(cb.lower(root.get("email")), "%" + criteria.toLowerCase() + "%"),
+                    cb.like(cb.lower(root.get("firstName")), "%" + criteria.toLowerCase() + "%"),
+                    cb.like(cb.lower(root.get("lastName")), "%" + criteria.toLowerCase() + "%"),
+                    cb.like(cb.lower(root.get("phoneNumber").get("number")), "%" + criteria.toLowerCase() + "%"));
+        };
+    }
 }

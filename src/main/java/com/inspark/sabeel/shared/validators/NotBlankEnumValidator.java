@@ -6,12 +6,12 @@ import org.apache.commons.lang3.StringUtils;
 
 public class NotBlankEnumValidator implements ConstraintValidator<NotBlankEnum, Enum<?>> {
 
-  @Override
-  public boolean isValid(Enum<?> value, ConstraintValidatorContext context) {
-    if (value == null) {
-      return false; // Value cannot be null
+    @Override
+    public boolean isValid(Enum<?> value, ConstraintValidatorContext context) {
+        if (value == null) {
+            return false; // Value cannot be null
+        }
+        // Check if the enum name is blank or empty
+        return StringUtils.isNotBlank(value.name());
     }
-    // Check if the enum name is blank or empty
-    return StringUtils.isNotBlank(value.name());
-  }
 }

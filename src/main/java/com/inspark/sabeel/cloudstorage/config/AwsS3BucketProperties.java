@@ -12,9 +12,9 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties(prefix = "io.sabeel.aws.s3")
 public class AwsS3BucketProperties {
 
-  @BucketExists
-  @NotBlank(message = "S3 bucket name must be configured")
-  private String bucketName;
+    @BucketExists
+    @NotBlank(message = "S3 bucket name must be configured")
+    private String bucketName;
 
-  private String cdnBaseUrl;
+    private String cdnBaseUrl;
 }

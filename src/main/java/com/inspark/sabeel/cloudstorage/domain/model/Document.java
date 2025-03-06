@@ -14,9 +14,9 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 public class Document {
 
-  private UUID id;
-  private String url;
-  private String name;
-  private String extension;
-  private Long size;
+    private UUID id;
+    private String url;
+    private String name;
+    private String extension;
+    private Long size;
 }

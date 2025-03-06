@@ -1,5 +1,8 @@
 package com.inspark.sabeel.notifications.infrastructure.controller;
 
+import static com.inspark.sabeel.shared.pagination.PaginationUtils.createPageable;
+import static com.inspark.sabeel.utils.AuthUtils.getCurrentAuthenticatedUserId;
+
 import com.inspark.sabeel.notifications.domain.model.Notification;
 import com.inspark.sabeel.notifications.domain.port.input.NotificationUseCases;
 import com.inspark.sabeel.notifications.infrastructure.dto.response.NotificationDto;
@@ -8,6 +11,7 @@ import com.inspark.sabeel.shared.pagination.CustomPage;
 import com.inspark.sabeel.shared.pagination.PageMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,11 +20,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.UUID;
-
-import static com.inspark.sabeel.shared.pagination.PaginationUtils.createPageable;
-import static com.inspark.sabeel.utils.AuthUtils.getCurrentAuthenticatedUserId;
 
 @RestController
 @RequestMapping("/api/v1/notifications")
@@ -47,13 +46,10 @@ public class NotificationsController {
     @GetMapping("/unread-count")
     public ResponseEntity<Long> getUnreadNotificationsCount() {
         UUID id = getCurrentAuthenticatedUserId();
-        return new ResponseEntity<>(
-                this.notificationsUseCases.getUnreadNotificationsCount(id), HttpStatus.OK);
+        return new ResponseEntity<>(this.notificationsUseCases.getUnreadNotificationsCount(id), HttpStatus.OK);
     }
 
-    @Operation(
-            summary = "Mark notification as read",
-            description = "Mark a specific notification as read by its ID.")
+    @Operation(summary = "Mark notification as read", description = "Mark a specific notification as read by its ID.")
     @PatchMapping("/{notificationId}")
     public ResponseEntity<Notification> markAsRead(@PathVariable UUID notificationId) {
         Notification updatedNotification = this.notificationsUseCases.markAsRead(notificationId);
@@ -67,22 +63,17 @@ public class NotificationsController {
     public ResponseEntity<Boolean> markAllAsRead() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String id = authentication.getName();
-        return new ResponseEntity<>(
-                this.notificationsUseCases.markAllAsRead(UUID.fromString(id)), HttpStatus.OK);
+        return new ResponseEntity<>(this.notificationsUseCases.markAllAsRead(UUID.fromString(id)), HttpStatus.OK);
     }
 
-    @Operation(
-            summary = "Delete notification",
-            description = "Delete a specific notification by its ID.")
+    @Operation(summary = "Delete notification", description = "Delete a specific notification by its ID.")
     @DeleteMapping("/{notificationId}")
     public ResponseEntity<Void> deleteNotification(@PathVariable UUID notificationId) {
         this.notificationsUseCases.deleteById(notificationId);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @Operation(
-            summary = "Delete all notifications",
-            description = "Delete all notifications for the current user.")
+    @Operation(summary = "Delete all notifications", description = "Delete all notifications for the current user.")
     @DeleteMapping("/all")
     public ResponseEntity<Void> deleteAllNotifications() {
         UUID id = getCurrentAuthenticatedUserId();

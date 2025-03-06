@@ -1,13 +1,11 @@
 package com.inspark.sabeel.users.domain.model;
 
-import static org.springframework.util.StringUtils.capitalize;
-
-import com.inspark.sabeel.shared.AbstractAuditingModel;
+import com.inspark.sabeel.partners.domain.model.Skill;
+import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.domain.enums.Gender;
-import com.inspark.sabeel.users.domain.enums.Locale;
-import com.inspark.sabeel.users.domain.enums.NotificationPreference;
+import com.inspark.sabeel.users.domain.enums.MaritalState;
 import java.time.LocalDate;
-import java.util.UUID;
+import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,22 +17,13 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 @SuperBuilder
-public class User extends AbstractAuditingModel {
-  private UUID id;
-  private String firstName;
-  private String lastName;
-  private String email;
-  private String phoneNumber;
-  private String secondaryPhoneNumber;
-  private String profilePicture;
-  private Locale locale;
-  private Gender gender;
-  private String country;
-  private String address;
-  private LocalDate dateOfBirth;
-  private NotificationPreference notificationPreference;
+public class User extends BaseUser {
 
-  public String getFullName() {
-    return capitalize(firstName) + " " + capitalize(lastName);
-  }
+    private String secondaryPhoneNumber;
+    private Gender gender;
+    private Location location;
+    private LocalDate dateOfBirth;
+    private MaritalState maritalStatus;
+    private String villageName;
+    private Set<Skill> skills;
 }

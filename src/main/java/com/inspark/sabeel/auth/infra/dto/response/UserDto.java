@@ -6,14 +6,16 @@ import java.time.Instant;
 import java.util.List;
 
 public record UserDto(
-    String id,
-    String email,
-    String firstName,
-    String lastName,
-    List<Role> roles,
-    Locale locale,
-    String phoneNumber,
-    String profilePicture,
-    Boolean enabled,
-    Boolean emailVerified,
-    Instant createdAt) {}
+        String id,
+        String email,
+        String firstName,
+        String lastName,
+        String fullName,
+        String username,
+        List<Role> roles,
+        Locale locale,
+        String phoneNumber,
+        String profilePicture,
+        Boolean enabled,
+        Boolean emailVerified,
+        Instant createdAt) {}
