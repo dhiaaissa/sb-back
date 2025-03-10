@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.2</version>
+        <version>3.4.3</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.inspark</groupId>
@@ -33,11 +33,13 @@
         <spring-cloud.version>2024.0.0</spring-cloud.version>
         <spring-cloud-aws-version>3.3.0</spring-cloud-aws-version>
         <spring-cloud-azure.version>5.18.0</spring-cloud-azure.version>
-        <springdoc-openapi.version>2.8.1</springdoc-openapi.version>
+        <springdoc-openapi.version>2.8.5</springdoc-openapi.version>
         <java-faker.version>2.4.2</java-faker.version>
         <loki-logback-appender.version>1.6.0</loki-logback-appender.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <keycloak-client.version>26.0.4</keycloak-client.version>
+        <google-zxing.version>3.5.3</google-zxing.version>
+        <spotless.version>7.0.2</spotless.version>
     </properties>
     <dependencies>
         <dependency>
@@ -205,19 +207,19 @@
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>core</artifactId>
-            <version>3.5.3</version>
+            <version>${google-zxing.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.google.zxing</groupId>
             <artifactId>javase</artifactId>
-            <version>3.5.3</version>
+            <version>${google-zxing.version}</version>
         </dependency>
 
         <dependency>
             <groupId>com.diffplug.spotless</groupId>
             <artifactId>spotless-plugin-gradle</artifactId>
-            <version>7.0.2</version>
+            <version>${spotless.version}</version>
         </dependency>
 
     </dependencies>
