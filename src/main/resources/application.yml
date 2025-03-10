@@ -114,7 +114,7 @@ springdoc:
       client-id: ${KEYCLOAK_CLIENT_ID}
       client-secret: ${KEYCLOAK_CLIENT_SECRET}
       scopes: openid profile
-    oauth2-redirect-url: ${application.backend.url}/${springdoc.swagger-ui.path}/oauth2-redirect.html
+    oauth2-redirect-url: ${application.backend.url}/swagger-ui/oauth2-redirect.html
   default-produces-media-type: application/json
 
 server:
