@@ -2,13 +2,21 @@ package com.inspark.sabeel.auth.infra.controller;
 
 import com.inspark.sabeel.auth.domain.service.KcSyncService;
 import com.inspark.sabeel.auth.infra.dto.request.KcSyncRequest;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/kc")
 @RequiredArgsConstructor
+@Tag(name = "Keycloak Sync", description = "Endpoints for synchronizing data from Keycloak")
 public class KcSyncController {
 
     private final KcSyncService kcSyncService;
@@ -20,6 +28,21 @@ public class KcSyncController {
      * </a>
      */
     @PostMapping("/sync")
+    @Operation(
+            summary = "Synchronize Keycloak User",
+            description = "Synchronizes user data from Keycloak to the application database.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "User synchronization successful",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = Boolean.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid request body", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<Boolean> sync(@RequestBody KcSyncRequest request) {
         return ResponseEntity.ok(kcSyncService.syncUser(request));
     }

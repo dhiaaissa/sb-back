@@ -1,4 +1,4 @@
-package com.inspark.sabeel.config;
+package com.inspark.sabeel.security;
 
 public class WhiteListConstants {
 
