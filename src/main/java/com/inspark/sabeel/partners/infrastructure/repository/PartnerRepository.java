@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface PartnerRepository extends JpaRepository<PartnerEntity, UUID>, JpaSpecificationExecutor<PartnerEntity> {
     Optional<PartnerEntity> findByName(String name);
+
+    PartnerEntity findByContactEmail(String contactEmail);
 }

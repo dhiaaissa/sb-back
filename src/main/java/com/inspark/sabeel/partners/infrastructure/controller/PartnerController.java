@@ -13,6 +13,11 @@ import com.inspark.sabeel.shared.pagination.CustomPage;
 import com.inspark.sabeel.shared.pagination.PageMapper;
 import com.inspark.sabeel.shared.pagination.PaginationUtils;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -20,13 +25,14 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/partners")
-@Tag(name = "Partners", description = "Partners API")
+@Tag(name = "Partners", description = "API for managing partners")
 @RequiredArgsConstructor
 public class PartnerController {
 
@@ -34,21 +40,43 @@ public class PartnerController {
     private final PartnerMapper partnerMapper;
 
     @PostMapping(path = "", consumes = MULTIPART_FORM_DATA_VALUE)
-    @Operation(
-            summary = "Create a new partner",
-            description = "Create a new partner by submitting partner data and uploading logo.")
+    @Operation(summary = "Create a new partner", description = "Creates a new partner with logo upload.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Partner created successfully",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = PartnerResponseDto.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<PartnerResponseDto> save(
-            @RequestPart("partnerDto") @Valid AddPartnerDto partnerDto,
-            @RequestPart(value = "logo", required = false) MultipartFile logo) {
+            @Parameter(description = "Partner details in JSON format") @RequestPart("partnerDto") @Valid
+                    AddPartnerDto partnerDto,
+            @Parameter(description = "Logo image file (optional)") @RequestPart(value = "logo", required = false)
+                    MultipartFile logo) {
         Partner partner = partnerMapper.toModelFromAdd(partnerDto);
         Partner savedPartner = partnerUseCases.save(partner, logo);
         return ResponseEntity.ok(partnerMapper.toDto(savedPartner));
     }
 
     @PostMapping("/batch")
-    @Operation(
-            summary = "Create multiple partners",
-            description = "Create multiple partners by submitting a list of partner data.")
+    @Operation(summary = "Create multiple partners", description = "Creates multiple partners in a batch.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Partners created successfully",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = PartnerResponseDto.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<List<PartnerResponseDto>> saveAll(@RequestBody @Valid List<AddPartnerDto> partnerDtos) {
         List<Partner> partners = partnerMapper.toModelsFromAdd(partnerDtos);
         List<Partner> savedPartners = partnerUseCases.saveAll(partners);
@@ -56,43 +84,90 @@ public class PartnerController {
     }
 
     @PutMapping(path = "", consumes = MULTIPART_FORM_DATA_VALUE)
-    @Operation(
-            summary = "Update an existing partner",
-            description = "Update an existing partner by submitting updated partner data and uploading a new logo.")
+    @Operation(summary = "Update an existing partner", description = "Updates an existing partner's details and logo.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Partner updated successfully",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = PartnerResponseDto.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+                @ApiResponse(responseCode = "404", description = "Partner not found", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<PartnerResponseDto> update(
-            @RequestPart("partnerDto") @Valid UpdatePartnerDto partnerDto,
-            @RequestPart(value = "logo", required = false) MultipartFile logo) {
+            @Parameter(description = "Updated partner details in JSON format") @RequestPart("partnerDto") @Valid
+                    UpdatePartnerDto partnerDto,
+            @Parameter(description = "New logo image file (optional)") @RequestPart(value = "logo", required = false)
+                    MultipartFile logo) {
         Partner partner = partnerMapper.toModelFromUpdate(partnerDto);
         Partner updatedPartner = partnerUseCases.update(partner, logo);
         return ResponseEntity.ok(partnerMapper.toDto(updatedPartner));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Delete a partner by ID", description = "Delete a partner by providing the partner's ID.")
-    public ResponseEntity<Void> deleteById(@PathVariable UUID id) {
+    @Operation(summary = "Delete a partner", description = "Deletes a partner by their ID.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(responseCode = "204", description = "Partner deleted successfully"),
+                @ApiResponse(responseCode = "404", description = "Partner not found", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<Void> deleteById(
+            @Parameter(description = "ID of the partner to be deleted", required = true) @PathVariable UUID id) {
         partnerUseCases.deleteById(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
-    @Operation(
-            summary = "Find a partner by ID",
-            description = "Retrieve a partner's details by providing the partner's ID.")
-    public ResponseEntity<PartnerResponseDto> findById(@PathVariable UUID id) {
+    @Operation(summary = "Get partner by ID", description = "Retrieves a partner's details by their ID.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful retrieval",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = PartnerResponseDto.class))),
+                @ApiResponse(responseCode = "404", description = "Partner not found", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<PartnerResponseDto> findById(
+            @Parameter(description = "ID of the partner to be retrieved", required = true) @PathVariable UUID id) {
         Partner partner = partnerUseCases.findById(id);
         return ResponseEntity.ok(partnerMapper.toDto(partner));
     }
 
     @GetMapping
     @Operation(
-            summary = "Find all partners with pagination",
-            description = "Retrieve a paginated list of partners with optional search and sorting parameters.")
+            summary = "Get all partners paginated",
+            description = "Retrieves partners with pagination, search, and sorting.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful retrieval",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = CustomPage.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid pagination parameters", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<CustomPage<PartnerResponseDto>> findAllPaginated(
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "") String search,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "id", required = false) String sort,
-            @RequestParam(defaultValue = "ASC") String sortDirection) {
+            @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10") int size,
+            @Parameter(description = "Search term") @RequestParam(defaultValue = "") String search,
+            @Parameter(description = "Page number (starting from 0)", example = "0") @RequestParam(defaultValue = "0")
+                    int page,
+            @Parameter(description = "Sort field", example = "id") @RequestParam(defaultValue = "id", required = false)
+                    String sort,
+            @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
+                    @RequestParam(defaultValue = "ASC")
+                    String sortDirection) {
         Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
         Page<PartnerResponseDto> partners =
                 partnerUseCases.findAllPaginated(search, pageable).map(partnerMapper::toDto);
@@ -100,26 +175,60 @@ public class PartnerController {
     }
 
     @GetMapping("/all")
-    @Operation(summary = "Find all partners", description = "Retrieve a list of all partners.")
+    @Operation(summary = "Get all partners", description = "Retrieves a list of all partners without pagination.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful retrieval",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = PartnerResponseDto.class))),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<List<PartnerResponseDto>> findAll() {
         List<Partner> partners = partnerUseCases.findAll();
         return ResponseEntity.ok(partnerMapper.toDtos(partners));
     }
 
     @PutMapping(path = "/{id}/logo", consumes = MULTIPART_FORM_DATA_VALUE)
-    @Operation(
-            summary = "Update a partner's logo",
-            description = "Update a partner's logo by providing the partner's ID and the new logo file.")
-    public ResponseEntity<Blob> updateLogo(@PathVariable UUID id, @RequestParam MultipartFile file) {
+    @Operation(summary = "Update partner logo", description = "Updates a partner's logo by partner ID.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Partner logo updated successfully",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = Blob.class))),
+                @ApiResponse(responseCode = "404", description = "Partner not found", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<Blob> updateLogo(
+            @Parameter(description = "ID of the partner to update logo", required = true) @PathVariable UUID id,
+            @Parameter(description = "New logo image file") @RequestParam MultipartFile file) {
         Blob updatedLogo = partnerUseCases.updateLogo(id, file);
         return ResponseEntity.ok(updatedLogo);
     }
 
     @DeleteMapping("/{id}/logo")
-    @Operation(
-            summary = "Delete a partner's logo",
-            description = "Delete a partner's logo by providing the partner's ID.")
-    public ResponseEntity<Boolean> deleteLogo(@PathVariable UUID id) {
+    @Operation(summary = "Delete partner logo", description = "Deletes a partner's logo by partner ID.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Partner logo deleted successfully",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = Boolean.class))),
+                @ApiResponse(responseCode = "404", description = "Partner not found", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<Boolean> deleteLogo(
+            @Parameter(description = "ID of the partner to delete logo", required = true) @PathVariable UUID id) {
         Boolean result = partnerUseCases.deleteLogo(id);
         return ResponseEntity.ok(result);
     }

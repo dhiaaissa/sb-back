@@ -1,6 +1,6 @@
 package com.inspark.sabeel.security;
 
-import static com.inspark.sabeel.config.WhiteListConstants.*;
+import static com.inspark.sabeel.security.WhiteListConstants.*;
 
 import java.util.List;
 import lombok.RequiredArgsConstructor;

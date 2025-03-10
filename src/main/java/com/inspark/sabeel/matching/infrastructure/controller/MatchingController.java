@@ -12,10 +12,15 @@ import com.inspark.sabeel.shared.pagination.PageMapper;
 import com.inspark.sabeel.utils.AuthUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/matching")
-@Tag(name = "Matching", description = "Matching API")
+@Tag(name = "Matching", description = "Endpoints for matching users with job offers and trainings")
 @RequiredArgsConstructor
 public class MatchingController {
 
@@ -32,10 +37,22 @@ public class MatchingController {
     private final TrainingMatchingService trainingMatchingService;
     private final MatchingMapper matchingMapper;
 
+    @GetMapping("/job-offers")
     @Operation(
             summary = "Match job offers",
             description = "Find job offers that match the user's profile and preferences.")
-    @GetMapping("/job-offers")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful match",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = CustomPage.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid request parameters", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<CustomPage<MatchedJobOfferDto>> matchJobOffers(
             @Parameter(description = "Number of job offers to return", example = "5") @RequestParam(defaultValue = "5")
                     int limit,
@@ -65,10 +82,22 @@ public class MatchingController {
         return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
     }
 
+    @GetMapping("/trainings")
     @Operation(
             summary = "Match trainings",
             description = "Find trainings that match the user's profile and preferences.")
-    @GetMapping("/trainings")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful match",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = CustomPage.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid request parameters", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
     public ResponseEntity<CustomPage<MatchedTrainingDto>> matchTrainings(
             @Parameter(description = "Number of trainings to return", example = "5") @RequestParam(defaultValue = "5")
                     int limit,
@@ -91,9 +120,9 @@ public class MatchingController {
         }
 
         UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-        Page<MatchedTraining> matchedJobOffers = this.trainingMatchingService.matchTrainings(
+        Page<MatchedTraining> matchedTrainings = this.trainingMatchingService.matchTrainings(
                 userId, limit, currentLatitude, currentLongitude, matchWithCurrentLocation, distanceInKm);
-        Page<MatchedTrainingDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
+        Page<MatchedTrainingDto> dtoList = matchedTrainings.map(matchingMapper::toDto);
 
         return ResponseEntity.ok(PageMapper.toCustomPage(dtoList));
     }
