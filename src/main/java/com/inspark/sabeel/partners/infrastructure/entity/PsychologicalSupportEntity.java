@@ -23,6 +23,7 @@ public class PsychologicalSupportEntity extends ResourceEntity {
   @Column(name = "city", nullable = false)
   private String city;
 
+  // If the type is "Directory", the following fields are required
   @Column(name = "offered_services")
   private String offeredServices;
 
@@ -32,6 +33,7 @@ public class PsychologicalSupportEntity extends ResourceEntity {
   @Column(name = "access_mode")
   private String accessMode;
 
+  // otherwise, the following fields are required
   @Column(name = "tracking_type")
   private String trackingType;
 

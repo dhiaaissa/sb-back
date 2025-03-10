@@ -15,7 +15,6 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 @MappedSuperclass
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class ResourceEntity extends AbstractAuditingEntity {
   @Id @GeneratedValue private UUID id;
 
@@ -24,4 +23,6 @@ public class ResourceEntity extends AbstractAuditingEntity {
 
   @Column(name = "description", nullable = false)
   private String description;
+
+  @ManyToOne private PartnerEntity partner;
 }
