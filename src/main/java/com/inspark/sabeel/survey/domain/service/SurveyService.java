@@ -1,11 +1,21 @@
 package com.inspark.sabeel.survey.domain.service;
 
+import static com.inspark.sabeel.survey.domain.model.SurveyCategory.Psychology;
+
+import com.inspark.sabeel.exception.BadRequestException;
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.survey.domain.model.Survey;
+import com.inspark.sabeel.survey.domain.model.*;
 import com.inspark.sabeel.survey.domain.port.input.SurveyUseCases;
+import com.inspark.sabeel.survey.domain.port.output.PsychologicalStateRepositoryPort;
+import com.inspark.sabeel.survey.domain.port.output.QuestionRepositoryPort;
 import com.inspark.sabeel.survey.domain.port.output.SurveyRepositoryPort;
+import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
+import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.port.output.Users;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +23,10 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class SurveyService implements SurveyUseCases {
     private final SurveyRepositoryPort surveyRepositoryPort;
+    private final UserAnswerRepositoryPort userAnswerRepositoryPort;
+    private final QuestionRepositoryPort questionRepositoryPort;
+    private final PsychologicalStateRepositoryPort psychologicalStateRepositoryPort;
+    private final Users users;
 
     @Override
     public Survey createSurvey(Survey survey) {
@@ -44,5 +58,68 @@ public class SurveyService implements SurveyUseCases {
 
     public List<Survey> getAllSurveys() {
         return surveyRepositoryPort.findAllSurveys();
+    }
+
+    @Override
+    public PsychologicalState calculateState(UUID userId, UUID surveyId) {
+        User user = users.findById(userId)
+                .orElseThrow(
+                        () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND, userId));
+        Survey survey = surveyRepositoryPort
+                .findSurveyById(surveyId)
+                .orElseThrow(() ->
+                        new NotFoundException(NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND, surveyId));
+
+        if (!survey.getCategory().equals(Psychology)) {
+            throw new BadRequestException(BadRequestException.BadRequestExceptionType.INVALID_SURVEY);
+        }
+
+        List<UserAnswer> userAnswers = userAnswerRepositoryPort.findAnswersByUserIdAndSurveyId(userId, surveyId);
+
+        if (userAnswers == null || userAnswers.isEmpty()) {
+            throw new BadRequestException(BadRequestException.BadRequestExceptionType.NO_ANSWERS);
+        }
+        List<Question> questions = survey.getQuestions();
+        if (questions == null || questions.isEmpty()) {
+            throw new BadRequestException(BadRequestException.BadRequestExceptionType.NO_QUESTIONS);
+        }
+
+        Map<UUID, Integer> maxScoresPerQuestion = questions.stream()
+                .collect(Collectors.toMap(Question::getId, question -> question.getOptions().stream()
+                        .mapToInt(Option::getScore)
+                        .max()
+                        .orElse(0)));
+
+        int totalScore = 0;
+        int maxPossibleScore = 0;
+
+        for (UserAnswer answer : userAnswers) {
+            UUID questionId = answer.getQuestion().getId();
+            Option selectedOption = answer.getOption();
+
+            totalScore += selectedOption.getScore();
+
+            maxPossibleScore += maxScoresPerQuestion.get(questionId);
+        }
+
+        double normalizedScore = ((double) totalScore / maxPossibleScore) * 100;
+        String stateDescription = determineState(normalizedScore);
+
+        return new PsychologicalState(normalizedScore, stateDescription, totalScore, maxPossibleScore, user);
+    }
+
+    @Override
+    public PsychologicalState saveState(PsychologicalState state) {
+        return psychologicalStateRepositoryPort.saveState(state);
+    }
+
+    private String determineState(double normalizedScore) {
+        if (normalizedScore >= 80) {
+            return "High Stress";
+        } else if (normalizedScore >= 40) {
+            return "Moderate Stress";
+        } else {
+            return "Low Stress";
+        }
     }
 }

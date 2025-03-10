@@ -25,7 +25,7 @@ public class UserAnswerService implements UserAnswerUseCases {
     private final UserJpaAdapter userJpaAdapter;
 
     @Override
-    public void saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
+    public List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
         User user = userJpaAdapter
                 .findById(userId)
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
@@ -34,7 +34,7 @@ public class UserAnswerService implements UserAnswerUseCases {
                 .findSurveyById(surveyId)
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND));
 
-        userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
+        return userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
     }
 
     @Override
