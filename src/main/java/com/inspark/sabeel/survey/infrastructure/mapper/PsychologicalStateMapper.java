@@ -3,25 +3,24 @@ package com.inspark.sabeel.survey.infrastructure.mapper;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.survey.domain.model.PsychologicalState;
 import com.inspark.sabeel.survey.infrastructure.dto.response.PsychologicalStateResponseDTO;
-import com.inspark.sabeel.survey.infrastructure.dto.response.UserAnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.dto.response.UserResponseDto;
 import com.inspark.sabeel.survey.infrastructure.entities.PsychologicalStateEntity;
+import java.util.List;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
-
-import java.util.List;
 
 @Mapper(componentModel = "spring")
 public abstract class PsychologicalStateMapper {
 
   public abstract PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
       PsychologicalState state,
-      List<UserAnswerResponseDto> userAnswerResponseDtos,
+      List<UserResponseDto> userResponseDtos,
       @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
   public PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
-      PsychologicalState state, List<UserAnswerResponseDto> userAnswerResponseDtos) {
+      PsychologicalState state, List<UserResponseDto> userResponseDtos) {
     return toPsychologicalStateResponseDto(
-        state, userAnswerResponseDtos, new CycleAvoidingMappingContext());
+        state, userResponseDtos, new CycleAvoidingMappingContext());
   }
 
   public abstract PsychologicalStateEntity toEntity(

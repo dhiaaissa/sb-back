@@ -7,22 +7,18 @@ import com.inspark.sabeel.survey.domain.port.input.SurveyUseCases;
 import com.inspark.sabeel.survey.domain.port.input.UserAnswerUseCases;
 import com.inspark.sabeel.survey.infrastructure.dto.request.SurveyRequestDTO;
 import com.inspark.sabeel.survey.infrastructure.dto.request.UserAnswerRequestDto;
-import com.inspark.sabeel.survey.infrastructure.dto.response.AnswerResponseDto;
-import com.inspark.sabeel.survey.infrastructure.dto.response.PsychologicalStateResponseDTO;
-import com.inspark.sabeel.survey.infrastructure.dto.response.SurveyResponseDTO;
-import com.inspark.sabeel.survey.infrastructure.dto.response.UserAnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.dto.response.*;
 import com.inspark.sabeel.survey.infrastructure.mapper.PsychologicalStateMapper;
 import com.inspark.sabeel.survey.infrastructure.mapper.SurveyMapper;
 import com.inspark.sabeel.survey.infrastructure.mapper.UserAnswerMapper;
 import com.inspark.sabeel.utils.AuthUtils;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/surveys")
@@ -85,12 +81,14 @@ public class SurveyController {
   }
 
   @GetMapping("/answers")
-  public ResponseEntity<List<AnswerResponseDto>> getUserAnswer() {
+  public ResponseEntity<UserAnwserResponseDto> getUserAnswer() {
     UUID userId = AuthUtils.getCurrentUserId();
-    List<UserAnswer> userAnswer = userAnswerUseCase.findAnswersByUserId(userId);
-    List<AnswerResponseDto> responseDtos =
-        userAnswer.stream().map(userAnswerMapper::toAnswerResponseDto).toList();
-    return ResponseEntity.ok(responseDtos);
+    List<UserAnswer> userAnswers = userAnswerUseCase.findAnswersByUserId(userId);
+    UserResponseDto userDto = userAnswerMapper.toUserResponseDto(userAnswers.getFirst().getUser());
+    List<AnswerResponseDto> answerResponseDtos =
+        userAnswers.stream().map(userAnswerMapper::toAnswerResponseDto).toList();
+    UserAnwserResponseDto response = new UserAnwserResponseDto(userDto, answerResponseDtos);
+    return ResponseEntity.ok(response);
   }
 
   @GetMapping("/state/{userId}/{surveyId}")
@@ -99,10 +97,10 @@ public class SurveyController {
     PsychologicalState state = surveyService.calculateState(userId, surveyId);
     state = surveyService.saveState(state);
     List<UserAnswer> userAnswers = userAnswerUseCase.findAnswersByUserId(userId);
-    List<UserAnswerResponseDto> userAnswerResponseDtos =
+    List<UserResponseDto> userResponseDtos =
         userAnswers.stream().map(userAnswerMapper::toUserAnswerResponseDto).toList();
     PsychologicalStateResponseDTO response =
-        psychologicalStateMapper.toPsychologicalStateResponseDto(state, userAnswerResponseDtos);
+        psychologicalStateMapper.toPsychologicalStateResponseDto(state, userResponseDtos);
     return ResponseEntity.ok(response);
   }
 }

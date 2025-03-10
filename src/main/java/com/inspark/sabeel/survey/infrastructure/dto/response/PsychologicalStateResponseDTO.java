@@ -5,4 +5,4 @@ public record PsychologicalStateResponseDTO(
     String stateDescription,
     int totalScore,
     int maxPossibleScore,
-    UserAnswerResponseDto user) {}
+    UserResponseDto user) {}
