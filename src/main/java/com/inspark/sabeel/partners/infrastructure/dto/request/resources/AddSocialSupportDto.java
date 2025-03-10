@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.dto.request.resources;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 public record AddSocialSupportDto(
@@ -8,6 +9,7 @@ public record AddSocialSupportDto(
     UUID partnerId,
     String city,
     String offeredServices,
-    String target,
-    String accessMode,
-    String link) {}
+    String address,
+    String organizer,
+    String link,
+    LocalDate date) {}

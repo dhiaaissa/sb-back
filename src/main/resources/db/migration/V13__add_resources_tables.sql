@@ -49,11 +49,13 @@ CREATE TABLE social_support
     created_at       TIMESTAMP WITHOUT TIME ZONE,
     updated_at       TIMESTAMP WITHOUT TIME ZONE,
     version          SMALLINT     NOT NULL,
+    type             VARCHAR(255) NOT NULL,
     city             VARCHAR(255),
     offered_services VARCHAR(255),
-    target           VARCHAR(255),
-    access_mode      VARCHAR(255),
+    address          VARCHAR(255),
+    organizer        VARCHAR(255),
     link             VARCHAR(255),
+    date             date,
     CONSTRAINT pk_social_support PRIMARY KEY (id)
 );
 

@@ -3,6 +3,7 @@ package com.inspark.sabeel.mocks;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.enums.resources.FinancialSupportType;
 import com.inspark.sabeel.partners.domain.enums.resources.PsychologicalSupportType;
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.infrastructure.entity.FinancialSupportEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.PsychologicalSupportEntity;
@@ -52,6 +53,7 @@ public class MockResourcesController {
 
   @PostMapping("/social-support")
   public void mockSocialSupport() {
+    LocalDate today = LocalDate.now();
     PartnerEntity partner =
         partnerRepository
             .findByName("Sabeel")
@@ -59,15 +61,31 @@ public class MockResourcesController {
                 () ->
                     new NotFoundException(
                         NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
-    for (int i = 0; i < 100; i++) {
+    for (int i = 0; i < 50; i++) {
       socialSupportRepository.save(
           SocialSupportEntity.builder()
               .city(cities.get(random.nextInt(cities.size())))
+              .type(SocialSupportType.SOCIAL)
+              .address(faker.address().fullAddress())
               .description(faker.lorem().sentence())
               .name(faker.company().name())
+              .date(today)
+              .organizer(faker.naruto().character())
+              .link(faker.internet().url())
+              .partner(partner)
+              .build());
+    }
+
+    for (int i = 0; i < 50; i++) {
+      socialSupportRepository.save(
+          SocialSupportEntity.builder()
+              .city(cities.get(random.nextInt(cities.size())))
+              .type(SocialSupportType.FACILITY)
               .offeredServices(faker.lorem().words(3).toString())
-              .target(faker.lorem().word())
-              .accessMode(faker.lorem().word())
+              .description(faker.lorem().sentence())
+              .name(faker.company().name())
+              .date(today)
+              .organizer(faker.naruto().character())
               .link(faker.internet().url())
               .partner(partner)
               .build());

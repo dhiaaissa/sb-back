@@ -16,8 +16,8 @@ public class ResourceSpecification {
           criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern),
           criteriaBuilder.like(criteriaBuilder.lower(root.get("city")), likePattern),
           criteriaBuilder.like(criteriaBuilder.lower(root.get("offeredServices")), likePattern),
-          criteriaBuilder.like(criteriaBuilder.lower(root.get("target")), likePattern),
-          criteriaBuilder.like(criteriaBuilder.lower(root.get("accessMode")), likePattern),
+          criteriaBuilder.like(criteriaBuilder.lower(root.get("organizer")), likePattern),
+          criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), likePattern),
           criteriaBuilder.like(criteriaBuilder.lower(root.get("link")), likePattern));
     };
   }
