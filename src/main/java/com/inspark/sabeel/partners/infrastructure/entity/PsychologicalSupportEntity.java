@@ -16,30 +16,30 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "psychological_support")
 public class PsychologicalSupportEntity extends ResourceEntity {
-  @Column(name = "type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private PsychologicalSupportType type;
+    @Column(name = "type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private PsychologicalSupportType type;
 
-  @Column(name = "city", nullable = false)
-  private String city;
+    @Column(name = "city", nullable = false)
+    private String city;
 
-  // If the type is "Directory", the following fields are required
-  @Column(name = "offered_services")
-  private String offeredServices;
+    // If the type is "Directory", the following fields are required
+    @Column(name = "offered_services")
+    private String offeredServices;
 
-  @Column(name = "target")
-  private String target;
+    @Column(name = "target")
+    private String target;
 
-  @Column(name = "access_mode")
-  private String accessMode;
+    @Column(name = "access_mode")
+    private String accessMode;
 
-  // otherwise, the following fields are required
-  @Column(name = "tracking_type")
-  private String trackingType;
+    // otherwise, the following fields are required
+    @Column(name = "tracking_type")
+    private String trackingType;
 
-  @Column(name = "duration")
-  private String duration;
+    @Column(name = "duration")
+    private String duration;
 
-  @Column(name = "responsible")
-  private String responsible;
+    @Column(name = "responsible")
+    private String responsible;
 }

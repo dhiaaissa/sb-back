@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.domain.port.output.Trainings;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.TrainingSpecification;
@@ -33,8 +34,13 @@ public class TrainingJpaAdapter implements Trainings {
 
     @Override
     public Training update(Training training) {
-        TrainingEntity trainingEntity = trainingRepository.save(trainingMapper.toEntity(training));
-        return trainingMapper.toModel(trainingEntity);
+        TrainingEntity oldTrainingEntity = trainingRepository
+                .findById(training.getId())
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
+        TrainingEntity trainingEntity = trainingMapper.toEntity(training);
+        TrainingEntity newTrainingEntity =
+                trainingRepository.save(trainingMapper.partialUpdate(trainingEntity, oldTrainingEntity));
+        return trainingMapper.toModel(newTrainingEntity);
     }
 
     @Override

@@ -7,8 +7,7 @@ public class PartnerSpecification {
 
     private static final String LOCATION = "location";
 
-    private PartnerSpecification() {
-    }
+    private PartnerSpecification() {}
 
     public static Specification<PartnerEntity> search(String search) {
         return (root, query, criteriaBuilder) -> {

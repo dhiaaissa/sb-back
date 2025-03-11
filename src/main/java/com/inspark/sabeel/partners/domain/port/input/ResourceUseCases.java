@@ -13,92 +13,92 @@ import org.springframework.data.domain.Pageable;
 /** Interface defining the use cases for managing resources. */
 public interface ResourceUseCases {
 
-  /**
-   * Creates a new resource.
-   *
-   * @param resource the resource to create
-   * @return the created resource
-   */
-  Resource create(Resource resource);
+    /**
+     * Creates a new resource.
+     *
+     * @param resource the resource to create
+     * @return the created resource
+     */
+    Resource create(Resource resource);
 
-  /**
-   * Updates an existing resource.
-   *
-   * @param resource the resource to update
-   * @return the updated resource
-   */
-  Resource update(Resource resource);
+    /**
+     * Updates an existing resource.
+     *
+     * @param resource the resource to update
+     * @return the updated resource
+     */
+    Resource update(Resource resource);
 
-  /**
-   * Deletes a resource by its ID and type.
-   *
-   * @param resourceId the ID of the resource to delete
-   * @param type the type of the resource
-   */
-  void deleteById(UUID resourceId, String type);
+    /**
+     * Deletes a resource by its ID and type.
+     *
+     * @param resourceId the ID of the resource to delete
+     * @param type the type of the resource
+     */
+    void deleteById(UUID resourceId, String type);
 
-  /**
-   * Deletes all resources managed by the implementing system. This operation removes all stored
-   * resources without applying any filters or conditions.
-   */
-  void deleteAll();
+    /**
+     * Deletes all resources managed by the implementing system. This operation removes all stored
+     * resources without applying any filters or conditions.
+     */
+    void deleteAll();
 
-  /**
-   * Retrieves a resource by its ID and type.
-   *
-   * @param id the ID of the resource to retrieve
-   * @param type the type of the resource
-   * @return the retrieved resource
-   */
-  Resource getById(UUID id, String type);
+    /**
+     * Retrieves a resource by its ID and type.
+     *
+     * @param id the ID of the resource to retrieve
+     * @param type the type of the resource
+     * @return the retrieved resource
+     */
+    Resource getById(UUID id, String type);
 
-  /**
-   * Retrieves all resources of a specific type.
-   *
-   * @param type the type of resources to retrieve
-   * @return a list of resources of the specified type
-   */
-  List<Resource> getAllByType(String type);
+    /**
+     * Retrieves all resources of a specific type.
+     *
+     * @param type the type of resources to retrieve
+     * @return a list of resources of the specified type
+     */
+    List<Resource> getAllByType(String type);
 
-  /**
-   * Retrieves all resources grouped by their type.
-   *
-   * @return a map with the type as the key and a list of resources as the value
-   */
-  Map<String, List<Resource>> getAllByTypeGrouped();
+    /**
+     * Retrieves all resources grouped by their type.
+     *
+     * @return a map with the type as the key and a list of resources as the value
+     */
+    Map<String, List<Resource>> getAllByTypeGrouped();
 
-  /**
-   * Retrieves a paginated list of social support resources based on a search query.
-   *
-   * @param search the search query
-   * @param pageable the pagination information
-   * @return a paginated list of social support resources
-   */
-  Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
+    /**
+     * Retrieves a paginated list of social support resources based on a search query.
+     *
+     * @param search the search query
+     * @param pageable the pagination information
+     * @return a paginated list of social support resources
+     */
+    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
 
-  /**
-   * Retrieves a paginated list of financial support resources based on a search query.
-   *
-   * @param search the search query
-   * @param pageable the pagination information
-   * @return a paginated list of financial support resources
-   */
-  Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
+    /**
+     * Retrieves a paginated list of financial support resources based on a search query.
+     *
+     * @param search the search query
+     * @param pageable the pagination information
+     * @return a paginated list of financial support resources
+     */
+    Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
 
-  /**
-   * Retrieves a paginated list of psychological support resources based on a search query.
-   *
-   * @param search the search query
-   * @param pageable the pagination information
-   * @return a paginated list of psychological support resources
-   */
-  Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
+    /**
+     * Retrieves a paginated list of psychological support resources based on a search query.
+     *
+     * @param search the search query
+     * @param pageable the pagination information
+     * @return a paginated list of psychological support resources
+     */
+    Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
 
-  /**
-   * Retrieves all resources associated with a specific partner ID.
-   *
-   * @param partnerId the ID of the partner
-   * @return a map with the type as the key and a list of resources as the value
-   */
-  Map<String, List<Resource>> getAllByPartnerId(UUID partnerId);
+    /**
+     * Retrieves all resources associated with a specific partner ID.
+     *
+     * @param partnerId the ID of the partner
+     * @return a map with the type as the key and a list of resources as the value
+     */
+    Map<String, List<Resource>> getAllByPartnerId(UUID partnerId);
 }

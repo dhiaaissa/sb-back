@@ -104,7 +104,7 @@ public class TrainingController {
         return new ResponseEntity<>(trainingMapper.toDto(trainingUseCases.findById(id)), HttpStatus.OK);
     }
 
-    @PostMapping
+    @PostMapping("/{partnerId}")
     @Operation(summary = "Create training", description = "Creates a new training.")
     @ApiResponses(
             value = {
@@ -118,9 +118,11 @@ public class TrainingController {
                 @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<TrainingDto> create(@RequestBody AddTrainingDto addTrainingDto) {
+    public ResponseEntity<TrainingDto> create(
+            @RequestBody AddTrainingDto addTrainingDto, @PathVariable UUID partnerId) {
         return new ResponseEntity<>(
-                trainingMapper.toDto(trainingUseCases.create(trainingMapper.toModelFromTrainingDto(addTrainingDto))),
+                trainingMapper.toDto(
+                        trainingUseCases.create(trainingMapper.toModelFromTrainingDto(addTrainingDto), partnerId)),
                 HttpStatus.CREATED);
     }
 

@@ -15,7 +15,7 @@ public interface TrainingUseCases {
      * @param training the Training to create
      * @return the created Training
      */
-    Training create(Training training);
+    Training create(Training training, UUID partnerId);
 
     /**
      * Updates an existing Training.

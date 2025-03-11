@@ -12,25 +12,25 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Resources {
-  Resource create(Resource resource);
+    Resource create(Resource resource);
 
-  Resource update(Resource resource);
+    Resource update(Resource resource);
 
-  void deleteById(UUID resourceId, String type);
+    void deleteById(UUID resourceId, String type);
 
-  void deleteAll();
+    void deleteAll();
 
-  Optional<Resource> getById(UUID id, String type);
+    Optional<Resource> getById(UUID id, String type);
 
-  List<Resource> getAllByType(String type);
+    List<Resource> getAllByType(String type);
 
-  Map<String, List<Resource>> getAllByTypeGrouped();
+    Map<String, List<Resource>> getAllByTypeGrouped();
 
-  Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
+    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
 
-  Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
+    Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
 
-  Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
+    Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
 
-  Map<String, List<Resource>> getAllByPartnerId(UUID partnerId);
+    Map<String, List<Resource>> getAllByPartnerId(UUID partnerId);
 }

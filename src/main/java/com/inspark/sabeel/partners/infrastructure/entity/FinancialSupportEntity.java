@@ -17,16 +17,16 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "financial_support")
 public class FinancialSupportEntity extends ResourceEntity {
-  @Column(name = "type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private FinancialSupportType type;
+    @Column(name = "type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private FinancialSupportType type;
 
-  @Column(name = "link")
-  private String link;
+    @Column(name = "link")
+    private String link;
 
-  @Column(name = "start_date")
-  private LocalDate startDate;
+    @Column(name = "start_date")
+    private LocalDate startDate;
 
-  @Column(name = "end_date")
-  private LocalDate endDate;
+    @Column(name = "end_date")
+    private LocalDate endDate;
 }

@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface PsychologicalSupportRepository
-    extends JpaRepository<PsychologicalSupportEntity, UUID>,
-        JpaSpecificationExecutor<PsychologicalSupportEntity> {
-  List<PsychologicalSupportEntity> findAllByPartnerId(UUID partnerId);
+        extends JpaRepository<PsychologicalSupportEntity, UUID>, JpaSpecificationExecutor<PsychologicalSupportEntity> {
+    List<PsychologicalSupportEntity> findAllByPartnerId(UUID partnerId);
 }

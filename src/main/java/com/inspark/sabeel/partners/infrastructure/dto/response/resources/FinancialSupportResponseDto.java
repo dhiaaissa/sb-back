@@ -6,11 +6,11 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public record FinancialSupportResponseDto(
-    UUID id,
-    String name,
-    String description,
-    FinancialSupportType type,
-    LocalDate startDate,
-    LocalDate endDate,
-    String link,
-    PartnerForOpportunityDto partner) {}
+        UUID id,
+        String name,
+        String description,
+        FinancialSupportType type,
+        LocalDate startDate,
+        LocalDate endDate,
+        String link,
+        PartnerForOpportunityDto partner) {}

@@ -14,8 +14,8 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 public class FinancialSupport extends Resource {
-  private FinancialSupportType type;
-  private LocalDate startDate;
-  private LocalDate endDate;
-  private String link;
+    private FinancialSupportType type;
+    private LocalDate startDate;
+    private LocalDate endDate;
+    private String link;
 }

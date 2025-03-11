@@ -20,68 +20,65 @@ import org.springframework.data.domain.Pageable;
 @RequiredArgsConstructor
 public class ResourceService implements ResourceUseCases {
 
-  private final Resources resources;
-  private final Partners partners;
+    private final Resources resources;
+    private final Partners partners;
 
-  @Override
-  public Resource create(Resource resource) {
-    return resources.create(resource);
-  }
+    @Override
+    public Resource create(Resource resource) {
+        return resources.create(resource);
+    }
 
-  @Override
-  public Resource update(Resource resource) {
-    return resources.update(resource);
-  }
+    @Override
+    public Resource update(Resource resource) {
+        return resources.update(resource);
+    }
 
-  @Override
-  public void deleteById(UUID resourceId, String type) {
-    getById(resourceId, type);
-    resources.deleteById(resourceId, type);
-  }
+    @Override
+    public void deleteById(UUID resourceId, String type) {
+        getById(resourceId, type);
+        resources.deleteById(resourceId, type);
+    }
 
-  @Override
-  public void deleteAll() {
-    resources.deleteAll();
-  }
+    @Override
+    public void deleteAll() {
+        resources.deleteAll();
+    }
 
-  @Override
-  public Resource getById(UUID id, String type) {
-    return resources
-        .getById(id, type)
-        .orElseThrow(
-            () ->
-                new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
-  }
+    @Override
+    public Resource getById(UUID id, String type) {
+        return resources
+                .getById(id, type)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+    }
 
-  @Override
-  public List<Resource> getAllByType(String type) {
-    return resources.getAllByType(type);
-  }
+    @Override
+    public List<Resource> getAllByType(String type) {
+        return resources.getAllByType(type);
+    }
 
-  @Override
-  public Map<String, List<Resource>> getAllByTypeGrouped() {
-    return resources.getAllByTypeGrouped();
-  }
+    @Override
+    public Map<String, List<Resource>> getAllByTypeGrouped() {
+        return resources.getAllByTypeGrouped();
+    }
 
-  @Override
-  public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
-    return resources.findAllSocialSupportPaginated(search, pageable);
-  }
+    @Override
+    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
+        return resources.findAllSocialSupportPaginated(search, pageable);
+    }
 
-  @Override
-  public Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable) {
-    return resources.findAllFinancialSupportPaginated(search, pageable);
-  }
+    @Override
+    public Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable) {
+        return resources.findAllFinancialSupportPaginated(search, pageable);
+    }
 
-  @Override
-  public Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(
-      String search, Pageable pageable) {
-    return resources.findAllPsychologicalSupportPaginated(search, pageable);
-  }
+    @Override
+    public Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable) {
+        return resources.findAllPsychologicalSupportPaginated(search, pageable);
+    }
 
-  @Override
-  public Map<String, List<Resource>> getAllByPartnerId(UUID partnerId) {
-    partners.findById(partnerId);
-    return resources.getAllByPartnerId(partnerId);
-  }
+    @Override
+    public Map<String, List<Resource>> getAllByPartnerId(UUID partnerId) {
+        partners.findById(partnerId);
+        return resources.getAllByPartnerId(partnerId);
+    }
 }

@@ -25,218 +25,184 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional
 public class ResourceJpaAdapter implements Resources {
-  private static final String SOCIAL_SUPPORT = "SocialSupport";
-  private static final String FINANCIAL_SUPPORT = "FinancialSupport";
-  private static final String PSYCHOLOGICAL_SUPPORT = "PsychologicalSupport";
-  private final SocialSupportRepository socialSupportRepository;
-  private final FinancialSupportRepository financialSupportRepository;
-  private final PsychologicalSupportRepository psychologicalSupportRepository;
-  private final PartnerRepository partnerRepository;
-  private final ResourceMapper resourceMapper;
+    private static final String SOCIAL_SUPPORT = "SocialSupport";
+    private static final String FINANCIAL_SUPPORT = "FinancialSupport";
+    private static final String PSYCHOLOGICAL_SUPPORT = "PsychologicalSupport";
+    private final SocialSupportRepository socialSupportRepository;
+    private final FinancialSupportRepository financialSupportRepository;
+    private final PsychologicalSupportRepository psychologicalSupportRepository;
+    private final PartnerRepository partnerRepository;
+    private final ResourceMapper resourceMapper;
 
-  @Override
-  public Resource create(Resource resource) {
-    PartnerEntity partnerEntity =
-        partnerRepository
-            .findById(resource.getPartner().getId())
-            .orElseThrow(
-                () ->
-                    new NotFoundException(
-                        NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
-    switch (resource) {
-      case SocialSupport socialSupport -> {
-        SocialSupportEntity socialSupportEntity =
-            resourceMapper.toSocialSupportEntity(socialSupport);
-        socialSupportEntity.setPartner(partnerEntity);
-        SocialSupportEntity savedSocialSupportEntity =
-            socialSupportRepository.save(socialSupportEntity);
-        return resourceMapper.toSocialSupport(savedSocialSupportEntity);
-      }
-      case FinancialSupport financialSupport -> {
-        FinancialSupportEntity financialSupportEntity =
-            resourceMapper.toFinancialSupportEntity(financialSupport);
-        financialSupportEntity.setPartner(partnerEntity);
-        FinancialSupportEntity savedFinancialSupportEntity =
-            financialSupportRepository.save(financialSupportEntity);
-        return resourceMapper.toFinancialSupport(savedFinancialSupportEntity);
-      }
-      case PsychologicalSupport psychologicalSupport -> {
-        PsychologicalSupportEntity psychologicalSupportEntity =
-            resourceMapper.toPsychologicalSupportEntity(psychologicalSupport);
-        psychologicalSupportEntity.setPartner(partnerEntity);
-        PsychologicalSupportEntity savedPsychologicalSupportEntity =
-            psychologicalSupportRepository.save(psychologicalSupportEntity);
-        return resourceMapper.toPsychologicalSupport(savedPsychologicalSupportEntity);
-      }
-      default -> throw new IllegalArgumentException("Unsupported resource type");
+    @Override
+    public Resource create(Resource resource) {
+        PartnerEntity partnerEntity = partnerRepository
+                .findById(resource.getPartner().getId())
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+        switch (resource) {
+            case SocialSupport socialSupport -> {
+                SocialSupportEntity socialSupportEntity = resourceMapper.toSocialSupportEntity(socialSupport);
+                socialSupportEntity.setPartner(partnerEntity);
+                SocialSupportEntity savedSocialSupportEntity = socialSupportRepository.save(socialSupportEntity);
+                return resourceMapper.toSocialSupport(savedSocialSupportEntity);
+            }
+            case FinancialSupport financialSupport -> {
+                FinancialSupportEntity financialSupportEntity =
+                        resourceMapper.toFinancialSupportEntity(financialSupport);
+                financialSupportEntity.setPartner(partnerEntity);
+                FinancialSupportEntity savedFinancialSupportEntity =
+                        financialSupportRepository.save(financialSupportEntity);
+                return resourceMapper.toFinancialSupport(savedFinancialSupportEntity);
+            }
+            case PsychologicalSupport psychologicalSupport -> {
+                PsychologicalSupportEntity psychologicalSupportEntity =
+                        resourceMapper.toPsychologicalSupportEntity(psychologicalSupport);
+                psychologicalSupportEntity.setPartner(partnerEntity);
+                PsychologicalSupportEntity savedPsychologicalSupportEntity =
+                        psychologicalSupportRepository.save(psychologicalSupportEntity);
+                return resourceMapper.toPsychologicalSupport(savedPsychologicalSupportEntity);
+            }
+            default -> throw new IllegalArgumentException("Unsupported resource type");
+        }
     }
-  }
 
-  @Override
-  public Resource update(Resource resource) {
-    switch (resource) {
-      case SocialSupport socialSupport -> {
-        SocialSupportEntity oldSocialSupportEntity =
-            socialSupportRepository
-                .findById(socialSupport.getId())
-                .orElseThrow(
-                    () ->
-                        new NotFoundException(
-                            NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
-        SocialSupportEntity socialSupportEntity =
-            resourceMapper.toSocialSupportEntity(socialSupport);
-        SocialSupportEntity updatedSocialSupportEntity =
-            resourceMapper.partialSocialSupportUpdate(socialSupportEntity, oldSocialSupportEntity);
-        SocialSupportEntity savedSocialSupportEntity =
-            socialSupportRepository.save(updatedSocialSupportEntity);
-        return resourceMapper.toSocialSupport(savedSocialSupportEntity);
-      }
-      case FinancialSupport financialSupport -> {
-        FinancialSupportEntity oldFinancialSupportEntity =
-            financialSupportRepository
-                .findById(financialSupport.getId())
-                .orElseThrow(
-                    () ->
-                        new NotFoundException(
-                            NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
-        FinancialSupportEntity financialSupportEntity =
-            resourceMapper.toFinancialSupportEntity(financialSupport);
-        FinancialSupportEntity updatedFinancialSupportEntity =
-            resourceMapper.partialFinancialSupportUpdate(
-                financialSupportEntity, oldFinancialSupportEntity);
-        FinancialSupportEntity savedFinancialSupportEntity =
-            financialSupportRepository.save(updatedFinancialSupportEntity);
-        return resourceMapper.toFinancialSupport(savedFinancialSupportEntity);
-      }
-      case PsychologicalSupport psychologicalSupport -> {
-        PsychologicalSupportEntity oldPsychologicalSupportEntity =
-            psychologicalSupportRepository
-                .findById(psychologicalSupport.getId())
-                .orElseThrow(
-                    () ->
-                        new NotFoundException(
-                            NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
-        PsychologicalSupportEntity psychologicalSupportEntity =
-            resourceMapper.toPsychologicalSupportEntity(psychologicalSupport);
-        PsychologicalSupportEntity updatedPsychologicalSupportEntity =
-            resourceMapper.partialPsychologicalSupportUpdate(
-                psychologicalSupportEntity, oldPsychologicalSupportEntity);
-        PsychologicalSupportEntity savedPsychologicalSupportEntity =
-            psychologicalSupportRepository.save(updatedPsychologicalSupportEntity);
-        return resourceMapper.toPsychologicalSupport(savedPsychologicalSupportEntity);
-      }
-      default -> throw new IllegalStateException("Unexpected value: " + resource);
+    @Override
+    public Resource update(Resource resource) {
+        switch (resource) {
+            case SocialSupport socialSupport -> {
+                SocialSupportEntity oldSocialSupportEntity = socialSupportRepository
+                        .findById(socialSupport.getId())
+                        .orElseThrow(() ->
+                                new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+                SocialSupportEntity socialSupportEntity = resourceMapper.toSocialSupportEntity(socialSupport);
+                SocialSupportEntity updatedSocialSupportEntity =
+                        resourceMapper.partialSocialSupportUpdate(socialSupportEntity, oldSocialSupportEntity);
+                SocialSupportEntity savedSocialSupportEntity = socialSupportRepository.save(updatedSocialSupportEntity);
+                return resourceMapper.toSocialSupport(savedSocialSupportEntity);
+            }
+            case FinancialSupport financialSupport -> {
+                FinancialSupportEntity oldFinancialSupportEntity = financialSupportRepository
+                        .findById(financialSupport.getId())
+                        .orElseThrow(() ->
+                                new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+                FinancialSupportEntity financialSupportEntity =
+                        resourceMapper.toFinancialSupportEntity(financialSupport);
+                FinancialSupportEntity updatedFinancialSupportEntity =
+                        resourceMapper.partialFinancialSupportUpdate(financialSupportEntity, oldFinancialSupportEntity);
+                FinancialSupportEntity savedFinancialSupportEntity =
+                        financialSupportRepository.save(updatedFinancialSupportEntity);
+                return resourceMapper.toFinancialSupport(savedFinancialSupportEntity);
+            }
+            case PsychologicalSupport psychologicalSupport -> {
+                PsychologicalSupportEntity oldPsychologicalSupportEntity = psychologicalSupportRepository
+                        .findById(psychologicalSupport.getId())
+                        .orElseThrow(() ->
+                                new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+                PsychologicalSupportEntity psychologicalSupportEntity =
+                        resourceMapper.toPsychologicalSupportEntity(psychologicalSupport);
+                PsychologicalSupportEntity updatedPsychologicalSupportEntity =
+                        resourceMapper.partialPsychologicalSupportUpdate(
+                                psychologicalSupportEntity, oldPsychologicalSupportEntity);
+                PsychologicalSupportEntity savedPsychologicalSupportEntity =
+                        psychologicalSupportRepository.save(updatedPsychologicalSupportEntity);
+                return resourceMapper.toPsychologicalSupport(savedPsychologicalSupportEntity);
+            }
+            default -> throw new IllegalStateException("Unexpected value: " + resource);
+        }
     }
-  }
 
-  @Override
-  public void deleteById(UUID resourceId, String type) {
-    switch (type) {
-      case SOCIAL_SUPPORT -> socialSupportRepository.deleteById(resourceId);
-      case FINANCIAL_SUPPORT -> financialSupportRepository.deleteById(resourceId);
-      case PSYCHOLOGICAL_SUPPORT -> psychologicalSupportRepository.deleteById(resourceId);
-      default -> throw new IllegalArgumentException("Unsupported resource type");
+    @Override
+    public void deleteById(UUID resourceId, String type) {
+        switch (type) {
+            case SOCIAL_SUPPORT -> socialSupportRepository.deleteById(resourceId);
+            case FINANCIAL_SUPPORT -> financialSupportRepository.deleteById(resourceId);
+            case PSYCHOLOGICAL_SUPPORT -> psychologicalSupportRepository.deleteById(resourceId);
+            default -> throw new IllegalArgumentException("Unsupported resource type");
+        }
     }
-  }
 
-  @Override
-  public void deleteAll() {
-    socialSupportRepository.deleteAll();
-    financialSupportRepository.deleteAll();
-    psychologicalSupportRepository.deleteAll();
-  }
+    @Override
+    public void deleteAll() {
+        socialSupportRepository.deleteAll();
+        financialSupportRepository.deleteAll();
+        psychologicalSupportRepository.deleteAll();
+    }
 
-  @Override
-  public Optional<Resource> getById(UUID id, String type) {
-    return switch (type) {
-      case SOCIAL_SUPPORT ->
-          socialSupportRepository.findById(id).map(resourceMapper::toSocialSupport);
-      case FINANCIAL_SUPPORT ->
-          financialSupportRepository.findById(id).map(resourceMapper::toFinancialSupport);
-      case PSYCHOLOGICAL_SUPPORT ->
-          psychologicalSupportRepository.findById(id).map(resourceMapper::toPsychologicalSupport);
-      default -> Optional.empty();
-    };
-  }
+    @Override
+    public Optional<Resource> getById(UUID id, String type) {
+        return switch (type) {
+            case SOCIAL_SUPPORT -> socialSupportRepository.findById(id).map(resourceMapper::toSocialSupport);
+            case FINANCIAL_SUPPORT -> financialSupportRepository.findById(id).map(resourceMapper::toFinancialSupport);
+            case PSYCHOLOGICAL_SUPPORT -> psychologicalSupportRepository
+                    .findById(id)
+                    .map(resourceMapper::toPsychologicalSupport);
+            default -> Optional.empty();
+        };
+    }
 
-  @Override
-  public List<Resource> getAllByType(String type) {
-    return switch (type) {
-      case SOCIAL_SUPPORT ->
-          new ArrayList<>(resourceMapper.toSocialSupports(socialSupportRepository.findAll()));
-      case FINANCIAL_SUPPORT ->
-          new ArrayList<>(resourceMapper.toFinancialSupports(financialSupportRepository.findAll()));
-      case PSYCHOLOGICAL_SUPPORT ->
-          new ArrayList<>(
-              resourceMapper.toPsychologicalSupports(psychologicalSupportRepository.findAll()));
-      default -> List.of();
-    };
-  }
+    @Override
+    public List<Resource> getAllByType(String type) {
+        return switch (type) {
+            case SOCIAL_SUPPORT -> new ArrayList<>(resourceMapper.toSocialSupports(socialSupportRepository.findAll()));
+            case FINANCIAL_SUPPORT -> new ArrayList<>(
+                    resourceMapper.toFinancialSupports(financialSupportRepository.findAll()));
+            case PSYCHOLOGICAL_SUPPORT -> new ArrayList<>(
+                    resourceMapper.toPsychologicalSupports(psychologicalSupportRepository.findAll()));
+            default -> List.of();
+        };
+    }
 
-  @Override
-  public Map<String, List<Resource>> getAllByTypeGrouped() {
-    Map<String, List<Resource>> groupedResources = new HashMap<>();
+    @Override
+    public Map<String, List<Resource>> getAllByTypeGrouped() {
+        Map<String, List<Resource>> groupedResources = new HashMap<>();
 
-    List<Resource> socialSupports =
-        new ArrayList<>(resourceMapper.toSocialSupports(socialSupportRepository.findAll()));
-    List<Resource> financialSupports =
-        new ArrayList<>(resourceMapper.toFinancialSupports(financialSupportRepository.findAll()));
-    List<Resource> psychologicalSupports =
-        new ArrayList<>(
-            resourceMapper.toPsychologicalSupports(psychologicalSupportRepository.findAll()));
+        List<Resource> socialSupports =
+                new ArrayList<>(resourceMapper.toSocialSupports(socialSupportRepository.findAll()));
+        List<Resource> financialSupports =
+                new ArrayList<>(resourceMapper.toFinancialSupports(financialSupportRepository.findAll()));
+        List<Resource> psychologicalSupports =
+                new ArrayList<>(resourceMapper.toPsychologicalSupports(psychologicalSupportRepository.findAll()));
 
-    groupedResources.put(SOCIAL_SUPPORT, socialSupports);
-    groupedResources.put(FINANCIAL_SUPPORT, financialSupports);
-    groupedResources.put(PSYCHOLOGICAL_SUPPORT, psychologicalSupports);
+        groupedResources.put(SOCIAL_SUPPORT, socialSupports);
+        groupedResources.put(FINANCIAL_SUPPORT, financialSupports);
+        groupedResources.put(PSYCHOLOGICAL_SUPPORT, psychologicalSupports);
 
-    return groupedResources;
-  }
+        return groupedResources;
+    }
 
-  @Override
-  public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
-    Specification<SocialSupportEntity> spec = ResourceSpecification.searchSocialSupport(search);
-    return socialSupportRepository.findAll(spec, pageable).map(resourceMapper::toSocialSupport);
-  }
+    @Override
+    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
+        Specification<SocialSupportEntity> spec = ResourceSpecification.searchSocialSupport(search);
+        return socialSupportRepository.findAll(spec, pageable).map(resourceMapper::toSocialSupport);
+    }
 
-  @Override
-  public Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable) {
-    Specification<FinancialSupportEntity> spec =
-        ResourceSpecification.searchFinancialSupport(search);
-    return financialSupportRepository
-        .findAll(spec, pageable)
-        .map(resourceMapper::toFinancialSupport);
-  }
+    @Override
+    public Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable) {
+        Specification<FinancialSupportEntity> spec = ResourceSpecification.searchFinancialSupport(search);
+        return financialSupportRepository.findAll(spec, pageable).map(resourceMapper::toFinancialSupport);
+    }
 
-  @Override
-  public Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(
-      String search, Pageable pageable) {
-    Specification<PsychologicalSupportEntity> spec =
-        ResourceSpecification.searchPsychologicalSupport(search);
-    return psychologicalSupportRepository
-        .findAll(spec, pageable)
-        .map(resourceMapper::toPsychologicalSupport);
-  }
+    @Override
+    public Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable) {
+        Specification<PsychologicalSupportEntity> spec = ResourceSpecification.searchPsychologicalSupport(search);
+        return psychologicalSupportRepository.findAll(spec, pageable).map(resourceMapper::toPsychologicalSupport);
+    }
 
-  @Override
-  public Map<String, List<Resource>> getAllByPartnerId(UUID partnerId) {
-    Map<String, List<Resource>> groupedResources = new HashMap<>();
+    @Override
+    public Map<String, List<Resource>> getAllByPartnerId(UUID partnerId) {
+        Map<String, List<Resource>> groupedResources = new HashMap<>();
 
-    List<Resource> socialSupports =
-        new ArrayList<>(
-            resourceMapper.toSocialSupports(socialSupportRepository.findAllByPartnerId(partnerId)));
-    List<Resource> financialSupports =
-        new ArrayList<>(
-            resourceMapper.toFinancialSupports(
-                financialSupportRepository.findAllByPartnerId(partnerId)));
-    List<Resource> psychologicalSupports =
-        new ArrayList<>(
-            resourceMapper.toPsychologicalSupports(
-                psychologicalSupportRepository.findAllByPartnerId(partnerId)));
+        List<Resource> socialSupports =
+                new ArrayList<>(resourceMapper.toSocialSupports(socialSupportRepository.findAllByPartnerId(partnerId)));
+        List<Resource> financialSupports = new ArrayList<>(
+                resourceMapper.toFinancialSupports(financialSupportRepository.findAllByPartnerId(partnerId)));
+        List<Resource> psychologicalSupports = new ArrayList<>(
+                resourceMapper.toPsychologicalSupports(psychologicalSupportRepository.findAllByPartnerId(partnerId)));
 
-    groupedResources.put(SOCIAL_SUPPORT, socialSupports);
-    groupedResources.put(FINANCIAL_SUPPORT, financialSupports);
-    groupedResources.put(PSYCHOLOGICAL_SUPPORT, psychologicalSupports);
+        groupedResources.put(SOCIAL_SUPPORT, socialSupports);
+        groupedResources.put(FINANCIAL_SUPPORT, financialSupports);
+        groupedResources.put(PSYCHOLOGICAL_SUPPORT, psychologicalSupports);
 
-    return groupedResources;
-  }
+        return groupedResources;
+    }
 }

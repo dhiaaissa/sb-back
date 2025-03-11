@@ -7,8 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface FinancialSupportRepository
-    extends JpaRepository<FinancialSupportEntity, UUID>,
-        JpaSpecificationExecutor<FinancialSupportEntity> {
+        extends JpaRepository<FinancialSupportEntity, UUID>, JpaSpecificationExecutor<FinancialSupportEntity> {
 
-  List<FinancialSupportEntity> findAllByPartnerId(UUID partnerId);
+    List<FinancialSupportEntity> findAllByPartnerId(UUID partnerId);
 }

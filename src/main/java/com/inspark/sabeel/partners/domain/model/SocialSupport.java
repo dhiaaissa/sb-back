@@ -14,11 +14,11 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 public class SocialSupport extends Resource {
-  private SocialSupportType type;
-  private String city;
-  private String address;
-  private String offeredServices;
-  private String organizer;
-  private String link;
-  private LocalDate date;
+    private SocialSupportType type;
+    private String city;
+    private String address;
+    private String offeredServices;
+    private String organizer;
+    private String link;
+    private LocalDate date;
 }

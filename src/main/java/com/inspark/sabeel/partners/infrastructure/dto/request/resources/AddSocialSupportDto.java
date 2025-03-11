@@ -10,22 +10,22 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public record AddSocialSupportDto(
-    @Nullable UUID id,
-    @NotBlank(message = "Name should not be blank")
-        @NotNull(message = "Name should not be null")
-        @Size(max = 100, message = "Name should not exceed 100 characters")
-        String name,
-    @NotBlank(message = "Description should not be blank")
-        @NotNull(message = "Description should not be null")
-        @Size(max = 255, message = "Description should not exceed 255 characters")
-        String description,
-    @NotNull(message = "Partner ID should not be null") UUID partnerId,
-    @NotBlank(message = "City should not be blank")
-        @Size(max = 100, message = "City should not exceed 100 characters")
-        String city,
-    @NotNull(message = "Type should not be null") SocialSupportType type,
-    @Nullable String offeredServices,
-    @Nullable String address,
-    @Nullable String organizer,
-    @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link,
-    @NotNull(message = "Date should not be null") LocalDate date) {}
+        @Nullable UUID id,
+        @NotBlank(message = "Name should not be blank")
+                @NotNull(message = "Name should not be null")
+                @Size(max = 100, message = "Name should not exceed 100 characters")
+                String name,
+        @NotBlank(message = "Description should not be blank")
+                @NotNull(message = "Description should not be null")
+                @Size(max = 255, message = "Description should not exceed 255 characters")
+                String description,
+        @NotNull(message = "Partner ID should not be null") UUID partnerId,
+        @NotBlank(message = "City should not be blank")
+                @Size(max = 100, message = "City should not exceed 100 characters")
+                String city,
+        @NotNull(message = "Type should not be null") SocialSupportType type,
+        @Nullable String offeredServices,
+        @Nullable String address,
+        @Nullable String organizer,
+        @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link,
+        @NotNull(message = "Date should not be null") LocalDate date) {}
