@@ -8,29 +8,32 @@ import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.shared.DoIgnore;
 import org.mapstruct.*;
 
-@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE, componentModel = MappingConstants.ComponentModel.SPRING)
+@Mapper(
+    unmappedTargetPolicy = ReportingPolicy.IGNORE,
+    componentModel = MappingConstants.ComponentModel.SPRING)
 public interface JobOfferMapper {
 
-    JobOfferEntity mapToJobOfferEntity(
-            JobOffer jobOffer, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+  JobOfferEntity mapToJobOfferEntity(
+      JobOffer jobOffer, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-    JobOffer mapToJobOffer(
-            JobOfferEntity jobOfferEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+  JobOffer mapToJobOffer(
+      JobOfferEntity jobOfferEntity,
+      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-    @DoIgnore
-    default JobOfferEntity toEntity(JobOffer jobOffer) {
-        return mapToJobOfferEntity(jobOffer, new CycleAvoidingMappingContext());
-    }
+  @DoIgnore
+  default JobOfferEntity toEntity(JobOffer jobOffer) {
+    return mapToJobOfferEntity(jobOffer, new CycleAvoidingMappingContext());
+  }
 
-    @DoIgnore
-    default JobOffer toModel(JobOfferEntity jobOfferEntity) {
-        return mapToJobOffer(jobOfferEntity, new CycleAvoidingMappingContext());
-    }
+  @DoIgnore
+  default JobOffer toModel(JobOfferEntity jobOfferEntity) {
+    return mapToJobOffer(jobOfferEntity, new CycleAvoidingMappingContext());
+  }
 
-    JobOffer toModelFromJobOfferDto(AddJobOfferDto jobOfferDto);
+  JobOffer toModelFromJobOfferDto(AddJobOfferDto jobOfferDto);
 
-    JobOfferDto toDto(JobOffer jobOffer);
+  JobOfferDto toDto(JobOffer jobOffer);
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    JobOfferEntity partialUpdate(JobOffer jobOffer, @MappingTarget JobOfferEntity jobOfferEntity);
+  @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+  JobOfferEntity partialUpdate(JobOffer jobOffer, @MappingTarget JobOfferEntity jobOfferEntity);
 }
