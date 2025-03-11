@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public interface UserAnswerUseCases {
 
-    void saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId);
+    List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId);
 
     List<UserAnswer> findAnswersByUserId(UUID id);
 }

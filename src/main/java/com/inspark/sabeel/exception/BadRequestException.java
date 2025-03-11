@@ -79,7 +79,17 @@ public class BadRequestException extends ApplicationException {
         CODE_ALREADY_LINKED(
                 "error.server.bad-request.code-already-linked.title",
                 "error.server.bad-request.code-already-linked.msg",
-                "Code is already linked to a user");
+                "Code is already linked to a user"),
+        INVALID_SURVEY(
+                "error.server.bad-request.invalid-survey.title",
+                "error.server.bad-request.invalid-survey.msg",
+                "Invalid survey"),
+        NO_ANSWERS(
+                "error.server.bad-request.no-answers.title", "error.server.bad-request.no-answers.msg", "No answers"),
+        NO_QUESTIONS(
+                "error.server.bad-request.no-questions.title",
+                "error.server.bad-request.no-questions.msg",
+                "No questions");
 
         private final String messageKey;
         private final String titleKey;

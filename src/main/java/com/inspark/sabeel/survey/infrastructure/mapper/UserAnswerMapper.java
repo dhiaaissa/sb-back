@@ -5,9 +5,11 @@ import com.inspark.sabeel.survey.domain.model.Option;
 import com.inspark.sabeel.survey.domain.model.Question;
 import com.inspark.sabeel.survey.domain.model.UserAnswer;
 import com.inspark.sabeel.survey.infrastructure.dto.response.AnswerResponseDto;
+import com.inspark.sabeel.survey.infrastructure.dto.response.UserResponseDto;
 import com.inspark.sabeel.survey.infrastructure.entities.OptionsEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.QuestionEntity;
 import com.inspark.sabeel.survey.infrastructure.entities.UserAnswerEntity;
+import com.inspark.sabeel.users.domain.model.User;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
 
@@ -31,4 +33,11 @@ public abstract class UserAnswerMapper {
     }
 
     public abstract AnswerResponseDto toAnswerResponseDto(UserAnswer userAnswer);
+
+    public abstract UserResponseDto toUserAnswerResponseDto(UserAnswer userAnswer);
+
+    public UserResponseDto toUserResponseDto(User user) {
+        return new UserResponseDto(
+                user.getId(), user.getEmail(), user.getFullName(), user.getFirstName(), user.getLastName());
+    }
 }
