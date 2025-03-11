@@ -12,6 +12,7 @@ import com.inspark.sabeel.survey.domain.port.output.SurveyRepositoryPort;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -52,8 +53,11 @@ public class SurveyService implements SurveyUseCases {
     }
 
     @Override
-    public List<Survey> getSurveysByCategory(String category) {
-        return surveyRepositoryPort.findSurveysByCategory(category);
+    public List<Survey> getSurveysByCategory(SurveyCategory category) {
+      if (!EnumSet.allOf(SurveyCategory.class).contains(category)) {
+        throw new BadRequestException(BadRequestException.BadRequestExceptionType.INVALID_CATEGORY);
+      }
+      return surveyRepositoryPort.findSurveysByCategory(category);
     }
 
     public List<Survey> getAllSurveys() {
@@ -102,8 +106,8 @@ public class SurveyService implements SurveyUseCases {
             maxPossibleScore += maxScoresPerQuestion.get(questionId);
         }
 
-        double normalizedScore = ((double) totalScore / maxPossibleScore) * 100;
-        String stateDescription = determineState(normalizedScore);
+     double normalizedScore = Math.round(((double) totalScore / maxPossibleScore) * 10000) / 100.0;
+     String stateDescription = determineState(normalizedScore);
 
         return new PsychologicalState(normalizedScore, stateDescription, totalScore, maxPossibleScore, user);
     }
