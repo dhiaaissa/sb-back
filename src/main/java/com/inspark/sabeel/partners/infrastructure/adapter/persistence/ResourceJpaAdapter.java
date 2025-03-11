@@ -140,6 +140,13 @@ public class ResourceJpaAdapter implements Resources {
   }
 
   @Override
+  public void deleteAll() {
+    socialSupportRepository.deleteAll();
+    financialSupportRepository.deleteAll();
+    psychologicalSupportRepository.deleteAll();
+  }
+
+  @Override
   public Optional<Resource> getById(UUID id, String type) {
     return switch (type) {
       case SOCIAL_SUPPORT ->

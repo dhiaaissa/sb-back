@@ -38,6 +38,12 @@ public interface ResourceUseCases {
   void deleteById(UUID resourceId, String type);
 
   /**
+   * Deletes all resources managed by the implementing system. This operation removes all stored
+   * resources without applying any filters or conditions.
+   */
+  void deleteAll();
+
+  /**
    * Retrieves a resource by its ID and type.
    *
    * @param id the ID of the resource to retrieve

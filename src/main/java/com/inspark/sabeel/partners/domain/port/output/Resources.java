@@ -18,6 +18,8 @@ public interface Resources {
 
   void deleteById(UUID resourceId, String type);
 
+  void deleteAll();
+
   Optional<Resource> getById(UUID id, String type);
 
   List<Resource> getAllByType(String type);

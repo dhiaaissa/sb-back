@@ -40,6 +40,11 @@ public class ResourceService implements ResourceUseCases {
   }
 
   @Override
+  public void deleteAll() {
+    resources.deleteAll();
+  }
+
+  @Override
   public Resource getById(UUID id, String type) {
     return resources
         .getById(id, type)

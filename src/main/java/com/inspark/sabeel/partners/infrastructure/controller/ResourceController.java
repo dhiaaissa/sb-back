@@ -17,6 +17,7 @@ import com.inspark.sabeel.shared.pagination.PageMapper;
 import com.inspark.sabeel.shared.pagination.PaginationUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -42,9 +43,23 @@ public class ResourceController {
       summary = "Create a new social support resource",
       description = "Create a new social support resource by submitting social support data.")
   public ResponseEntity<SocialSupportResponseDto> createSocialSupport(
-      @RequestBody AddSocialSupportDto addSocialSupportDto) {
+      @Valid @RequestBody AddSocialSupportDto addSocialSupportDto) {
     SocialSupport socialSupport = resourceMapper.toSocialSupportFromAdd(addSocialSupportDto);
     Resource resource = resourceUseCases.create(socialSupport);
+    if (resource instanceof SocialSupport savedSocialSupport) {
+      return ResponseEntity.ok(resourceMapper.toSocialSupportDto(savedSocialSupport));
+    }
+    return ResponseEntity.badRequest().build();
+  }
+
+  @PatchMapping("/social-support")
+  @Operation(
+      summary = "Update a social support resource",
+      description = "Update a social support resource by submitting social support data.")
+  public ResponseEntity<SocialSupportResponseDto> updateSocialSupport(
+      @Valid @RequestBody AddSocialSupportDto addSocialSupportDto) {
+    SocialSupport socialSupport = resourceMapper.toSocialSupportFromAdd(addSocialSupportDto);
+    Resource resource = resourceUseCases.update(socialSupport);
     if (resource instanceof SocialSupport savedSocialSupport) {
       return ResponseEntity.ok(resourceMapper.toSocialSupportDto(savedSocialSupport));
     }
@@ -56,10 +71,25 @@ public class ResourceController {
       summary = "Create a new financial support resource",
       description = "Create a new financial support resource by submitting financial support data.")
   public ResponseEntity<FinancialSupportResponseDto> createFinancialSupport(
-      @RequestBody AddFinancialSupportDto addFinancialSupportDto) {
+      @Valid @RequestBody AddFinancialSupportDto addFinancialSupportDto) {
     FinancialSupport financialSupport =
         resourceMapper.toFinancialSupportFromAdd(addFinancialSupportDto);
     Resource resource = resourceUseCases.create(financialSupport);
+    if (resource instanceof FinancialSupport savedFinancialSupport) {
+      return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto(savedFinancialSupport));
+    }
+    return ResponseEntity.badRequest().build();
+  }
+
+  @PatchMapping("/financial-support")
+  @Operation(
+      summary = "Update a financial support resource",
+      description = "Update a financial support resource by submitting financial support data.")
+  public ResponseEntity<FinancialSupportResponseDto> updateFinancialSupport(
+      @Valid @RequestBody AddFinancialSupportDto addFinancialSupportDto) {
+    FinancialSupport financialSupport =
+        resourceMapper.toFinancialSupportFromAdd(addFinancialSupportDto);
+    Resource resource = resourceUseCases.update(financialSupport);
     if (resource instanceof FinancialSupport savedFinancialSupport) {
       return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto(savedFinancialSupport));
     }
@@ -72,10 +102,27 @@ public class ResourceController {
       description =
           "Create a new psychological support resource by submitting psychological support data.")
   public ResponseEntity<PsychologicalSupportResponseDto> createPsychologicalSupport(
-      @RequestBody AddPsychologicalSupportDto addPsychologicalSupportDto) {
+      @Valid @RequestBody AddPsychologicalSupportDto addPsychologicalSupportDto) {
     PsychologicalSupport psychologicalSupport =
         resourceMapper.toPsychologicalSupportFromAdd(addPsychologicalSupportDto);
     Resource resource = resourceUseCases.create(psychologicalSupport);
+    if (resource instanceof PsychologicalSupport savedPsychologicalSupport) {
+      return ResponseEntity.ok(
+          resourceMapper.toPsychologicalSupportResponseDto(savedPsychologicalSupport));
+    }
+    return ResponseEntity.badRequest().build();
+  }
+
+  @PatchMapping("/psychological-support")
+  @Operation(
+      summary = "Update a psychological support resource",
+      description =
+          "Update a psychological support resource by submitting psychological support data.")
+  public ResponseEntity<PsychologicalSupportResponseDto> updatePsychologicalSupport(
+      @Valid @RequestBody AddPsychologicalSupportDto addPsychologicalSupportDto) {
+    PsychologicalSupport psychologicalSupport =
+        resourceMapper.toPsychologicalSupportFromAdd(addPsychologicalSupportDto);
+    Resource resource = resourceUseCases.update(psychologicalSupport);
     if (resource instanceof PsychologicalSupport savedPsychologicalSupport) {
       return ResponseEntity.ok(
           resourceMapper.toPsychologicalSupportResponseDto(savedPsychologicalSupport));
@@ -97,6 +144,13 @@ public class ResourceController {
       description = "Delete a resource by its unique identifier.")
   public ResponseEntity<Void> deleteById(@PathVariable UUID id, @RequestBody String type) {
     resourceUseCases.deleteById(id, type);
+    return ResponseEntity.noContent().build();
+  }
+
+  @DeleteMapping("/all")
+  @Operation(summary = "Delete all resources", description = "Delete all resources.")
+  public ResponseEntity<Void> deleteAll() {
+    resourceUseCases.deleteAll();
     return ResponseEntity.noContent().build();
   }
 
