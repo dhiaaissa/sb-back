@@ -7,5 +7,6 @@ public enum DiplomaType {
     BTS,
     BACHELOR,
     MASTER,
+    ENGINEERING,
     PHD
 }
