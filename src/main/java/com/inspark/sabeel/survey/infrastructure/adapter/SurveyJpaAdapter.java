@@ -21,62 +21,57 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional
 public class SurveyJpaAdapter implements SurveyRepositoryPort {
-  private final SurveyRepository surveyRepository;
-  private final QuestionRepository questionRepository;
-  private final SurveyMapper surveyMapper;
+    private final SurveyRepository surveyRepository;
+    private final QuestionRepository questionRepository;
+    private final SurveyMapper surveyMapper;
 
-  @Override
-  public Survey saveSurvey(Survey survey) {
-    SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
+    @Override
+    public Survey saveSurvey(Survey survey) {
+        SurveyEntity surveyEntity = surveyMapper.toSurveyEntity(survey);
 
-    if (survey.getQuestions() != null) {
-      surveyEntity.setQuestions(
-          survey.getQuestions().stream()
-              .map(
-                  question -> {
-                    QuestionEntity questionEntity = surveyMapper.toQuestionEntity(question);
-                    questionEntity.setSurvey(surveyEntity);
-                    if (question.getOptions() != null) {
-                      questionEntity.setOptions(
-                          question.getOptions().stream()
-                              .map(
-                                  answerOption -> {
-                                    OptionsEntity optionsEntity =
-                                        surveyMapper.toAnswerOptionEntity(answerOption);
-                                    optionsEntity.setQuestion(questionEntity);
-                                    return optionsEntity;
-                                  })
-                              .collect(Collectors.toList()));
-                    }
-                    return questionEntity;
-                  })
-              .collect(Collectors.toList()));
+        if (survey.getQuestions() != null) {
+            surveyEntity.setQuestions(survey.getQuestions().stream()
+                    .map(question -> {
+                        QuestionEntity questionEntity = surveyMapper.toQuestionEntity(question);
+                        questionEntity.setSurvey(surveyEntity);
+                        if (question.getOptions() != null) {
+                            questionEntity.setOptions(question.getOptions().stream()
+                                    .map(answerOption -> {
+                                        OptionsEntity optionsEntity = surveyMapper.toAnswerOptionEntity(answerOption);
+                                        optionsEntity.setQuestion(questionEntity);
+                                        return optionsEntity;
+                                    })
+                                    .collect(Collectors.toList()));
+                        }
+                        return questionEntity;
+                    })
+                    .collect(Collectors.toList()));
+        }
+
+        SurveyEntity savedSurveyEntity = surveyRepository.save(surveyEntity);
+        Survey mappedSurvey = surveyMapper.toSurvey(savedSurveyEntity);
+        return mappedSurvey;
     }
 
-    SurveyEntity savedSurveyEntity = surveyRepository.save(surveyEntity);
-    Survey mappedSurvey = surveyMapper.toSurvey(savedSurveyEntity);
-    return mappedSurvey;
-  }
+    @Override
+    public Optional<Survey> findSurveyById(UUID id) {
+        return surveyRepository.findById(id).map(surveyMapper::toSurvey);
+    }
 
-  @Override
-  public Optional<Survey> findSurveyById(UUID id) {
-    return surveyRepository.findById(id).map(surveyMapper::toSurvey);
-  }
+    @Override
+    public void deleteSurveyById(UUID id) {
+        surveyRepository.deleteById(id);
+    }
 
-  @Override
-  public void deleteSurveyById(UUID id) {
-    surveyRepository.deleteById(id);
-  }
+    @Override
+    public List<Survey> findSurveysByCategory(SurveyCategory category) {
+        List<SurveyEntity> surveyEntities = surveyRepository.findByCategory(category);
+        return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
+    }
 
-  @Override
-  public List<Survey> findSurveysByCategory(SurveyCategory category) {
-    List<SurveyEntity> surveyEntities = surveyRepository.findByCategory(category);
-    return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
-  }
-
-  @Override
-  public List<Survey> findAllSurveys() {
-    List<SurveyEntity> surveyEntities = surveyRepository.findAll();
-    return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
-  }
+    @Override
+    public List<Survey> findAllSurveys() {
+        List<SurveyEntity> surveyEntities = surveyRepository.findAll();
+        return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
+    }
 }

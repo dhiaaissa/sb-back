@@ -16,7 +16,7 @@ public interface JobOffers {
 
     List<JobOffer> findAll();
 
-    Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, int limit);
+    Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, Pageable pageable);
 
     Page<JobOffer> findAllPaginated(String search, Pageable pageable);
 

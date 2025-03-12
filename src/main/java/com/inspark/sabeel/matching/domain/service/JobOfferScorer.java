@@ -14,8 +14,7 @@ public class JobOfferScorer {
     private static final int WORK_EXPERIENCE_WEIGHT = 20;
     private static final int TARGET_AUDIENCE_WEIGHT = 20;
 
-    public static ScoringResult calculateScore(
-            JobOffer jobOffer, User user, WorkExperience workExperience, double distanceBetweenUserAndJobOfferInkM) {
+    public static ScoringResult calculateScore(JobOffer jobOffer, User user, WorkExperience workExperience) {
         int score = 0;
         List<String> matchingCriteria = new ArrayList<>();
         List<String> missingUserData = new ArrayList<>();

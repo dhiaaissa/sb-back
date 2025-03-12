@@ -22,7 +22,7 @@ public interface TrainingRepository
                     + "JOIN FETCH to.location loc "
                     + "WHERE earth_distance("
                     + "ll_to_earth(:userLatitude, :userLongitude), "
-                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters ORDER BY to.createdAt DESC")
+                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters")
     Page<TrainingEntity> findNearbyTrainings(
             @Param("userLatitude") Double userLatitude,
             @Param("userLongitude") Double userLongitude,

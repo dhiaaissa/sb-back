@@ -43,8 +43,10 @@ public class KcSyncService {
                     .username(request.username())
                     .locale(DEFAULT_LOCALE)
                     .phoneNumber(request.phoneNumber())
-                    .profilePicture(request.profilePicture())
                     .build();
+            if (request.profilePicture() != null) {
+                newUser.setProfilePicture(request.profilePicture());
+            }
             userRepository.save(newUser);
 
             if (request.pincode() != null) {

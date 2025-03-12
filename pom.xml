@@ -40,6 +40,7 @@
         <keycloak-client.version>26.0.4</keycloak-client.version>
         <google-zxing.version>3.5.3</google-zxing.version>
         <spotless.version>7.0.2</spotless.version>
+        <google-maps-services.version>2.2.0</google-maps-services.version>
     </properties>
     <dependencies>
         <dependency>
@@ -119,6 +120,12 @@
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.maps</groupId>
+            <artifactId>google-maps-services</artifactId>
+            <version>${google-maps-services.version}</version>
         </dependency>
 
         <dependency>

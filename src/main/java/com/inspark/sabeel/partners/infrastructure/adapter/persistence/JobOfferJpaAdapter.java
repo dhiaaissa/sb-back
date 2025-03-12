@@ -12,7 +12,6 @@ import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -56,8 +55,7 @@ public class JobOfferJpaAdapter implements JobOffers {
     }
 
     @Override
-    public Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, int limit) {
-        Pageable pageable = PageRequest.of(0, limit);
+    public Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, Pageable pageable) {
         return jobOfferRepository
                 .findNearbyJobOffers(latitude, longitude, distance, pageable)
                 .map(jobOfferMapper::toModel);

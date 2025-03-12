@@ -7,9 +7,6 @@ import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.DisabledException;
-import org.springframework.security.authentication.LockedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -69,39 +66,20 @@ public class GlobalExceptionHandler {
                 new ExceptionResponse(ex.getTitleKey(), ex.getMessageKey(), ex), HttpStatus.NOT_FOUND);
     }
 
+    // Exception handler for  AutoCompleteException
+    @ExceptionHandler(AutoCompleteException.class)
+    public ResponseEntity<Object> handleNotFoundException(AutoCompleteException ex) {
+        log.error("Auto complete error: {}", ex.getMessage(), ex);
+        return buildResponseEntity(
+                new ExceptionResponse(ex.getTitleKey(), ex.getMessageKey(), ex), HttpStatus.NOT_FOUND);
+    }
+
     @ExceptionHandler(MissingServletRequestPartException.class)
     public ResponseEntity<Map<String, String>> handleMissingServletRequestPartException(
             MissingServletRequestPartException ex) {
         Map<String, String> errorResponse = new HashMap<>();
         errorResponse.put("error", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorResponse);
-    }
-
-    // Exception handler for DisabledUserException
-    @ExceptionHandler(DisabledException.class)
-    public ResponseEntity<Object> handleDisabledUserException(DisabledException ex) {
-        log.error("User disabled: {}", ex.getMessage(), ex);
-        return buildResponseEntity(
-                new ExceptionResponse("error.server.user.disabled", "error.server.user.disabled.msg", ex),
-                HttpStatus.FORBIDDEN);
-    }
-
-    // Exception handler for BadCredentialsException
-    @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<Object> handleBadCredentialsException(BadCredentialsException ex) {
-        log.error("Bad credentials: {}", ex.getMessage(), ex);
-        return buildResponseEntity(
-                new ExceptionResponse("error.server.bad-credentials", "error.server.bad-credentials.msg", ex),
-                HttpStatus.FORBIDDEN);
-    }
-
-    // Exception handler for LockedException
-    @ExceptionHandler(LockedException.class)
-    public ResponseEntity<Object> handleLockedException(LockedException ex) {
-        log.error("User locked: {}", ex.getMessage(), ex);
-        return buildResponseEntity(
-                new ExceptionResponse("error.server.user.locked", "error.server.user.locked.msg", ex),
-                HttpStatus.FORBIDDEN);
     }
 
     // Exception handler for ConflictException

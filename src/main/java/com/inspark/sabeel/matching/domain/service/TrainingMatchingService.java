@@ -14,7 +14,6 @@ import com.inspark.sabeel.users.domain.port.output.Users;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -22,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -40,7 +40,7 @@ public class TrainingMatchingService {
      */
     public Page<MatchedTraining> matchTrainings(
             UUID userId,
-            int limit,
+            Pageable pageable,
             Double currentLatitude,
             Double currentLongitude,
             Boolean matchWithCurrentLocation,
@@ -49,12 +49,16 @@ public class TrainingMatchingService {
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
         if (user.getLocation() == null && !matchWithCurrentLocation) {
-            log.error("Cannot match job offers without a location");
-            return new PageImpl<>(Collections.emptyList());
+            Page<Training> page = trainings.findAllPaginated("", pageable);
+
+            List<MatchedTraining> matchedTrainings = page.stream()
+                    .map(jobOffer -> createMatchedTraining(jobOffer, user))
+                    .toList();
+            return new PageImpl<>(matchedTrainings, page.getPageable(), page.getTotalElements());
         }
 
         Page<Training> page = findTrainings(
-                user, limit, currentLatitude, currentLongitude, matchWithCurrentLocation, searchDistanceInKm * 1000);
+                user, pageable, currentLatitude, currentLongitude, matchWithCurrentLocation, searchDistanceInKm * 1000);
 
         List<MatchedTraining> matchedTrainings = page.stream()
                 .map(training -> createMatchedTraining(training, user))
@@ -66,21 +70,33 @@ public class TrainingMatchingService {
 
     private Page<Training> findTrainings(
             User user,
-            int limit,
+            Pageable pageable,
             Double currentLatitude,
             Double currentLongitude,
             Boolean matchWithCurrentLocation,
             int searchDistanceInKm) {
 
         if (matchWithCurrentLocation) {
-            return trainings.findNearbyTrainings(currentLatitude, currentLongitude, searchDistanceInKm, limit);
+            return trainings.findNearbyTrainings(currentLatitude, currentLongitude, searchDistanceInKm, pageable);
         } else {
             return trainings.findNearbyTrainings(
-                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), searchDistanceInKm, limit);
+                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), searchDistanceInKm, pageable);
         }
     }
 
     private MatchedTraining createMatchedTraining(Training training, User user) {
+        if (user.getLocation() == null) {
+            return new MatchedTraining(
+                    training,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    DistanceCategory.UNKNOWN,
+                    Duration.between(training.getCreatedAt(), Instant.now()).toDays());
+        }
+
         double distanceInMeters = calculateDistanceInMeters(user, training);
         DistanceCategory distanceCategory = categorizeDistance(distanceInMeters);
         BigDecimal roundedDistanceInMeters = roundDistance(distanceInMeters);

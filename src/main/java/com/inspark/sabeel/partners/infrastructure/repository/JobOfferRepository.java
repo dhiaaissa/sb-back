@@ -22,7 +22,7 @@ public interface JobOfferRepository
                     + "JOIN FETCH jo.location loc "
                     + "WHERE earth_distance("
                     + "ll_to_earth(:userLatitude, :userLongitude), "
-                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters ORDER BY jo.createdAt DESC")
+                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters")
     Page<JobOfferEntity> findNearbyJobOffers(
             @Param("userLatitude") Double userLatitude,
             @Param("userLongitude") Double userLongitude,
