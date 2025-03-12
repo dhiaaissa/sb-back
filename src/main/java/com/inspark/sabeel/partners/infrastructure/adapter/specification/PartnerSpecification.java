@@ -4,7 +4,10 @@ import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import org.springframework.data.jpa.domain.Specification;
 
 public class PartnerSpecification {
+
     private static final String LOCATION = "location";
+
+    private PartnerSpecification() {}
 
     public static Specification<PartnerEntity> search(String search) {
         return (root, query, criteriaBuilder) -> {

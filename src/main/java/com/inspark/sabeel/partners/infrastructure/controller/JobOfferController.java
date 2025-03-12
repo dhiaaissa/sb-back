@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.controller;
 
+import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.input.JobOfferUseCases;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddJobOfferDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.JobOfferDto;
@@ -104,7 +105,7 @@ public class JobOfferController {
         return new ResponseEntity<>(jobOfferMapper.toDto(jobOfferUseCases.findById(id)), HttpStatus.OK);
     }
 
-    @PostMapping
+    @PostMapping("/{partnerId}")
     @Operation(summary = "Create job offer", description = "Creates a new job offer.")
     @ApiResponses(
             value = {
@@ -118,10 +119,11 @@ public class JobOfferController {
                 @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<JobOfferDto> create(@RequestBody AddJobOfferDto addJobOfferDto) {
+    public ResponseEntity<JobOfferDto> create(
+            @RequestBody AddJobOfferDto addJobOfferDto, @PathVariable UUID partnerId) {
+        JobOffer jobOffer = jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto);
         return new ResponseEntity<>(
-                jobOfferMapper.toDto(jobOfferUseCases.create(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
-                HttpStatus.CREATED);
+                jobOfferMapper.toDto(jobOfferUseCases.create(jobOffer, partnerId)), HttpStatus.CREATED);
     }
 
     @PutMapping
@@ -140,9 +142,9 @@ public class JobOfferController {
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
     public ResponseEntity<JobOfferDto> update(@RequestBody AddJobOfferDto addJobOfferDto) {
-        return new ResponseEntity<>(
-                jobOfferMapper.toDto(jobOfferUseCases.update(jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto))),
-                HttpStatus.OK);
+        JobOffer jobOffer = jobOfferMapper.toModelFromJobOfferDto(addJobOfferDto);
+        JobOffer savedJobOffer = jobOfferUseCases.update(jobOffer);
+        return new ResponseEntity<>(jobOfferMapper.toDto(savedJobOffer), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")

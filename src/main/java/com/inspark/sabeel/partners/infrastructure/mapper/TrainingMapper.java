@@ -32,5 +32,5 @@ public interface TrainingMapper {
     TrainingDto toDto(Training opportunity);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    TrainingEntity partialUpdate(Training training, @MappingTarget TrainingEntity trainingEntity);
+    TrainingEntity partialUpdate(TrainingEntity training, @MappingTarget TrainingEntity trainingEntity);
 }

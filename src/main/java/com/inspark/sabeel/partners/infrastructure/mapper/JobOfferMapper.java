@@ -32,5 +32,5 @@ public interface JobOfferMapper {
     JobOfferDto toDto(JobOffer jobOffer);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    JobOfferEntity partialUpdate(JobOffer jobOffer, @MappingTarget JobOfferEntity jobOfferEntity);
+    JobOfferEntity partialUpdate(JobOfferEntity jobOffer, @MappingTarget JobOfferEntity jobOfferEntity);
 }

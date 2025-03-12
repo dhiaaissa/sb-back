@@ -15,7 +15,7 @@ public interface JobOfferUseCases {
      * @param jobOffer the JobOffer to create
      * @return the created JobOffer
      */
-    JobOffer create(JobOffer jobOffer);
+    JobOffer create(JobOffer jobOffer, UUID partnerId);
 
     /**
      * Updates an existing JobOffer.

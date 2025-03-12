@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.JobOfferSpecification;
@@ -33,8 +34,13 @@ public class JobOfferJpaAdapter implements JobOffers {
 
     @Override
     public JobOffer update(JobOffer jobOffer) {
-        JobOfferEntity jobOfferEntity = jobOfferRepository.save(jobOfferMapper.toEntity(jobOffer));
-        return jobOfferMapper.toModel(jobOfferEntity);
+        JobOfferEntity oldJobOfferEntity = jobOfferRepository
+                .findById(jobOffer.getId())
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.JOB_OFFER_NOT_FOUND));
+        JobOfferEntity newJobOfferEntity = jobOfferMapper.toEntity(jobOffer);
+        JobOfferEntity updatedJobOfferEntity =
+                jobOfferRepository.save(jobOfferMapper.partialUpdate(newJobOfferEntity, oldJobOfferEntity));
+        return jobOfferMapper.toModel(updatedJobOfferEntity);
     }
 
     @Override

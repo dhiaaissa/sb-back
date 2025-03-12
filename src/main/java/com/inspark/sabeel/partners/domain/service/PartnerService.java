@@ -8,15 +8,15 @@ import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.Partner;
 import com.inspark.sabeel.partners.domain.port.input.PartnerUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
+import com.inspark.sabeel.shared.annotation.DomainService;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-@Service
+@DomainService
 @RequiredArgsConstructor
 public class PartnerService implements PartnerUseCases {
 
@@ -28,15 +28,20 @@ public class PartnerService implements PartnerUseCases {
     public Partner save(Partner partner, MultipartFile logo) {
         Blob savedProfilePicture = cloudStorage.uploadFile(logo);
         partner.setLogo(savedProfilePicture.url());
-        AuthUser partnerUser = new AuthUser();
-        partnerUser.setEmail(partner.getContactEmail());
-        partnerUser.setUsername(partner.getContactEmail());
-        partnerUser.setLastName(partner.getName());
-        partnerUser.setFirstName(partner.getName());
-        partnerUser.setPhoneNumber(partner.getContactPhone());
-        partnerUser.setProfilePicture(savedProfilePicture.url());
-        AuthUser savedUser = identityProviderService.createPartner(partnerUser);
-        partner.setId(UUID.fromString(savedUser.getId()));
+        if (Boolean.TRUE.equals(partner.getIsUser())) {
+            AuthUser partnerUser = new AuthUser();
+            partnerUser.setEmail(partner.getContactEmail());
+            partnerUser.setUsername(partner.getContactEmail());
+            partnerUser.setLastName(partner.getName());
+            partnerUser.setFirstName(partner.getName());
+            partnerUser.setPhoneNumber(partner.getContactPhone());
+            partnerUser.setProfilePicture(savedProfilePicture.url());
+            AuthUser savedUser = identityProviderService.createPartner(partnerUser);
+            partner.setId(UUID.fromString(savedUser.getId()));
+        } else {
+            partner.setId(UUID.randomUUID());
+        }
+
         return partners.save(partner);
     }
 

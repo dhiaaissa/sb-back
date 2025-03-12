@@ -2,8 +2,10 @@ package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.enums.OpportunityType;
+import com.inspark.sabeel.partners.domain.model.Partner;
 import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.domain.port.input.TrainingUseCases;
+import com.inspark.sabeel.partners.domain.port.output.Partners;
 import com.inspark.sabeel.partners.domain.port.output.Trainings;
 import com.inspark.sabeel.shared.annotation.DomainService;
 import java.util.List;
@@ -17,9 +19,14 @@ import org.springframework.data.domain.Pageable;
 public class TrainingService implements TrainingUseCases {
 
     private final Trainings trainings;
+    private final Partners partners;
 
     @Override
-    public Training create(Training training) {
+    public Training create(Training training, UUID partnerId) {
+        Partner partner = this.partners
+                .findById(partnerId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+        training.setPartner(partner);
         training.setType(OpportunityType.TRAINING);
         return this.trainings.create(training);
     }
