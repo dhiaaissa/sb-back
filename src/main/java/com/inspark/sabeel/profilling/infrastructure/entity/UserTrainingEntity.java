@@ -28,6 +28,9 @@ public class UserTrainingEntity extends AbstractAuditingEntity {
     @Column(name = "training_name")
     private String trainingName;
 
+    @Column(name = "obtained_training_level")
+    private String obtainedTrainingLevel;
+
     @Column(name = "has_desired_training")
     private Boolean hasDesiredTraining;
 
