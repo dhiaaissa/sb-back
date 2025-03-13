@@ -13,6 +13,7 @@ public record PartnerForOpportunityDto(
         String contactOccupation,
         String contactPhone,
         String contactEmail,
+        String field,
         PartnerCategory category,
         PartnerType type,
         String logo) {}

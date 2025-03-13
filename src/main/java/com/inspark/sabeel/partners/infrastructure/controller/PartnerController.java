@@ -4,6 +4,7 @@ import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import com.inspark.sabeel.partners.domain.port.input.PartnerUseCases;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddPartnerDto;
 import com.inspark.sabeel.partners.infrastructure.dto.request.UpdatePartnerDto;
@@ -190,6 +191,12 @@ public class PartnerController {
     public ResponseEntity<List<PartnerResponseDto>> findAll() {
         List<Partner> partners = partnerUseCases.findAll();
         return ResponseEntity.ok(partnerMapper.toDtos(partners));
+    }
+
+    @GetMapping("/all/summary")
+    public ResponseEntity<List<PartnerProjection>> findAllProjectedBy() {
+        List<PartnerProjection> partners = partnerUseCases.findAllProjectedBy();
+        return ResponseEntity.ok(partners);
     }
 
     @PutMapping(path = "/{id}/logo", consumes = MULTIPART_FORM_DATA_VALUE)

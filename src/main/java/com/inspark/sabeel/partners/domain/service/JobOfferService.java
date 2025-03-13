@@ -48,8 +48,8 @@ public class JobOfferService implements JobOfferUseCases {
     }
 
     @Override
-    public Page<JobOffer> findAllPaginated(String search, Pageable pageable) {
-        return this.joboffers.findAllPaginated(search, pageable);
+    public Page<JobOffer> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+        return this.joboffers.findAllPaginated(search, pageable, partnerId);
     }
 
     @Override

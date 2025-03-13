@@ -77,12 +77,15 @@ public class JobOfferController {
                     String sort,
             @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
                     @RequestParam(defaultValue = "ASC")
-                    String sortDirection) {
+                    String sortDirection,
+            @Parameter(description = "Partner ID to filter job offers by") @RequestParam(required = false)
+                    UUID partnerId) {
 
         Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
-        Page<JobOfferDto> jobOffers =
-                this.jobOfferUseCases.findAllPaginated(search, pageable).map(jobOfferMapper::toDto);
+        Page<JobOfferDto> jobOffers = this.jobOfferUseCases
+                .findAllPaginated(search, pageable, partnerId)
+                .map(jobOfferMapper::toDto);
         return ResponseEntity.ok(PageMapper.toCustomPage(jobOffers));
     }
 

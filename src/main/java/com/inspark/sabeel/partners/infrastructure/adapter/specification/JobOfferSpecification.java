@@ -1,18 +1,31 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.specification;
 
 import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
+import jakarta.persistence.criteria.Predicate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.data.jpa.domain.Specification;
 
 public class JobOfferSpecification {
 
     private JobOfferSpecification() {}
 
-    public static Specification<JobOfferEntity> search(String search) {
+    public static Specification<JobOfferEntity> search(String search, UUID partnerId) {
         return (root, query, criteriaBuilder) -> {
             String likePattern = "%" + search.toLowerCase() + "%";
-            return criteriaBuilder.or(
+
+            List<Predicate> predicates = new ArrayList<>();
+
+            predicates.add(criteriaBuilder.or(
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern));
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern)));
+
+            if (partnerId != null) {
+                predicates.add(criteriaBuilder.equal(root.get("partner").get("id"), partnerId));
+            }
+
+            return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
         };
     }
 }

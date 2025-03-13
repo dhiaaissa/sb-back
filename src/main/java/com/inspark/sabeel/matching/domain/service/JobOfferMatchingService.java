@@ -51,7 +51,7 @@ public class JobOfferMatchingService {
         WorkExperience workExperience = workExperiences.getByUserId(userId);
 
         if (user.getLocation() == null && !matchWithCurrentLocation) {
-            Page<JobOffer> page = jobOffers.findAllPaginated("", pageable);
+            Page<JobOffer> page = jobOffers.findAllPaginated("", pageable, null);
 
             List<MatchedJobOffer> matchedJobOffers = page.stream()
                     .map(jobOffer -> createMatchedJobOffer(jobOffer, user, workExperience))

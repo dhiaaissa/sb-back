@@ -47,7 +47,7 @@ public interface TrainingUseCases {
      * @param pageable the pagination information
      * @return a paginated list of Trainings
      */
-    Page<Training> findAllPaginated(String search, Pageable pageable);
+    Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
     /**
      * Deletes a Training by its ID.

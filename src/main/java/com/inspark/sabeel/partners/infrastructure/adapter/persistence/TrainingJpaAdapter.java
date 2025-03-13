@@ -62,8 +62,8 @@ public class TrainingJpaAdapter implements Trainings {
     }
 
     @Override
-    public Page<Training> findAllPaginated(String search, Pageable pageable) {
-        Specification<TrainingEntity> spec = TrainingSpecification.search(search);
+    public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+        Specification<TrainingEntity> spec = TrainingSpecification.search(search, partnerId);
         return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
     }
 

@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.info.License;
 import io.swagger.v3.oas.annotations.security.*;
+import io.swagger.v3.oas.annotations.servers.Server;
 
 @OpenAPIDefinition(
         info =
@@ -30,7 +31,7 @@ import io.swagger.v3.oas.annotations.security.*;
                                         @ExtensionProperty(name = "altText", value = "Project Logo")
                                     })
                         }),
-        //    servers = {@Server(description = "Env ", url = "${application.backend.url}")},
+        servers = {@Server(description = "Env ", url = "${application.backend.url}")},
         security = {@SecurityRequirement(name = "keycloak")})
 @SecurityScheme(
         name = "keycloak",

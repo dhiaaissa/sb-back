@@ -2,6 +2,7 @@ package com.inspark.sabeel.partners.domain.port.input;
 
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
@@ -67,6 +68,8 @@ public interface PartnerUseCases {
      * @return a list of all Partner entities
      */
     List<Partner> findAll();
+
+    List<PartnerProjection> findAllProjectedBy();
 
     /**
      * Updates the logo of a Partner entity.

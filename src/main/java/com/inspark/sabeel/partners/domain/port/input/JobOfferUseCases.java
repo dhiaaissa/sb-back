@@ -47,7 +47,7 @@ public interface JobOfferUseCases {
      * @param pageable the pagination information
      * @return a paginated list of JobOffers
      */
-    Page<JobOffer> findAllPaginated(String search, Pageable pageable);
+    Page<JobOffer> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
     /**
      * Deletes a JobOffer by its ID.

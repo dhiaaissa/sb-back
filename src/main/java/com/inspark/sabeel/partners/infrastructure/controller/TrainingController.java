@@ -76,12 +76,15 @@ public class TrainingController {
                     String sort,
             @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
                     @RequestParam(defaultValue = "ASC")
-                    String sortDirection) {
+                    String sortDirection,
+            @Parameter(description = "Partner ID to filter job offers by") @RequestParam(required = false)
+                    UUID partnerId) {
 
         Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
-        Page<TrainingDto> trainings =
-                this.trainingUseCases.findAllPaginated(search, pageable).map(trainingMapper::toDto);
+        Page<TrainingDto> trainings = this.trainingUseCases
+                .findAllPaginated(search, pageable, partnerId)
+                .map(trainingMapper::toDto);
         return ResponseEntity.ok(PageMapper.toCustomPage(trainings));
     }
 

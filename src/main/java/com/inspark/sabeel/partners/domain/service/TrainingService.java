@@ -49,8 +49,8 @@ public class TrainingService implements TrainingUseCases {
     }
 
     @Override
-    public Page<Training> findAllPaginated(String search, Pageable pageable) {
-        return this.trainings.findAllPaginated(search, pageable);
+    public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+        return this.trainings.findAllPaginated(search, pageable, partnerId);
     }
 
     @Override

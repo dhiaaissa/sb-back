@@ -49,7 +49,7 @@ public class TrainingMatchingService {
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
         if (user.getLocation() == null && !matchWithCurrentLocation) {
-            Page<Training> page = trainings.findAllPaginated("", pageable);
+            Page<Training> page = trainings.findAllPaginated("", pageable, null);
 
             List<MatchedTraining> matchedTrainings = page.stream()
                     .map(jobOffer -> createMatchedTraining(jobOffer, user))

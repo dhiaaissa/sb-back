@@ -18,7 +18,7 @@ public interface JobOffers {
 
     Page<JobOffer> findNearbyJobOffers(double latitude, double longitude, double distance, Pageable pageable);
 
-    Page<JobOffer> findAllPaginated(String search, Pageable pageable);
+    Page<JobOffer> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
     void deleteById(UUID id);
 }

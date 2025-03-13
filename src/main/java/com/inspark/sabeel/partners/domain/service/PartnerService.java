@@ -6,6 +6,7 @@ import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import com.inspark.sabeel.partners.domain.port.input.PartnerUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
 import com.inspark.sabeel.shared.annotation.DomainService;
@@ -97,6 +98,11 @@ public class PartnerService implements PartnerUseCases {
     @Override
     public List<Partner> findAll() {
         return partners.findAll();
+    }
+
+    @Override
+    public List<PartnerProjection> findAllProjectedBy() {
+        return partners.findAllProjectedBy();
     }
 
     @Override

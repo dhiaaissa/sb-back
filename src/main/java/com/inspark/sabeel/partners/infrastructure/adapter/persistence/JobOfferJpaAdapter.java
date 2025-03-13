@@ -62,8 +62,8 @@ public class JobOfferJpaAdapter implements JobOffers {
     }
 
     @Override
-    public Page<JobOffer> findAllPaginated(String search, Pageable pageable) {
-        Specification<JobOfferEntity> spec = JobOfferSpecification.search(search);
+    public Page<JobOffer> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+        Specification<JobOfferEntity> spec = JobOfferSpecification.search(search, partnerId);
         return jobOfferRepository.findAll(spec, pageable).map(jobOfferMapper::toModel);
     }
 

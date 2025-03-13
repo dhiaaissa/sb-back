@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.domain.port.output;
 
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,6 +20,8 @@ public interface Partners {
     Optional<Partner> findById(UUID id);
 
     List<Partner> findAll();
+
+    List<PartnerProjection> findAllProjectedBy();
 
     Page<Partner> findAllPaginated(String search, Pageable pageable);
 }

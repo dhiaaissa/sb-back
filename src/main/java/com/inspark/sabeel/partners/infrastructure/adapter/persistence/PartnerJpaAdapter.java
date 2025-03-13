@@ -1,14 +1,17 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.PartnerSpecification;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.projection.IPartnerProjection;
 import com.inspark.sabeel.partners.infrastructure.mapper.PartnerMapper;
 import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -65,6 +68,12 @@ public class PartnerJpaAdapter implements Partners {
     @Override
     public List<Partner> findAll() {
         return partnerMapper.toModels(partnerRepository.findAll());
+    }
+
+    @Override
+    public List<PartnerProjection> findAllProjectedBy() {
+        List<IPartnerProjection> projections = partnerRepository.findAllProjectedBy();
+        return projections.stream().map(partnerMapper::toProjection).collect(Collectors.toList());
     }
 
     @Override

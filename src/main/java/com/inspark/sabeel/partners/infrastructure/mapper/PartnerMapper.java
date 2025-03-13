@@ -2,10 +2,12 @@ package com.inspark.sabeel.partners.infrastructure.mapper;
 
 import com.inspark.sabeel.auth.infra.dto.request.PartnerRequestDto;
 import com.inspark.sabeel.partners.domain.model.Partner;
+import com.inspark.sabeel.partners.domain.model.PartnerProjection;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddPartnerDto;
 import com.inspark.sabeel.partners.infrastructure.dto.request.UpdatePartnerDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerResponseDto;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.projection.IPartnerProjection;
 import java.util.List;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
@@ -31,6 +33,8 @@ public interface PartnerMapper {
     List<PartnerResponseDto> toDtos(List<Partner> partners);
 
     List<Partner> toModelsFromAdd(List<AddPartnerDto> partnerDtos);
+
+    PartnerProjection toProjection(IPartnerProjection partnerProjection);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     PartnerEntity partialUpdate(PartnerEntity partner, @MappingTarget PartnerEntity partnerEntity);
