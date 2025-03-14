@@ -47,11 +47,6 @@ public class PartnerService implements PartnerUseCases {
     }
 
     @Override
-    public List<Partner> saveAll(List<Partner> partners) {
-        return this.partners.saveAll(partners);
-    }
-
-    @Override
     public Partner update(Partner partner, MultipartFile logo) {
         AuthUser partnerUser = new AuthUser();
         partnerUser.setId(partner.getId().toString());

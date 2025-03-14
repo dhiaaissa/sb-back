@@ -64,26 +64,6 @@ public class PartnerController {
         return ResponseEntity.ok(partnerMapper.toDto(savedPartner));
     }
 
-    @PostMapping("/batch")
-    @Operation(summary = "Create multiple partners", description = "Creates multiple partners in a batch.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Partners created successfully",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = PartnerResponseDto.class))),
-                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<List<PartnerResponseDto>> saveAll(@RequestBody @Valid List<AddPartnerDto> partnerDtos) {
-        List<Partner> partners = partnerMapper.toModelsFromAdd(partnerDtos);
-        List<Partner> savedPartners = partnerUseCases.saveAll(partners);
-        return ResponseEntity.ok(partnerMapper.toDtos(savedPartners));
-    }
-
     @PutMapping(path = "", consumes = MULTIPART_FORM_DATA_VALUE)
     @Operation(summary = "Update an existing partner", description = "Updates an existing partner's details and logo.")
     @ApiResponses(

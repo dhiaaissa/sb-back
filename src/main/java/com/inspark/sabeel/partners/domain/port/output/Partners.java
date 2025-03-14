@@ -11,8 +11,6 @@ import org.springframework.data.domain.Pageable;
 public interface Partners {
     Partner save(Partner partner);
 
-    List<Partner> saveAll(List<Partner> partners);
-
     Partner update(Partner partner, UUID id);
 
     void deleteById(UUID id);

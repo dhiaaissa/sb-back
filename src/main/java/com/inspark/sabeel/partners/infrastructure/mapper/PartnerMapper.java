@@ -36,10 +36,6 @@ public interface PartnerMapper {
 
     PartnerResponseDto toDto(Partner partner);
 
-    List<PartnerEntity> toEntities(List<Partner> partners);
-
-    List<Partner> toModels(List<PartnerEntity> partnerEntities);
-
     List<PartnerResponseDto> toDtos(List<Partner> partners);
 
     List<Partner> toModelsFromAdd(List<AddPartnerDto> partnerDtos);

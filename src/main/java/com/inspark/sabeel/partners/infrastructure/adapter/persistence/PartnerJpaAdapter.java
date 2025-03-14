@@ -11,7 +11,6 @@ import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,13 +31,6 @@ public class PartnerJpaAdapter implements Partners {
         PartnerEntity partnerEntity = partnerMapper.toEntity(partner);
         PartnerEntity savedPartnerEntity = partnerRepository.save(partnerEntity);
         return partnerMapper.toModel(savedPartnerEntity);
-    }
-
-    @Override
-    public List<Partner> saveAll(List<Partner> partners) {
-        List<PartnerEntity> partnerEntities = partnerMapper.toEntities(partners);
-        List<PartnerEntity> savedPartnerEntities = partnerRepository.saveAll(partnerEntities);
-        return partnerMapper.toModels(savedPartnerEntities);
     }
 
     @Override
@@ -67,13 +59,14 @@ public class PartnerJpaAdapter implements Partners {
 
     @Override
     public List<Partner> findAll() {
-        return partnerMapper.toModels(partnerRepository.findAll());
+        List<PartnerEntity> partners = partnerRepository.findAll();
+        return partners.stream().map(partnerMapper::toModel).toList();
     }
 
     @Override
     public List<PartnerProjection> findAllProjectedBy() {
         List<IPartnerProjection> projections = partnerRepository.findAllProjectedBy();
-        return projections.stream().map(partnerMapper::toProjection).collect(Collectors.toList());
+        return projections.stream().map(partnerMapper::toProjection).toList();
     }
 
     @Override
