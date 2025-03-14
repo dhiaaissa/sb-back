@@ -82,12 +82,13 @@ public class DirectoryController {
                     String sort,
             @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
                     @RequestParam(defaultValue = "ASC")
-                    String sortDirection) {
+                    String sortDirection,
+            @Parameter(description = "Directory type") @RequestParam(required = false) DirectoryType type) {
 
         Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
         Page<DirectoryDto> directories =
-                this.directoryUseCases.findAll(pageable, search).map(directoryMapper::toDto);
+                this.directoryUseCases.findAll(pageable, search, type).map(directoryMapper::toDto);
         return ResponseEntity.ok(PageMapper.toCustomPage(directories));
     }
 

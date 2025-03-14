@@ -1,5 +1,6 @@
 package com.inspark.sabeel.directory.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.directory.domain.enums.DirectoryType;
 import com.inspark.sabeel.directory.domain.model.Directory;
 import com.inspark.sabeel.directory.domain.port.output.Directories;
 import com.inspark.sabeel.directory.infrastructure.adapter.specification.DirectorySpecification;
@@ -71,8 +72,8 @@ public class DirectoryJpaAdapter implements Directories {
     }
 
     @Override
-    public Page<Directory> findAll(Pageable pageable, String search) {
-        Specification<DirectoryEntity> spec = DirectorySpecification.search(search);
+    public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
+        Specification<DirectoryEntity> spec = DirectorySpecification.search(search, type);
         return directoryRepository.findAll(spec, pageable).map(mapper::toModel);
     }
 }
