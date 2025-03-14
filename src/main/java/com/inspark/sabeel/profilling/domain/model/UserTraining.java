@@ -18,6 +18,7 @@ public class UserTraining extends AbstractAuditingModel {
 
     private Boolean hasTraining;
     private String trainingName;
+    private String obtainedTrainingLevel;
     private Boolean hasDesiredTraining;
     private String desiredTrainingName;
 }

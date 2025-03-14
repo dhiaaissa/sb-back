@@ -5,7 +5,6 @@ import com.inspark.sabeel.partners.domain.model.*;
 import com.inspark.sabeel.partners.domain.port.output.Resources;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.ResourceSpecification;
 import com.inspark.sabeel.partners.infrastructure.entity.FinancialSupportEntity;
-import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.PsychologicalSupportEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.SocialSupportEntity;
 import com.inspark.sabeel.partners.infrastructure.mapper.ResourceMapper;
@@ -36,20 +35,21 @@ public class ResourceJpaAdapter implements Resources {
 
     @Override
     public Resource create(Resource resource) {
-        PartnerEntity partnerEntity = partnerRepository
-                .findById(resource.getPartner().getId())
-                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+        //        PartnerEntity partnerEntity = partnerRepository
+        //                .findById(resource.getPartner().getId())
+        //                .orElseThrow(() -> new
+        // NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
         switch (resource) {
             case SocialSupport socialSupport -> {
                 SocialSupportEntity socialSupportEntity = resourceMapper.toSocialSupportEntity(socialSupport);
-                socialSupportEntity.setPartner(partnerEntity);
+                //                socialSupportEntity.setPartner(partnerEntity);
                 SocialSupportEntity savedSocialSupportEntity = socialSupportRepository.save(socialSupportEntity);
                 return resourceMapper.toSocialSupport(savedSocialSupportEntity);
             }
             case FinancialSupport financialSupport -> {
                 FinancialSupportEntity financialSupportEntity =
                         resourceMapper.toFinancialSupportEntity(financialSupport);
-                financialSupportEntity.setPartner(partnerEntity);
+                //                financialSupportEntity.setPartner(partnerEntity);
                 FinancialSupportEntity savedFinancialSupportEntity =
                         financialSupportRepository.save(financialSupportEntity);
                 return resourceMapper.toFinancialSupport(savedFinancialSupportEntity);
@@ -57,7 +57,7 @@ public class ResourceJpaAdapter implements Resources {
             case PsychologicalSupport psychologicalSupport -> {
                 PsychologicalSupportEntity psychologicalSupportEntity =
                         resourceMapper.toPsychologicalSupportEntity(psychologicalSupport);
-                psychologicalSupportEntity.setPartner(partnerEntity);
+                //                psychologicalSupportEntity.setPartner(partnerEntity);
                 PsychologicalSupportEntity savedPsychologicalSupportEntity =
                         psychologicalSupportRepository.save(psychologicalSupportEntity);
                 return resourceMapper.toPsychologicalSupport(savedPsychologicalSupportEntity);

@@ -1,5 +1,7 @@
 package com.inspark.sabeel.users.domain.service;
 
+import com.inspark.sabeel.auth.domain.model.AuthUser;
+import com.inspark.sabeel.auth.domain.service.IdentityProviderService;
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.ForbiddenException;
@@ -22,6 +24,7 @@ public class UserService implements UserUseCases {
 
     private final Users users;
     private final CloudStorage cloudStorage;
+    private final IdentityProviderService identityProviderService;
 
     @Override
     public User findById(UUID id) {
@@ -34,7 +37,14 @@ public class UserService implements UserUseCases {
         if (!id.equals(updateProfileRequest.id())) {
             throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
         }
-        return users.updateProfile(updateProfileRequest);
+        var updatedUser = users.updateProfile(updateProfileRequest);
+        AuthUser authUser = new AuthUser();
+        authUser.setId(id.toString());
+        authUser.setFirstName(updateProfileRequest.firstName());
+        authUser.setLastName(updateProfileRequest.lastName());
+        authUser.setPhoneNumber(updateProfileRequest.phoneNumber());
+        identityProviderService.update(authUser);
+        return updatedUser;
     }
 
     @Override
@@ -48,6 +58,10 @@ public class UserService implements UserUseCases {
             if (oldProfilePicture != null) {
                 cloudStorage.deleteFile(oldProfilePicture);
             }
+            AuthUser authUser = new AuthUser();
+            authUser.setId(id.toString());
+            authUser.setProfilePicture(uploadFile.url());
+            identityProviderService.update(authUser);
             return uploadFile;
         } catch (Exception e) {
             cloudStorage.deleteFile(uploadFile.url());
@@ -62,6 +76,10 @@ public class UserService implements UserUseCases {
             cloudStorage.deleteFile(user.getProfilePicture());
             user.setProfilePicture(null);
             users.update(user);
+            AuthUser authUser = new AuthUser();
+            authUser.setId(id.toString());
+            authUser.setProfilePicture(null);
+            identityProviderService.update(authUser);
             return true;
 
         } catch (Exception e) {

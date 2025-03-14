@@ -2,7 +2,6 @@ package com.inspark.sabeel.mocks;
 
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.enums.resources.FinancialSupportType;
-import com.inspark.sabeel.partners.domain.enums.resources.PsychologicalSupportType;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.infrastructure.entity.FinancialSupportEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
@@ -74,11 +73,12 @@ public class MockResourcesController {
             socialSupportRepository.save(SocialSupportEntity.builder()
                     .city(cities.get(random.nextInt(cities.size())))
                     .type(SocialSupportType.FACILITY)
-                    .offeredServices(faker.lorem().words(3).toString())
+                    .address(faker.address().fullAddress())
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .date(today)
-                    .organizer(faker.naruto().character())
+                    .offeredServices(faker.lorem().words(3).toString())
+                    .organizer(faker.leagueOfLegends().champion())
                     .link(faker.internet().url())
                     .partner(partner)
                     .build());
@@ -100,6 +100,7 @@ public class MockResourcesController {
                     .name(faker.company().name())
                     .description(faker.lorem().sentence())
                     .partner(partner)
+                    .link(faker.internet().url())
                     .build());
         }
     }
@@ -109,27 +110,12 @@ public class MockResourcesController {
         PartnerEntity partner = partnerRepository
                 .findByName("Sabeel")
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 100; i++) {
             psychologicalSupportRepository.save(PsychologicalSupportEntity.builder()
-                    .type(PsychologicalSupportType.DIRECTORY)
                     .city(cities.get(random.nextInt(cities.size())))
-                    .offeredServices(faker.lorem().words(3).toString())
                     .target(faker.lorem().word())
-                    .accessMode(faker.lorem().word())
                     .partner(partner)
-                    .description(faker.lorem().sentence())
-                    .name(faker.company().name())
-                    .build());
-        }
-
-        for (int i = 0; i < 50; i++) {
-            psychologicalSupportRepository.save(PsychologicalSupportEntity.builder()
-                    .type(PsychologicalSupportType.MONITORING_SUPPORT_THERAPY_CREDITS)
-                    .city(cities.get(random.nextInt(cities.size())))
-                    .trackingType(faker.lorem().word())
-                    .duration(faker.lorem().word())
-                    .responsible(faker.name().fullName())
-                    .partner(partner)
+                    .responsible(faker.englandfootball().team())
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .build());

@@ -16,9 +16,8 @@ import lombok.experimental.SuperBuilder;
 public class SocialSupport extends Resource {
     private SocialSupportType type;
     private String city;
-    private String address;
     private String offeredServices;
     private String organizer;
-    private String link;
+    private String address;
     private LocalDate date;
 }

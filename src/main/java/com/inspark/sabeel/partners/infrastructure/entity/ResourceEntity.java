@@ -26,6 +26,9 @@ public class ResourceEntity extends AbstractAuditingEntity {
     @Column(name = "description", nullable = false)
     private String description;
 
+    @Column(name = "link")
+    private String link;
+
     @ManyToOne
     private PartnerEntity partner;
 }

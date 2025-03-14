@@ -45,7 +45,7 @@ public class ResourceController {
     public ResponseEntity<SocialSupportResponseDto> createSocialSupport(
             @Valid @RequestBody AddSocialSupportDto addSocialSupportDto) {
         SocialSupport socialSupport = resourceMapper.toSocialSupportFromAdd(addSocialSupportDto);
-        Resource resource = resourceUseCases.create(socialSupport);
+        Resource resource = resourceUseCases.create(socialSupport, addSocialSupportDto.partnerId());
         if (resource instanceof SocialSupport savedSocialSupport) {
             return ResponseEntity.ok(resourceMapper.toSocialSupportDto(savedSocialSupport));
         }
@@ -59,7 +59,7 @@ public class ResourceController {
     public ResponseEntity<SocialSupportResponseDto> updateSocialSupport(
             @Valid @RequestBody AddSocialSupportDto addSocialSupportDto) {
         SocialSupport socialSupport = resourceMapper.toSocialSupportFromAdd(addSocialSupportDto);
-        Resource resource = resourceUseCases.update(socialSupport);
+        Resource resource = resourceUseCases.update(socialSupport, addSocialSupportDto.partnerId());
         if (resource instanceof SocialSupport savedSocialSupport) {
             return ResponseEntity.ok(resourceMapper.toSocialSupportDto(savedSocialSupport));
         }
@@ -73,7 +73,7 @@ public class ResourceController {
     public ResponseEntity<FinancialSupportResponseDto> createFinancialSupport(
             @Valid @RequestBody AddFinancialSupportDto addFinancialSupportDto) {
         FinancialSupport financialSupport = resourceMapper.toFinancialSupportFromAdd(addFinancialSupportDto);
-        Resource resource = resourceUseCases.create(financialSupport);
+        Resource resource = resourceUseCases.create(financialSupport, addFinancialSupportDto.partnerId());
         if (resource instanceof FinancialSupport savedFinancialSupport) {
             return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto(savedFinancialSupport));
         }
@@ -87,7 +87,7 @@ public class ResourceController {
     public ResponseEntity<FinancialSupportResponseDto> updateFinancialSupport(
             @Valid @RequestBody AddFinancialSupportDto addFinancialSupportDto) {
         FinancialSupport financialSupport = resourceMapper.toFinancialSupportFromAdd(addFinancialSupportDto);
-        Resource resource = resourceUseCases.update(financialSupport);
+        Resource resource = resourceUseCases.update(financialSupport, addFinancialSupportDto.partnerId());
         if (resource instanceof FinancialSupport savedFinancialSupport) {
             return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto(savedFinancialSupport));
         }
@@ -102,7 +102,7 @@ public class ResourceController {
             @Valid @RequestBody AddPsychologicalSupportDto addPsychologicalSupportDto) {
         PsychologicalSupport psychologicalSupport =
                 resourceMapper.toPsychologicalSupportFromAdd(addPsychologicalSupportDto);
-        Resource resource = resourceUseCases.create(psychologicalSupport);
+        Resource resource = resourceUseCases.create(psychologicalSupport, addPsychologicalSupportDto.partnerId());
         if (resource instanceof PsychologicalSupport savedPsychologicalSupport) {
             return ResponseEntity.ok(resourceMapper.toPsychologicalSupportResponseDto(savedPsychologicalSupport));
         }
@@ -117,7 +117,7 @@ public class ResourceController {
             @Valid @RequestBody AddPsychologicalSupportDto addPsychologicalSupportDto) {
         PsychologicalSupport psychologicalSupport =
                 resourceMapper.toPsychologicalSupportFromAdd(addPsychologicalSupportDto);
-        Resource resource = resourceUseCases.update(psychologicalSupport);
+        Resource resource = resourceUseCases.update(psychologicalSupport, addPsychologicalSupportDto.partnerId());
         if (resource instanceof PsychologicalSupport savedPsychologicalSupport) {
             return ResponseEntity.ok(resourceMapper.toPsychologicalSupportResponseDto(savedPsychologicalSupport));
         }
