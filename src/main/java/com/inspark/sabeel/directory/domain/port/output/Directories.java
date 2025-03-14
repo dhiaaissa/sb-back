@@ -1,5 +1,6 @@
 package com.inspark.sabeel.directory.domain.port.output;
 
+import com.inspark.sabeel.directory.domain.enums.DirectoryType;
 import com.inspark.sabeel.directory.domain.model.Directory;
 import java.util.List;
 import java.util.Optional;
@@ -20,5 +21,5 @@ public interface Directories {
 
     List<Directory> batchCreate(List<Directory> directories);
 
-    Page<Directory> findAll(Pageable pageable, String search);
+    Page<Directory> findAll(Pageable pageable, String search, DirectoryType type);
 }

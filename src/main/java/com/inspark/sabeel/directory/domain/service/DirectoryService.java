@@ -1,5 +1,6 @@
 package com.inspark.sabeel.directory.domain.service;
 
+import com.inspark.sabeel.directory.domain.enums.DirectoryType;
 import com.inspark.sabeel.directory.domain.model.Directory;
 import com.inspark.sabeel.directory.domain.port.input.DirectoryUseCases;
 import com.inspark.sabeel.directory.domain.port.output.Directories;
@@ -46,8 +47,8 @@ public class DirectoryService implements DirectoryUseCases {
     }
 
     @Override
-    public Page<Directory> findAll(Pageable pageable, String search) {
-        return directories.findAll(pageable, search);
+    public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
+        return directories.findAll(pageable, search, type);
     }
 
     @Override
