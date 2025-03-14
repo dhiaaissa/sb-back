@@ -8,17 +8,27 @@ import com.inspark.sabeel.partners.infrastructure.dto.request.UpdatePartnerDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerResponseDto;
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.projection.IPartnerProjection;
+import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
+import com.inspark.sabeel.shared.DoIgnore;
 import java.util.List;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface PartnerMapper {
-    PartnerEntity toEntity(Partner partner);
 
-    Partner toModel(PartnerEntity partnerEntity);
+    PartnerEntity mapToEntity(Partner partner, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
+    Partner mapToModel(PartnerEntity partnerEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
+    @DoIgnore
+    default PartnerEntity toEntity(Partner partner) {
+        return mapToEntity(partner, new CycleAvoidingMappingContext());
+    }
+
+    @DoIgnore
+    default Partner toModel(PartnerEntity partnerEntity) {
+        return mapToModel(partnerEntity, new CycleAvoidingMappingContext());
+    }
 
     Partner toModelFromAdd(AddPartnerDto partnerDto);
 

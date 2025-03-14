@@ -23,6 +23,8 @@ public class UserService implements UserUseCases {
     private final Users users;
     private final CloudStorage cloudStorage;
 
+    //  private final IdentityProviderService identityProviderService;
+
     @Override
     public User findById(UUID id) {
         return users.findById(id)
@@ -34,7 +36,13 @@ public class UserService implements UserUseCases {
         if (!id.equals(updateProfileRequest.id())) {
             throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
         }
-        return users.updateProfile(updateProfileRequest);
+        var updatedUser = users.updateProfile(updateProfileRequest);
+        //    AuthUser authUser = new AuthUser();
+        //    authUser.setFirstName(updateProfileRequest.firstName());
+        //    authUser.setLastName(updateProfileRequest.lastName());
+        //    authUser.setPhoneNumber(updateProfileRequest.phoneNumber());
+        //    identityProviderService.update(authUser);
+        return updatedUser;
     }
 
     @Override

@@ -17,5 +17,4 @@ public class FinancialSupport extends Resource {
     private FinancialSupportType type;
     private LocalDate startDate;
     private LocalDate endDate;
-    private String link;
 }

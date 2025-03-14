@@ -19,7 +19,7 @@ public interface ResourceUseCases {
      * @param resource the resource to create
      * @return the created resource
      */
-    Resource create(Resource resource);
+    Resource create(Resource resource, UUID partnerId);
 
     /**
      * Updates an existing resource.
@@ -27,7 +27,7 @@ public interface ResourceUseCases {
      * @param resource the resource to update
      * @return the updated resource
      */
-    Resource update(Resource resource);
+    Resource update(Resource resource, UUID partnerId);
 
     /**
      * Deletes a resource by its ID and type.

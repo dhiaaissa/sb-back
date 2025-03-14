@@ -1,10 +1,7 @@
 package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.partners.domain.model.FinancialSupport;
-import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
-import com.inspark.sabeel.partners.domain.model.Resource;
-import com.inspark.sabeel.partners.domain.model.SocialSupport;
+import com.inspark.sabeel.partners.domain.model.*;
 import com.inspark.sabeel.partners.domain.port.input.ResourceUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
 import com.inspark.sabeel.partners.domain.port.output.Resources;
@@ -24,12 +21,15 @@ public class ResourceService implements ResourceUseCases {
     private final Partners partners;
 
     @Override
-    public Resource create(Resource resource) {
+    public Resource create(Resource resource, UUID partnerId) {
+        Partner partner = partners.findById(partnerId)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+        resource.setPartner(partner);
         return resources.create(resource);
     }
 
     @Override
-    public Resource update(Resource resource) {
+    public Resource update(Resource resource, UUID partnerId) {
         return resources.update(resource);
     }
 

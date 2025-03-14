@@ -33,9 +33,6 @@ public class SocialSupportEntity extends ResourceEntity {
     @Column(name = "organizer")
     private String organizer;
 
-    @Column(name = "link")
-    private String link;
-
     @Column(name = "date")
     private LocalDate date;
 }

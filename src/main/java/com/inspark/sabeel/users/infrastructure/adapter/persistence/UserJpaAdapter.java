@@ -67,6 +67,7 @@ public class UserJpaAdapter implements Users {
         try {
             UserEntity userEntity = userMapper.toUserEntity(user);
             var savedUser = userRepository.save(userEntity);
+
             return userMapper.toUser(savedUser);
         } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
             throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
