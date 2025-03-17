@@ -39,11 +39,8 @@ public class ResourceSpecification {
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("name")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("city")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("offeredServices")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("target")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("accessMode")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("trackingType")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("duration")), likePattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("responsible")), likePattern));
         };
     }

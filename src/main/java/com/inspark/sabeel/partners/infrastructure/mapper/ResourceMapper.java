@@ -19,6 +19,7 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface ResourceMapper {
+
     // Mapping Social Support
     SocialSupportEntity mapToSocialSupportEntity(
             SocialSupport socialSupport, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
