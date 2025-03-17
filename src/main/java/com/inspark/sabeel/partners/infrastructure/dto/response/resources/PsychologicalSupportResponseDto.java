@@ -7,11 +7,9 @@ public record PsychologicalSupportResponseDto(
         UUID id,
         String name,
         String description,
+        String link,
         String city,
-        String offeredServices,
         String target,
-        String accessMode,
-        String trackingType,
-        String duration,
+        String address,
         String responsible,
         PartnerForOpportunityDto partner) {}
