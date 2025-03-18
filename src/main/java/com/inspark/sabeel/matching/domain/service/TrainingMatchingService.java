@@ -6,6 +6,7 @@ import static com.inspark.sabeel.matching.domain.utils.GeoUtils.roundTravelTime;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.matching.domain.enums.DistanceCategory;
 import com.inspark.sabeel.matching.domain.model.MatchedTraining;
+import com.inspark.sabeel.matching.domain.port.input.TrainingMatchingUseCases;
 import com.inspark.sabeel.matching.domain.utils.GeoUtils;
 import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.domain.port.output.Trainings;
@@ -27,7 +28,7 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class TrainingMatchingService {
+public class TrainingMatchingService implements TrainingMatchingUseCases {
 
     private final Trainings trainings;
     private final Users users;
@@ -38,6 +39,7 @@ public class TrainingMatchingService {
      * @param userId User ID
      * @return A sorted list of recommended items
      */
+    @Override
     public Page<MatchedTraining> matchTrainings(
             UUID userId,
             Pageable pageable,
@@ -74,13 +76,13 @@ public class TrainingMatchingService {
             Double currentLatitude,
             Double currentLongitude,
             Boolean matchWithCurrentLocation,
-            int searchDistanceInKm) {
+            int distance) {
 
         if (matchWithCurrentLocation) {
-            return trainings.findNearbyTrainings(currentLatitude, currentLongitude, searchDistanceInKm, pageable);
+            return trainings.findNearbyTrainings(currentLatitude, currentLongitude, distance, pageable);
         } else {
             return trainings.findNearbyTrainings(
-                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), searchDistanceInKm, pageable);
+                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), distance, pageable);
         }
     }
 

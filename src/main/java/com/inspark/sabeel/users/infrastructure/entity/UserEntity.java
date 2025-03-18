@@ -2,6 +2,7 @@ package com.inspark.sabeel.users.infrastructure.entity;
 
 import com.inspark.sabeel.partners.infrastructure.entity.SkillEntity;
 import com.inspark.sabeel.shared.entity.Location;
+import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import jakarta.persistence.*;
 import java.time.LocalDate;
@@ -29,6 +30,10 @@ public class UserEntity extends BaseUserEntity {
 
     @Embedded
     private Location location;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gender")
+    private Gender gender;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "marital_status")

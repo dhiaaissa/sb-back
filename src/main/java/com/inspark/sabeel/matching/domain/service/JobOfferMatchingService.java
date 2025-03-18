@@ -5,6 +5,8 @@ import static com.inspark.sabeel.matching.domain.utils.GeoUtils.*;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.matching.domain.enums.DistanceCategory;
 import com.inspark.sabeel.matching.domain.model.MatchedJobOffer;
+import com.inspark.sabeel.matching.domain.port.input.JobOfferMatchingUseCases;
+import com.inspark.sabeel.matching.domain.port.output.MatchedJobOffers;
 import com.inspark.sabeel.matching.domain.utils.GeoUtils;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
@@ -26,11 +28,12 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class JobOfferMatchingService {
+public class JobOfferMatchingService implements JobOfferMatchingUseCases {
 
     private final JobOffers jobOffers;
     private final Users users;
     private final WorkExperiences workExperiences;
+    private final MatchedJobOffers matchedJobOffers;
 
     /**
      * Generic recommendation method
@@ -38,6 +41,7 @@ public class JobOfferMatchingService {
      * @param userId User ID
      * @return A sorted list of recommended items
      */
+    @Override
     public Page<MatchedJobOffer> matchJobOffers(
             UUID userId,
             Pageable pageable,
@@ -45,6 +49,7 @@ public class JobOfferMatchingService {
             Double currentLongitude,
             Boolean matchWithCurrentLocation,
             int searchDistanceInKm) {
+
         User user = users.findById(userId)
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
@@ -62,11 +67,38 @@ public class JobOfferMatchingService {
         Page<JobOffer> page = findJobOffers(
                 user, pageable, currentLatitude, currentLongitude, matchWithCurrentLocation, searchDistanceInKm * 1000);
 
-        List<MatchedJobOffer> matchedJobOffers = page.stream()
+        List<MatchedJobOffer> newMatches = page.stream()
                 .map(jobOffer -> createMatchedJobOffer(jobOffer, user, workExperience))
                 .toList();
 
-        return new PageImpl<>(matchedJobOffers, page.getPageable(), page.getTotalElements());
+        // Fetch existing matched job offers for this user
+        List<MatchedJobOffer> existingMatches = matchedJobOffers.findByUserId(userId);
+
+        // Collect IDs of outdated matches
+        List<UUID> matchesToDelete = existingMatches.stream()
+                .filter(existingMatch -> newMatches.stream()
+                        .anyMatch(newMatch -> existingMatch
+                                        .getUser()
+                                        .getId()
+                                        .equals(newMatch.getUser().getId())
+                                && existingMatch
+                                        .getJobOffer()
+                                        .getId()
+                                        .equals(newMatch.getJobOffer().getId())))
+                .map(MatchedJobOffer::getId)
+                .toList();
+
+        // Perform a batch delete
+        if (!matchesToDelete.isEmpty()) {
+            matchedJobOffers.deleteAllByIdInBatch(matchesToDelete);
+        }
+
+        // Save all new matches
+        if (!newMatches.isEmpty()) {
+            matchedJobOffers.createBatch(newMatches);
+        }
+
+        return new PageImpl<>(newMatches, page.getPageable(), page.getTotalElements());
     }
 
     private Page<JobOffer> findJobOffers(
@@ -75,13 +107,13 @@ public class JobOfferMatchingService {
             Double currentLatitude,
             Double currentLongitude,
             Boolean matchWithCurrentLocation,
-            int searchDistanceInKm) {
+            int distance) {
 
         if (matchWithCurrentLocation) {
-            return jobOffers.findNearbyJobOffers(currentLatitude, currentLongitude, searchDistanceInKm, pageable);
+            return jobOffers.findNearbyJobOffers(currentLatitude, currentLongitude, distance, pageable);
         } else {
             return jobOffers.findNearbyJobOffers(
-                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), searchDistanceInKm, pageable);
+                    user.getLocation().getLatitude(), user.getLocation().getLongitude(), distance, pageable);
         }
     }
 
@@ -90,18 +122,21 @@ public class JobOfferMatchingService {
         if (user.getLocation() == null) {
             JobOfferScorer.ScoringResult scoringResult = JobOfferScorer.calculateScore(jobOffer, user, workExperience);
             return new MatchedJobOffer(
+                    null,
                     jobOffer,
                     0,
                     0,
                     false,
                     scoringResult.score(),
+                    user,
                     scoringResult.matchingCriteria(),
                     scoringResult.missingUserData(),
                     0,
                     0,
                     0,
                     DistanceCategory.UNKNOWN,
-                    Duration.between(jobOffer.getCreatedAt(), Instant.now()).toDays());
+                    Duration.between(jobOffer.getCreatedAt(), Instant.now()).toDays(),
+                    Instant.now());
         }
         double distanceInMeters = calculateDistanceInMeters(user, jobOffer);
         boolean isExactMatch = Math.abs(distanceInMeters) < 1;
@@ -118,18 +153,21 @@ public class JobOfferMatchingService {
         JobOfferScorer.ScoringResult scoringResult = JobOfferScorer.calculateScore(jobOffer, user, workExperience);
 
         return new MatchedJobOffer(
+                null,
                 jobOffer,
                 roundedDistanceInMeters.doubleValue(),
                 roundedDistanceInKm.doubleValue(),
                 isExactMatch,
                 scoringResult.score(),
+                user,
                 scoringResult.matchingCriteria(),
                 scoringResult.missingUserData(),
                 roundedTravelTimeByCar.doubleValue(),
                 roundedTravelTimeByBike.doubleValue(),
                 roundedTravelTimeByFoot.doubleValue(),
                 distanceCategory,
-                Duration.between(jobOffer.getCreatedAt(), Instant.now()).toDays());
+                Duration.between(jobOffer.getCreatedAt(), Instant.now()).toDays(),
+                Instant.now());
     }
 
     private double calculateDistanceInMeters(User user, JobOffer jobOffer) {
