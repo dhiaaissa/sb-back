@@ -1,6 +1,8 @@
 package com.inspark.sabeel.partners.infrastructure.repository;
 
+import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -28,4 +30,10 @@ public interface JobOfferRepository
             @Param("userLongitude") Double userLongitude,
             @Param("distanceInMeters") Double distanceInMeters,
             Pageable pageable);
+
+    @Query("SELECT o.location.city, COUNT(o) FROM JobOfferEntity o GROUP BY o.location.city")
+    List<Object[]> countByLocationCity();
+
+    @Query("SELECT o.location.city, COUNT(o) FROM JobOfferEntity o WHERE o.type = :type GROUP BY o.location.city")
+    List<Object[]> countByCityAndType(@Param("type") OpportunityType type);
 }
