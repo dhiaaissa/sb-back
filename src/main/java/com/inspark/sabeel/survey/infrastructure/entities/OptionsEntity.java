@@ -2,7 +2,6 @@ package com.inspark.sabeel.survey.infrastructure.entities;
 
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import jakarta.persistence.*;
-
 import java.util.List;
 import java.util.UUID;
 import lombok.Getter;
@@ -15,20 +14,22 @@ import lombok.Setter;
 @RequiredArgsConstructor
 @Table(name = "question_options")
 public class OptionsEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  private String value;
+    private String value;
 
-  @Column(name = "option_order")
-  private Integer order;
+    @Column(name = "option_order")
+    private Integer order;
 
-  @ManyToOne
-  @JoinColumn(name = "question_id")
-  private QuestionEntity question;
+    @ManyToOne
+    @JoinColumn(name = "question_id")
+    private QuestionEntity question;
 
-  @Column(name = "option_score")
-  private Integer score;
+    @Column(name = "option_score")
+    private Integer score;
 
-  @OneToMany(mappedBy = "option", cascade = CascadeType.ALL, orphanRemoval = true)
-  private List<UserAnswerEntity> userAnswers;
+    @OneToMany(mappedBy = "option", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UserAnswerEntity> userAnswers;
 }

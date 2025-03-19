@@ -18,46 +18,45 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/dashboard/users")
 public class UserDashboardController {
 
-  private final UserDashboardService userDashboardService;
+    private final UserDashboardService userDashboardService;
 
-  @GetMapping("/count")
-  public ResponseEntity<Long> getUsersCount() {
-    return ResponseEntity.ok(userDashboardService.getUsersCount());
-  }
+    @GetMapping("/count")
+    public ResponseEntity<Long> getUsersCount() {
+        return ResponseEntity.ok(userDashboardService.getUsersCount());
+    }
 
-  @GetMapping("/by-city")
-  public ResponseEntity<UsersByCity> getUsersByCity() {
-    return ResponseEntity.ok(userDashboardService.getCityStatistics());
-  }
+    @GetMapping("/by-city")
+    public ResponseEntity<UsersByCity> getUsersByCity() {
+        return ResponseEntity.ok(userDashboardService.getCityStatistics());
+    }
 
-  @GetMapping("/by-gender")
-  public ResponseEntity<List<Statistics>> getUsersByGender() {
-    return ResponseEntity.ok(userDashboardService.getGenderStatistics());
-  }
+    @GetMapping("/by-gender")
+    public ResponseEntity<List<Statistics>> getUsersByGender() {
+        return ResponseEntity.ok(userDashboardService.getGenderStatistics());
+    }
 
-  @GetMapping("/by-age")
-  public ResponseEntity<List<Statistics>> getUsersByAge() {
-    return ResponseEntity.ok(userDashboardService.getAgeStatistics());
-  }
+    @GetMapping("/by-age")
+    public ResponseEntity<List<Statistics>> getUsersByAge() {
+        return ResponseEntity.ok(userDashboardService.getAgeStatistics());
+    }
 
-  @GetMapping("/by-diploma")
-  public ResponseEntity<List<Statistics>> getUsersByDiploma() {
-    return ResponseEntity.ok(userDashboardService.getUsersByDiploma());
-  }
+    @GetMapping("/by-diploma")
+    public ResponseEntity<List<Statistics>> getUsersByDiploma() {
+        return ResponseEntity.ok(userDashboardService.getUsersByDiploma());
+    }
 
-  @GetMapping("/by-skill")
-  public ResponseEntity<List<Object[]>> getUsersBySkill() {
-    return ResponseEntity.ok(userDashboardService.getUsersBySkill());
-  }
+    @GetMapping("/by-skill")
+    public ResponseEntity<List<Object[]>> getUsersBySkill() {
+        return ResponseEntity.ok(userDashboardService.getUsersBySkill());
+    }
 
-  @GetMapping("/by-month")
-  public ResponseEntity<List<UsersByMonth>> getUsersByMonth(
-      @RequestParam(required = false) Integer year) {
-    return ResponseEntity.ok(userDashboardService.getUsersByMonth(year));
-  }
+    @GetMapping("/by-month")
+    public ResponseEntity<List<UsersByMonth>> getUsersByMonth(@RequestParam(required = false) Integer year) {
+        return ResponseEntity.ok(userDashboardService.getUsersByMonth(year));
+    }
 
-  @GetMapping("/unmatched")
-  public ResponseEntity<List<UserEntity>> getUnMatchedUsers() {
-    return ResponseEntity.ok(userDashboardService.getUnMatchedUsers());
-  }
+    @GetMapping("/unmatched")
+    public ResponseEntity<List<UserEntity>> getUnMatchedUsers() {
+        return ResponseEntity.ok(userDashboardService.getUnMatchedUsers());
+    }
 }
