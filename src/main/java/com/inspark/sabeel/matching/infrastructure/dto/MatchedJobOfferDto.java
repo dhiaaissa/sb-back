@@ -2,6 +2,7 @@ package com.inspark.sabeel.matching.infrastructure.dto;
 
 import com.inspark.sabeel.matching.domain.enums.DistanceCategory;
 import com.inspark.sabeel.partners.infrastructure.dto.response.JobOfferDto;
+import java.time.Instant;
 import java.util.List;
 
 public record MatchedJobOfferDto(
@@ -16,4 +17,5 @@ public record MatchedJobOfferDto(
         double estimatedTravelTimeByBikeInMinutes,
         double estimatedTravelTimeByFootInMinutes,
         DistanceCategory distanceCategory,
-        long daysSincePosted) {}
+        long daysSincePosted,
+        Instant matchedAt) {}

@@ -2,8 +2,8 @@ package com.inspark.sabeel.matching.infrastructure.controller;
 
 import com.inspark.sabeel.matching.domain.model.MatchedJobOffer;
 import com.inspark.sabeel.matching.domain.model.MatchedTraining;
-import com.inspark.sabeel.matching.domain.service.JobOfferMatchingService;
-import com.inspark.sabeel.matching.domain.service.TrainingMatchingService;
+import com.inspark.sabeel.matching.domain.port.input.JobOfferMatchingUseCases;
+import com.inspark.sabeel.matching.domain.port.input.TrainingMatchingUseCases;
 import com.inspark.sabeel.matching.infrastructure.dto.MatchedJobOfferDto;
 import com.inspark.sabeel.matching.infrastructure.dto.MatchedTrainingDto;
 import com.inspark.sabeel.matching.infrastructure.mapper.MatchingMapper;
@@ -35,8 +35,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MatchingController {
 
-    private final JobOfferMatchingService jobOfferMatchingService;
-    private final TrainingMatchingService trainingMatchingService;
+    private final JobOfferMatchingUseCases jobOfferMatchingUseCases;
+    private final TrainingMatchingUseCases trainingMatchingUseCases;
     private final MatchingMapper matchingMapper;
 
     @GetMapping("/job-offers")
@@ -85,7 +85,7 @@ public class MatchingController {
         Pageable pageable = PaginationUtils.createPageable(page, limit, sort, sortDirection);
 
         UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-        Page<MatchedJobOffer> matchedJobOffers = this.jobOfferMatchingService.matchJobOffers(
+        Page<MatchedJobOffer> matchedJobOffers = this.jobOfferMatchingUseCases.matchJobOffers(
                 userId, pageable, currentLatitude, currentLongitude, matchWithCurrentLocation, distanceInKm);
         Page<MatchedJobOfferDto> dtoList = matchedJobOffers.map(matchingMapper::toDto);
 
@@ -138,7 +138,7 @@ public class MatchingController {
         UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
         Pageable pageable = PaginationUtils.createPageable(page, limit, sort, sortDirection);
 
-        Page<MatchedTraining> matchedTrainings = this.trainingMatchingService.matchTrainings(
+        Page<MatchedTraining> matchedTrainings = this.trainingMatchingUseCases.matchTrainings(
                 userId, pageable, currentLatitude, currentLongitude, matchWithCurrentLocation, distanceInKm);
         Page<MatchedTrainingDto> dtoList = matchedTrainings.map(matchingMapper::toDto);
 
