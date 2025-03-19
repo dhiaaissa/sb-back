@@ -14,10 +14,11 @@ public class ResourceSpecification {
             return criteriaBuilder.or(
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("name")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("city")), likePattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("resourceCity")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("offeredServices")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("organizer")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), likePattern),
+                    criteriaBuilder.like(
+                            criteriaBuilder.lower(root.get("location").get("address")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("link")), likePattern));
         };
     }
@@ -37,13 +38,10 @@ public class ResourceSpecification {
             String likePattern = "%" + search.toLowerCase() + "%";
             return criteriaBuilder.or(
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("name")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("city")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("offeredServices")), likePattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("resourceCity")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("target")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("accessMode")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("trackingType")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("duration")), likePattern),
+                    criteriaBuilder.like(
+                            criteriaBuilder.lower(root.get("location").get("address")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("responsible")), likePattern));
         };
     }

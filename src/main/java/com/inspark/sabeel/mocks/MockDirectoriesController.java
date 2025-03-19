@@ -3,6 +3,7 @@ package com.inspark.sabeel.mocks;
 import com.inspark.sabeel.directory.domain.enums.DirectoryType;
 import com.inspark.sabeel.directory.infrastructure.entity.DirectoryEntity;
 import com.inspark.sabeel.directory.infrastructure.repository.DirectoryRepository;
+import com.inspark.sabeel.shared.entity.Location;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -45,9 +46,16 @@ public class MockDirectoriesController {
             DirectoryEntity directoryEntity = DirectoryEntity.builder()
                     .name(faker.name().fullName())
                     .type(DirectoryType.values()[random.nextInt(DirectoryType.values().length)])
-                    .address(faker.address().fullAddress())
+                    .location(Location.builder()
+                            .address(faker.address().fullAddress())
+                            .city(faker.address().city())
+                            .state(faker.address().state())
+                            .country(faker.address().country())
+                            .latitude(Double.valueOf(faker.address().latitude()))
+                            .longitude(Double.valueOf(faker.address().longitude()))
+                            .build())
                     .email(faker.internet().emailAddress())
-                    .city(cities.get(random.nextInt(cities.size())))
+                    .directoryCity(cities.get(random.nextInt(cities.size())))
                     .phoneNumber(phoneNumber)
                     .build();
             directories.add(directoryEntity);

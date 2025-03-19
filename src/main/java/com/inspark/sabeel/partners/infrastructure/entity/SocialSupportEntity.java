@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
+import com.inspark.sabeel.shared.entity.Location;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import lombok.AllArgsConstructor;
@@ -21,14 +22,18 @@ public class SocialSupportEntity extends ResourceEntity {
     @Enumerated(EnumType.STRING)
     private SocialSupportType type;
 
-    @Column(name = "city")
-    private String city;
+    @Column(name = "description")
+    private String description;
+
+    @Column(name = "resource_city")
+    private String resourceCity;
 
     @Column(name = "offered_services")
     private String offeredServices;
 
-    @Column(name = "address")
-    private String address;
+    @Column(name = "location")
+    @Embedded
+    private Location location;
 
     @Column(name = "organizer")
     private String organizer;

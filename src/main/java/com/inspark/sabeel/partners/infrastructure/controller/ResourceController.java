@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.controller;
 
+import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
 import com.inspark.sabeel.partners.domain.model.Resource;
@@ -35,6 +36,9 @@ import org.springframework.web.bind.annotation.*;
                 "API for managing various types of resources, including Social Support, Financial Support, and Psychological Support. This controller provides endpoints for creating, updating, deleting, and retrieving resources, as well as grouping resources by type and searching for specific resources.")
 @RequiredArgsConstructor
 public class ResourceController {
+    private static final String SOCIAL_SUPPORT = "SOCIAL_SUPPORT";
+    private static final String FINANCIAL_SUPPORT = "FINANCIAL_SUPPORT";
+    private static final String PSYCHOLOGICAL_SUPPORT = "PSYCHOLOGICAL_SUPPORT";
     private final ResourceUseCases resourceUseCases;
     private final ResourceMapper resourceMapper;
 
@@ -124,16 +128,37 @@ public class ResourceController {
         return ResponseEntity.badRequest().build();
     }
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Retrieve a resource by ID", description = "Retrieve a resource by its unique identifier.")
-    public ResponseEntity<Resource> getById(@PathVariable UUID id, @RequestBody String type) {
-        return ResponseEntity.ok(resourceUseCases.getById(id, type));
+    @GetMapping("/social-support/{id}")
+    @Operation(
+            summary = "Retrieve a social support by ID",
+            description = "Retrieve a social support by its unique identifier.")
+    public ResponseEntity<SocialSupportResponseDto> getSocialSupportById(@PathVariable UUID id) {
+        Resource resource = resourceUseCases.getById(id, SOCIAL_SUPPORT);
+        return ResponseEntity.ok(resourceMapper.toSocialSupportDto((SocialSupport) resource));
     }
 
-    @DeleteMapping("/{id}")
+    @GetMapping("/financial-support/{id}")
+    @Operation(
+            summary = "Retrieve a financial support by ID",
+            description = "Retrieve a financial support by its unique identifier.")
+    public ResponseEntity<FinancialSupportResponseDto> getFinancialSupportById(@PathVariable UUID id) {
+        Resource resource = resourceUseCases.getById(id, FINANCIAL_SUPPORT);
+        return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto((FinancialSupport) resource));
+    }
+
+    @GetMapping("/psychological-support/{id}")
+    @Operation(
+            summary = "Retrieve a psychological support by ID",
+            description = "Retrieve a psychological support by its unique identifier.")
+    public ResponseEntity<PsychologicalSupportResponseDto> getPsychologicalSupportById(@PathVariable UUID id) {
+        Resource resource = resourceUseCases.getById(id, PSYCHOLOGICAL_SUPPORT);
+        return ResponseEntity.ok(resourceMapper.toPsychologicalSupportResponseDto((PsychologicalSupport) resource));
+    }
+
+    @DeleteMapping("/{type}/{id}")
     @Operation(summary = "Delete a resource by ID", description = "Delete a resource by its unique identifier.")
-    public ResponseEntity<Void> deleteById(@PathVariable UUID id, @RequestBody String type) {
-        resourceUseCases.deleteById(id, type);
+    public ResponseEntity<Void> deleteById(@PathVariable UUID id, @PathVariable ResourceType type) {
+        resourceUseCases.deleteById(id, String.valueOf(type));
         return ResponseEntity.noContent().build();
     }
 

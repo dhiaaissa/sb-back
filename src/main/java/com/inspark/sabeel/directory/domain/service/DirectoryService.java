@@ -42,6 +42,11 @@ public class DirectoryService implements DirectoryUseCases {
     }
 
     @Override
+    public void deleteAll() {
+        directories.deleteAll();
+    }
+
+    @Override
     public List<Directory> findAll() {
         return directories.findAll();
     }

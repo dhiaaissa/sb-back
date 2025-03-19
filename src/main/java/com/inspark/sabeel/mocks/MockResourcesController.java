@@ -11,6 +11,7 @@ import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.resources.FinancialSupportRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.resources.PsychologicalSupportRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.resources.SocialSupportRepository;
+import com.inspark.sabeel.shared.entity.Location;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
@@ -57,9 +58,17 @@ public class MockResourcesController {
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
         for (int i = 0; i < 50; i++) {
             socialSupportRepository.save(SocialSupportEntity.builder()
-                    .city(cities.get(random.nextInt(cities.size())))
+                    .resourceCity(cities.get(random.nextInt(cities.size())))
                     .type(SocialSupportType.SOCIAL)
-                    .address(faker.address().fullAddress())
+                    .location(Location.builder()
+                            .address(faker.address().fullAddress())
+                            .city(faker.address().city())
+                            .state(faker.address().state())
+                            .country(faker.address().country())
+                            .latitude(Double.valueOf(faker.address().latitude().replace(',', '.')))
+                            .longitude(
+                                    Double.valueOf(faker.address().longitude().replace(',', '.')))
+                            .build())
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .date(today)
@@ -71,9 +80,17 @@ public class MockResourcesController {
 
         for (int i = 0; i < 50; i++) {
             socialSupportRepository.save(SocialSupportEntity.builder()
-                    .city(cities.get(random.nextInt(cities.size())))
+                    .resourceCity(cities.get(random.nextInt(cities.size())))
                     .type(SocialSupportType.FACILITY)
-                    .address(faker.address().fullAddress())
+                    .location(Location.builder()
+                            .address(faker.address().fullAddress())
+                            .city(faker.address().city())
+                            .state(faker.address().state())
+                            .country(faker.address().country())
+                            .latitude(Double.valueOf(faker.address().latitude().replace(',', '.')))
+                            .longitude(
+                                    Double.valueOf(faker.address().longitude().replace(',', '.')))
+                            .build())
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .date(today)
@@ -107,17 +124,28 @@ public class MockResourcesController {
 
     @PostMapping("/psychological-support")
     public void mockPsychologicalSupport() {
+        LocalDate today = LocalDate.now();
         PartnerEntity partner = partnerRepository
                 .findByName("Sabeel")
                 .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
         for (int i = 0; i < 100; i++) {
             psychologicalSupportRepository.save(PsychologicalSupportEntity.builder()
-                    .city(cities.get(random.nextInt(cities.size())))
+                    .resourceCity(cities.get(random.nextInt(cities.size())))
                     .target(faker.lorem().word())
                     .partner(partner)
                     .responsible(faker.englandfootball().team())
-                    .description(faker.lorem().sentence())
                     .name(faker.company().name())
+                    .date(today)
+                    .duration(faker.number().numberBetween(1, 30))
+                    .location(Location.builder()
+                            .address(faker.address().fullAddress())
+                            .city(faker.address().city())
+                            .state(faker.address().state())
+                            .country(faker.address().country())
+                            .latitude(Double.valueOf(faker.address().latitude().replace(',', '.')))
+                            .longitude(
+                                    Double.valueOf(faker.address().longitude().replace(',', '.')))
+                            .build())
                     .build());
         }
     }

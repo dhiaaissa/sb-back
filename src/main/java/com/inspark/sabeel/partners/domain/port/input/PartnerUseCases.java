@@ -22,14 +22,6 @@ public interface PartnerUseCases {
     Partner save(Partner partner, MultipartFile logo);
 
     /**
-     * Saves a list of Partner entities.
-     *
-     * @param partners the list of Partner entities to save
-     * @return the list of saved Partner entities
-     */
-    List<Partner> saveAll(List<Partner> partners);
-
-    /**
      * Updates an existing Partner entity along with its logo.
      *
      * @param partner the Partner entity to update

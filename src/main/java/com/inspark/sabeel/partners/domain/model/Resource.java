@@ -16,7 +16,6 @@ import lombok.experimental.SuperBuilder;
 public class Resource extends AbstractAuditingModel {
     private UUID id;
     private String name;
-    private String description;
     private String link;
     private Partner partner;
 }
