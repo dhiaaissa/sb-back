@@ -12,21 +12,20 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-public interface UserRepository
-    extends JpaRepository<UserEntity, UUID>, JpaSpecificationExecutor<UserEntity> {
-  Optional<UserEntity> findByEmail(String email);
+public interface UserRepository extends JpaRepository<UserEntity, UUID>, JpaSpecificationExecutor<UserEntity> {
+    Optional<UserEntity> findByEmail(String email);
 
-  @Query("SELECT u.location.city, COUNT(u) FROM UserEntity u GROUP BY u.location.city")
-  List<Object[]> countByLocationCity();
+    @Query("SELECT u.location.city, COUNT(u) FROM UserEntity u GROUP BY u.location.city")
+    List<Object[]> countByLocationCity();
 
-  @Query("SELECT s.name, COUNT(u) FROM UserEntity u JOIN u.skills s GROUP BY s.name")
-  List<Object[]> countBySkill();
+    @Query("SELECT s.name, COUNT(u) FROM UserEntity u JOIN u.skills s GROUP BY s.name")
+    List<Object[]> countBySkill();
 
-  @Query("SELECT u.gender, COUNT(u) FROM UserEntity u GROUP BY u.gender")
-  List<Object[]> countByGender();
+    @Query("SELECT u.gender, COUNT(u) FROM UserEntity u GROUP BY u.gender")
+    List<Object[]> countByGender();
 
-  @Query(
-      """
+    @Query(
+            """
 	SELECT
 		CASE
 			WHEN (YEAR(CURRENT_DATE) - YEAR(u.dateOfBirth)) <= 20 THEN '≤20'
@@ -40,22 +39,21 @@ public interface UserRepository
 			ELSE '30+'
 		END
 	""")
-  List<Object[]> countByAgeGroups();
+    List<Object[]> countByAgeGroups();
 
-  @Query(
-      """
+    @Query(
+            """
 		SELECT DISTINCT u FROM UserEntity u
 		LEFT JOIN FETCH u.skills
 		WHERE u.id NOT IN (SELECT DISTINCT m.user.id FROM MatchedJobOfferEntity m)
 		""")
-  @Transactional
-  List<UserEntity> findUsersWithoutMatches();
+    @Transactional
+    List<UserEntity> findUsersWithoutMatches();
 
-  @Query(
-      "SELECT EXTRACT(YEAR FROM u.createdAt) as year, EXTRACT(MONTH FROM u.createdAt) as month, COUNT(u) as count "
-          + "FROM UserEntity u "
-          + "WHERE (:year IS NULL OR EXTRACT(YEAR FROM u.createdAt) = :year) "
-          + "GROUP BY EXTRACT(YEAR FROM u.createdAt), EXTRACT(MONTH FROM u.createdAt) "
-          + "ORDER BY EXTRACT(YEAR FROM u.createdAt), EXTRACT(MONTH FROM u.createdAt)")
-  List<Object[]> countByMonth(@Param("year") Integer year);
+    @Query("SELECT EXTRACT(YEAR FROM u.createdAt) as year, EXTRACT(MONTH FROM u.createdAt) as month, COUNT(u) as count "
+            + "FROM UserEntity u "
+            + "WHERE (:year IS NULL OR EXTRACT(YEAR FROM u.createdAt) = :year) "
+            + "GROUP BY EXTRACT(YEAR FROM u.createdAt), EXTRACT(MONTH FROM u.createdAt) "
+            + "ORDER BY EXTRACT(YEAR FROM u.createdAt), EXTRACT(MONTH FROM u.createdAt)")
+    List<Object[]> countByMonth(@Param("year") Integer year);
 }
