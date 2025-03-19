@@ -2,6 +2,7 @@ package com.inspark.sabeel.directory.domain.model;
 
 import com.inspark.sabeel.directory.domain.enums.DirectoryType;
 import com.inspark.sabeel.shared.AbstractAuditingModel;
+import com.inspark.sabeel.shared.entity.Location;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,9 +25,9 @@ public class Directory extends AbstractAuditingModel {
 
     private String email;
 
-    private String address;
+    private Location location;
 
-    private String city;
+    private String directoryCity;
 
     private String phoneNumber;
 }
