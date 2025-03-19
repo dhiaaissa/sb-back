@@ -16,20 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/dashboard")
 public class DashboardController {
 
-    private final CommonDashboardService commonDashboardService;
+  private final CommonDashboardService commonDashboardService;
 
-    @GetMapping("/summary")
-    public DashboardSummary getDashboardSummary() {
-        return commonDashboardService.getDashboardSummary();
-    }
+  @GetMapping("/summary")
+  public DashboardSummary getDashboardSummary() {
+    return commonDashboardService.getDashboardSummary();
+  }
 
-    @GetMapping("/matching-stats")
-    public MatchingStats getMatchingStatistics() {
-        return commonDashboardService.getAllMatchingStats();
-    }
+  @GetMapping("/matching-stats")
+  public MatchingStats getMatchingStatistics() {
+    return commonDashboardService.getAllMatchingStats();
+  }
 
-    @GetMapping("/matching/by-domain")
-    public ResponseEntity<List<DomainStatistics>> getMatchedJobOffersByDomain() {
-        return ResponseEntity.ok(commonDashboardService.getMatchedJobOffersByDomain());
-    }
+  @GetMapping("/matching/by-domain")
+  public ResponseEntity<List<DomainStatistics>> getMatchedJobOffersByDomain() {
+    return ResponseEntity.ok(commonDashboardService.getMatchedJobOffersByDomain());
+  }
 }

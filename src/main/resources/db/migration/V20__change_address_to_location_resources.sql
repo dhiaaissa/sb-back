@@ -16,7 +16,7 @@ ALTER TABLE social_support
 ALTER TABLE psychological_support
     ADD COLUMN date      date,
     ADD COLUMN duration  VARCHAR(255),
-    ADD COLUMN address   VARCHAR(255) NOT NULL,
+    ADD COLUMN address   VARCHAR(255),
     ADD COLUMN city      VARCHAR(255),
     ADD COLUMN state     VARCHAR(255),
     ADD COLUMN country   VARCHAR(255),
@@ -24,7 +24,7 @@ ALTER TABLE psychological_support
     ADD COLUMN longitude DOUBLE PRECISION;
 
 ALTER TABLE social_support
-    ADD COLUMN address   VARCHAR(255) NOT NULL,
+    ADD COLUMN address   VARCHAR(255),
     ADD COLUMN city      VARCHAR(255),
     ADD COLUMN state     VARCHAR(255),
     ADD COLUMN country   VARCHAR(255),
@@ -38,7 +38,7 @@ ALTER TABLE directories
     DROP COLUMN address;
 
 ALTER TABLE directories
-    ADD COLUMN address   VARCHAR(255) NOT NULL,
+    ADD COLUMN address   VARCHAR(255),
     ADD COLUMN city      VARCHAR(255),
     ADD COLUMN state     VARCHAR(255),
     ADD COLUMN country   VARCHAR(255),
