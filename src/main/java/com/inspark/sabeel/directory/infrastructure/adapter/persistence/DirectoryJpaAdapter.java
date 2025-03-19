@@ -58,6 +58,11 @@ public class DirectoryJpaAdapter implements Directories {
     }
 
     @Override
+    public void deleteAll() {
+        directoryRepository.deleteAll();
+    }
+
+    @Override
     public List<Directory> findAll() {
         return this.directoryRepository.findAll().stream().map(mapper::toModel).toList();
     }
