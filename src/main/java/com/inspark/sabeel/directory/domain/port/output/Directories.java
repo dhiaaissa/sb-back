@@ -17,6 +17,8 @@ public interface Directories {
 
     void deleteById(UUID id);
 
+    void deleteAll();
+
     List<Directory> findAll();
 
     List<Directory> batchCreate(List<Directory> directories);

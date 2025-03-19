@@ -191,6 +191,18 @@ public class DirectoryController {
         return ResponseEntity.noContent().build();
     }
 
+    @DeleteMapping("/all")
+    @Operation(summary = "Delete all directories", description = "Deletes all directories.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(responseCode = "204", description = "directories deleted successfully"),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<Void> deleteAll() {
+        directoryUseCases.deleteAll();
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("/all/grouped")
     @Operation(
             summary = "Get all directories grouped",
