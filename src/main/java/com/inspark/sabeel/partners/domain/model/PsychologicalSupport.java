@@ -1,5 +1,7 @@
 package com.inspark.sabeel.partners.domain.model;
 
+import com.inspark.sabeel.shared.entity.Location;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,8 +14,10 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PsychologicalSupport extends Resource {
-    private String city;
+    private String resourceCity;
     private String responsible;
     private String target;
-    private String address;
+    private LocalDate date;
+    private int duration;
+    private Location location;
 }

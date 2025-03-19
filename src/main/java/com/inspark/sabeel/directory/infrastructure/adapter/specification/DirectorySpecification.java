@@ -18,7 +18,7 @@ public class DirectorySpecification {
 
             predicates.add(criteriaBuilder.or(
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("name")), likePattern),
-                    criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), likePattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("directoryCity")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("email")), likePattern)));
 
             if (type != null) {

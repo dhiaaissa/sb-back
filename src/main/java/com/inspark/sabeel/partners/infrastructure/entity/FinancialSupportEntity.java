@@ -21,6 +21,9 @@ public class FinancialSupportEntity extends ResourceEntity {
     @Enumerated(EnumType.STRING)
     private FinancialSupportType type;
 
+    @Column(name = "description")
+    private String description;
+
     @Column(name = "start_date")
     private LocalDate startDate;
 
