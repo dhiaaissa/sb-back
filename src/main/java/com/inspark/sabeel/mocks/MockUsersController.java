@@ -22,59 +22,57 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MockUsersController {
 
-  private final UserRepository userRepository;
-  private final Faker faker = new Faker();
-  private int counter = 0;
+    private final UserRepository userRepository;
+    private final Faker faker = new Faker();
+    private int counter = 0;
 
-  @PostMapping("/generate")
-  public ResponseEntity<Map<String, Object>> generateUsers(
-      @RequestParam(defaultValue = "100") int count) {
+    @PostMapping("/generate")
+    public ResponseEntity<Map<String, Object>> generateUsers(@RequestParam(defaultValue = "100") int count) {
 
-    List<UserEntity> users = new ArrayList<>();
+        List<UserEntity> users = new ArrayList<>();
 
-    for (int i = 0; i < count; i++) {
-      users.add(createRandomUser());
+        for (int i = 0; i < count; i++) {
+            users.add(createRandomUser());
+        }
+
+        userRepository.saveAll(users);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully generated " + count + " mock users");
+        response.put("count", count);
+
+        return ResponseEntity.ok(response);
     }
 
-    userRepository.saveAll(users);
+    private UserEntity createRandomUser() {
+        counter++;
 
-    Map<String, Object> response = new HashMap<>();
-    response.put("message", "Successfully generated " + count + " mock users");
-    response.put("count", count);
+        String firstName = faker.name().firstName();
+        String lastName = faker.name().lastName();
+        String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + counter + "@example.com";
 
-    return ResponseEntity.ok(response);
-  }
+        String username = faker.internet().username();
 
-  private UserEntity createRandomUser() {
-    counter++;
+        LocalDate birthDate = faker.timeAndDate().birthday();
 
-    String firstName = faker.name().firstName();
-    String lastName = faker.name().lastName();
-    String email =
-        firstName.toLowerCase() + "." + lastName.toLowerCase() + counter + "@example.com";
-
-    String username = faker.internet().username();
-
-    LocalDate birthDate = faker.timeAndDate().birthday();
-
-    return UserEntity.builder()
-        .id(UUID.randomUUID())
-        .firstName(firstName)
-        .lastName(lastName)
-        .email(email)
-        .username(username)
-        .phoneNumber(faker.phoneNumber().phoneNumber())
-        .secondaryPhoneNumber(faker.phoneNumber().cellPhone())
-        .profilePicture(faker.avatar().image())
-        .locale(
-            com.inspark.sabeel.auth.domain.enums.Locale.values()[
-                faker.random().nextInt(Locale.values().length)])
-        .dateOfBirth(birthDate)
-        .location(getRandomNabeulLocation())
-        .gender(faker.random().nextBoolean() ? Gender.MALE : Gender.FEMALE)
-        .maritalStatus(MaritalState.values()[faker.random().nextInt(MaritalState.values().length)])
-        .villageName(faker.address().streetName())
-        .skills(Collections.emptySet())
-        .build();
-  }
+        return UserEntity.builder()
+                .id(UUID.randomUUID())
+                .firstName(firstName)
+                .lastName(lastName)
+                .email(email)
+                .username(username)
+                .phoneNumber(faker.phoneNumber().phoneNumber())
+                .secondaryPhoneNumber(faker.phoneNumber().cellPhone())
+                .profilePicture(faker.avatar().image())
+                .locale(
+                        com.inspark.sabeel.auth.domain.enums.Locale.values()[
+                                faker.random().nextInt(Locale.values().length)])
+                .dateOfBirth(birthDate)
+                .location(getRandomNabeulLocation())
+                .gender(faker.random().nextBoolean() ? Gender.MALE : Gender.FEMALE)
+                .maritalStatus(MaritalState.values()[faker.random().nextInt(MaritalState.values().length)])
+                .villageName(faker.address().streetName())
+                .skills(Collections.emptySet())
+                .build();
+    }
 }
