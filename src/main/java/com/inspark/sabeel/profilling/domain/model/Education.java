@@ -1,6 +1,6 @@
 package com.inspark.sabeel.profilling.domain.model;
 
-import com.inspark.sabeel.profilling.domain.enums.TypeOfEducation;
+import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import com.inspark.sabeel.shared.AbstractAuditingModel;
 import java.util.UUID;
 import lombok.Getter;
@@ -14,9 +14,9 @@ import lombok.experimental.SuperBuilder;
 @Setter
 public class Education extends AbstractAuditingModel {
 
-    private UUID id;
-    private UUID userId;
+  private UUID id;
+  private UUID userId;
 
-    private String levelOfEducation;
-    private TypeOfEducation typeOfEducation;
+  private String levelOfEducation;
+  private DiplomaType typeOfEducation;
 }

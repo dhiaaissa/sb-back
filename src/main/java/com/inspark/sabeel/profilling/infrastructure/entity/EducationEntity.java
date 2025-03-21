@@ -1,6 +1,6 @@
 package com.inspark.sabeel.profilling.infrastructure.entity;
 
-import com.inspark.sabeel.profilling.domain.enums.TypeOfEducation;
+import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import jakarta.persistence.*;
 import java.util.UUID;
@@ -18,17 +18,15 @@ import org.springframework.transaction.annotation.Transactional;
 @SuperBuilder
 @Table(name = "user_educations")
 public class EducationEntity extends AbstractAuditingEntity {
-    @Id
-    @GeneratedValue
-    private UUID id;
+  @Id @GeneratedValue private UUID id;
 
-    @Column(name = "user_id", nullable = false)
-    private UUID userId;
+  @Column(name = "user_id", nullable = false)
+  private UUID userId;
 
-    @Column(name = "level_of_education")
-    private String levelOfEducation;
+  @Column(name = "level_of_education")
+  private String levelOfEducation;
 
-    @Column(name = "type_of_education")
-    @Enumerated(EnumType.STRING)
-    private TypeOfEducation typeOfEducation;
+  @Column(name = "type_of_education")
+  @Enumerated(EnumType.STRING)
+  private DiplomaType typeOfEducation;
 }

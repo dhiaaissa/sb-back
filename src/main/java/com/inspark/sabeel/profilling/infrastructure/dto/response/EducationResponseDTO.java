@@ -1,6 +1,6 @@
 package com.inspark.sabeel.profilling.infrastructure.dto.response;
 
-import com.inspark.sabeel.profilling.domain.enums.TypeOfEducation;
+import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import java.util.UUID;
 
-public record EducationResponseDTO(UUID id, String levelOfEducation, TypeOfEducation typeOfEducation) {}
+public record EducationResponseDTO(UUID id, String levelOfEducation, DiplomaType typeOfEducation) {}
