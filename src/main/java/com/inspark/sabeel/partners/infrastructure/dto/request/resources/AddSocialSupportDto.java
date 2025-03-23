@@ -26,7 +26,8 @@ public record AddSocialSupportDto(
                 String resourceCity,
         @NotNull(message = "Type should not be null") SocialSupportType type,
         @Nullable String offeredServices,
-        @NotNull Location location,
-        @NotNull String organizer,
-        @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link,
+        @NotNull(message = "Location should not be null") Location location,
+        @NotNull(message = "Organizer should not be null") String organizer,
+        @NotNull(message = "Link should not be null") @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL")
+                String link,
         @NotNull(message = "Date should not be null") LocalDate date) {}

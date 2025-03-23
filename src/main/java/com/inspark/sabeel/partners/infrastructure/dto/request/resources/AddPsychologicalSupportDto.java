@@ -20,8 +20,8 @@ public record AddPsychologicalSupportDto(
         @NotBlank(message = "City should not be blank")
                 @Size(max = 100, message = "City should not exceed 100 characters")
                 String resourceCity,
-        @NotNull LocalDate date,
-        @NotNull int duration,
-        @NotNull String target,
-        @NotNull String responsible,
-        @NotNull Location location) {}
+        @NotNull(message = "Date should not be null") LocalDate date,
+        @NotNull(message = "Duration should not be null") int duration,
+        @NotNull(message = "Target should not be null") String target,
+        @NotNull(message = "Responsible should not be null") String responsible,
+        @NotNull(message = "Location should not be null") Location location) {}

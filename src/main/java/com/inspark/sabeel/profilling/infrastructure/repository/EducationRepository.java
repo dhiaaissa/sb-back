@@ -7,10 +7,10 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EducationRepository extends JpaRepository<EducationEntity, UUID> {
-  Optional<EducationEntity> findByUserId(UUID userId);
+    Optional<EducationEntity> findByUserId(UUID userId);
 
-  long countByTypeOfEducation(DiplomaType typeOfEducation);
+    long countByTypeOfEducation(DiplomaType typeOfEducation);
 
-  // Count users with a diploma (all education types except NONE)
-  long countByTypeOfEducationNot(DiplomaType typeOfEducation);
+    // Count users with a diploma (all education types except NONE)
+    long countByTypeOfEducationNot(DiplomaType typeOfEducation);
 }
