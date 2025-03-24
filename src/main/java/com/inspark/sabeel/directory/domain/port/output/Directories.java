@@ -9,19 +9,21 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Directories {
-    Directory create(Directory directory);
+  Directory create(Directory directory);
 
-    Directory update(Directory directory);
+  Directory update(Directory directory);
 
-    Optional<Directory> findById(UUID id);
+  Optional<Directory> findById(UUID id);
 
-    void deleteById(UUID id);
+  void deleteById(UUID id);
 
-    void deleteAll();
+  void deleteAll();
 
-    List<Directory> findAll();
+  List<Directory> findAll();
 
-    List<Directory> batchCreate(List<Directory> directories);
+  List<Directory> findAllByType(DirectoryType type);
 
-    Page<Directory> findAll(Pageable pageable, String search, DirectoryType type);
+  List<Directory> batchCreate(List<Directory> directories);
+
+  Page<Directory> findAll(Pageable pageable, String search, DirectoryType type);
 }

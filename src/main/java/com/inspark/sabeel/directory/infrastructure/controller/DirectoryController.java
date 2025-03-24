@@ -34,194 +34,248 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DirectoryController {
 
-    private final DirectoryUseCases directoryUseCases;
-    private final DirectoryMapper directoryMapper;
+  private final DirectoryUseCases directoryUseCases;
+  private final DirectoryMapper directoryMapper;
 
-    @GetMapping
-    @Operation(summary = "Get all directories", description = "Retrieves a list of all directories.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Successful retrieval",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<List<DirectoryDto>> findAll() {
-        List<DirectoryDto> directories = this.directoryUseCases.findAll().stream()
-                .map(directoryMapper::toDto)
-                .toList();
-        return ResponseEntity.ok(directories);
-    }
+  @GetMapping
+  @Operation(summary = "Get all directories", description = "Retrieves a list of all directories.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Successful retrieval",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<List<DirectoryDto>> findAll(
+      @Parameter(description = "Directory type") @RequestParam(required = false)
+          DirectoryType type) {
+    List<DirectoryDto> directories =
+        this.directoryUseCases.findAll(type).stream().map(directoryMapper::toDto).toList();
+    return ResponseEntity.ok(directories);
+  }
 
-    @GetMapping("/page")
-    @Operation(
-            summary = "Get all directories paginated",
-            description = "Retrieves directories with pagination support.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Successful retrieval",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = CustomPage.class))),
-                @ApiResponse(responseCode = "400", description = "Invalid pagination parameters", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<CustomPage<DirectoryDto>> findAllPaginated(
-            @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10") int size,
-            @Parameter(description = "Search term") @RequestParam(defaultValue = "") String search,
-            @Parameter(description = "Page number (starting from 0)", example = "0") @RequestParam(defaultValue = "0")
-                    int page,
-            @Parameter(description = "Sort field", example = "id") @RequestParam(defaultValue = "id", required = false)
-                    String sort,
-            @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
-                    @RequestParam(defaultValue = "ASC")
-                    String sortDirection,
-            @Parameter(description = "Directory type") @RequestParam(required = false) DirectoryType type) {
+  @GetMapping("/page")
+  @Operation(
+      summary = "Get all directories paginated",
+      description = "Retrieves directories with pagination support.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Successful retrieval",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = CustomPage.class))),
+        @ApiResponse(
+            responseCode = "400",
+            description = "Invalid pagination parameters",
+            content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<CustomPage<DirectoryDto>> findAllPaginated(
+      @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10")
+          int size,
+      @Parameter(description = "Search term") @RequestParam(defaultValue = "") String search,
+      @Parameter(description = "Page number (starting from 0)", example = "0")
+          @RequestParam(defaultValue = "0")
+          int page,
+      @Parameter(description = "Sort field", example = "id")
+          @RequestParam(defaultValue = "id", required = false)
+          String sort,
+      @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
+          @RequestParam(defaultValue = "ASC")
+          String sortDirection,
+      @Parameter(description = "Directory type") @RequestParam(required = false)
+          DirectoryType type) {
 
-        Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
+    Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
-        Page<DirectoryDto> directories =
-                this.directoryUseCases.findAll(pageable, search, type).map(directoryMapper::toDto);
-        return ResponseEntity.ok(PageMapper.toCustomPage(directories));
-    }
+    Page<DirectoryDto> directories =
+        this.directoryUseCases.findAll(pageable, search, type).map(directoryMapper::toDto);
+    return ResponseEntity.ok(PageMapper.toCustomPage(directories));
+  }
 
-    @GetMapping("/{id}")
-    @Operation(summary = "Get directory by ID", description = "Retrieves a specific directory by their ID.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Successful retrieval",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "404", description = "Psychologist not found", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<DirectoryDto> findById(
-            @Parameter(description = "ID of the directory to be retrieved", required = true) @PathVariable UUID id) {
-        return new ResponseEntity<>(directoryMapper.toDto(directoryUseCases.findById(id)), HttpStatus.OK);
-    }
+  @GetMapping("/{id}")
+  @Operation(
+      summary = "Get directory by ID",
+      description = "Retrieves a specific directory by their ID.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Successful retrieval",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Psychologist not found",
+            content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<DirectoryDto> findById(
+      @Parameter(description = "ID of the directory to be retrieved", required = true) @PathVariable
+          UUID id) {
+    return new ResponseEntity<>(
+        directoryMapper.toDto(directoryUseCases.findById(id)), HttpStatus.OK);
+  }
 
-    @PostMapping
-    @Operation(summary = "Create directory", description = "Creates a new directory.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "201",
-                        description = "Psychologist created successfully",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<DirectoryDto> create(@RequestBody DirectoryRequestDto directoryDto) {
-        return new ResponseEntity<>(
-                directoryMapper.toDto(directoryUseCases.create(directoryMapper.toModelFromRequest(directoryDto))),
-                HttpStatus.CREATED);
-    }
+  @PostMapping
+  @Operation(summary = "Create directory", description = "Creates a new directory.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "201",
+            description = "Psychologist created successfully",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<DirectoryDto> create(@RequestBody DirectoryRequestDto directoryDto) {
+    return new ResponseEntity<>(
+        directoryMapper.toDto(
+            directoryUseCases.create(directoryMapper.toModelFromRequest(directoryDto))),
+        HttpStatus.CREATED);
+  }
 
-    @PostMapping("/batch")
-    @Operation(summary = "Create multiple directories", description = "Creates multiple directories in a batch.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "201",
-                        description = "Psychologists created successfully",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<List<DirectoryDto>> batchCreate(@RequestBody List<DirectoryRequestDto> directoryDtos) {
-        List<DirectoryDto> directories = this.directoryUseCases
-                .batchCreate(directoryDtos.stream()
-                        .map(directoryMapper::toModelFromRequest)
-                        .toList())
-                .stream()
-                .map(directoryMapper::toDto)
-                .toList();
-        return ResponseEntity.ok(directories);
-    }
+  @PostMapping("/batch")
+  @Operation(
+      summary = "Create multiple directories",
+      description = "Creates multiple directories in a batch.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "201",
+            description = "Psychologists created successfully",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<List<DirectoryDto>> batchCreate(
+      @RequestBody List<DirectoryRequestDto> directoryDtos) {
+    List<DirectoryDto> directories =
+        this.directoryUseCases
+            .batchCreate(directoryDtos.stream().map(directoryMapper::toModelFromRequest).toList())
+            .stream()
+            .map(directoryMapper::toDto)
+            .toList();
+    return ResponseEntity.ok(directories);
+  }
 
-    @PutMapping
-    @Operation(summary = "Update directory", description = "Updates an existing directory's details.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Psychologist updated successfully",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
-                @ApiResponse(responseCode = "404", description = "Psychologist not found", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<DirectoryDto> update(@RequestBody DirectoryUpdateRequest directoryDto) {
-        return new ResponseEntity<>(
-                directoryMapper.toDto(directoryUseCases.update(directoryMapper.toModelFromUpdateRequest(directoryDto))),
-                HttpStatus.OK);
-    }
+  @PutMapping
+  @Operation(summary = "Update directory", description = "Updates an existing directory's details.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Psychologist updated successfully",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(responseCode = "400", description = "Invalid input data", content = @Content),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Psychologist not found",
+            content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<DirectoryDto> update(@RequestBody DirectoryUpdateRequest directoryDto) {
+    return new ResponseEntity<>(
+        directoryMapper.toDto(
+            directoryUseCases.update(directoryMapper.toModelFromUpdateRequest(directoryDto))),
+        HttpStatus.OK);
+  }
 
-    @DeleteMapping("/{id}")
-    @Operation(summary = "Delete directory", description = "Deletes a directory by their ID.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(responseCode = "204", description = "Psychologist deleted successfully"),
-                @ApiResponse(responseCode = "404", description = "Psychologist not found", content = @Content),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<Void> deleteById(
-            @Parameter(description = "ID of the directory to be deleted", required = true) @PathVariable UUID id) {
-        directoryUseCases.deleteById(id);
-        return ResponseEntity.noContent().build();
-    }
+  @DeleteMapping("/{id}")
+  @Operation(summary = "Delete directory", description = "Deletes a directory by their ID.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(responseCode = "204", description = "Psychologist deleted successfully"),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Psychologist not found",
+            content = @Content),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<Void> deleteById(
+      @Parameter(description = "ID of the directory to be deleted", required = true) @PathVariable
+          UUID id) {
+    directoryUseCases.deleteById(id);
+    return ResponseEntity.noContent().build();
+  }
 
-    @DeleteMapping("/all")
-    @Operation(summary = "Delete all directories", description = "Deletes all directories.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(responseCode = "204", description = "directories deleted successfully"),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<Void> deleteAll() {
-        directoryUseCases.deleteAll();
-        return ResponseEntity.noContent().build();
-    }
+  @DeleteMapping("/all")
+  @Operation(summary = "Delete all directories", description = "Deletes all directories.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(responseCode = "204", description = "directories deleted successfully"),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<Void> deleteAll() {
+    directoryUseCases.deleteAll();
+    return ResponseEntity.noContent().build();
+  }
 
-    @GetMapping("/all/grouped")
-    @Operation(
-            summary = "Get all directories grouped",
-            description = "Retrieves a list of all directories grouped by their type.")
-    @ApiResponses(
-            value = {
-                @ApiResponse(
-                        responseCode = "200",
-                        description = "Successful retrieval",
-                        content =
-                                @Content(
-                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                        schema = @Schema(implementation = DirectoryDto.class))),
-                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
-            })
-    public ResponseEntity<Map<DirectoryType, List<DirectoryDto>>> findAllGrouped() {
-        Map<DirectoryType, List<DirectoryDto>> directories = this.directoryUseCases.findAll().stream()
-                .map(directoryMapper::toDto)
-                .collect(Collectors.groupingBy(DirectoryDto::type));
-        return ResponseEntity.ok(directories);
-    }
+  @GetMapping("/all/grouped")
+  @Operation(
+      summary = "Get all directories grouped",
+      description = "Retrieves a list of all directories grouped by their type.")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Successful retrieval",
+            content =
+                @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(implementation = DirectoryDto.class))),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content)
+      })
+  public ResponseEntity<Map<DirectoryType, List<DirectoryDto>>> findAllGrouped() {
+    Map<DirectoryType, List<DirectoryDto>> directories =
+        this.directoryUseCases.findAll().stream()
+            .map(directoryMapper::toDto)
+            .collect(Collectors.groupingBy(DirectoryDto::type));
+    return ResponseEntity.ok(directories);
+  }
 }

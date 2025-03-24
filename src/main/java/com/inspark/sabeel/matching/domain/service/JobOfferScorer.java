@@ -30,9 +30,11 @@ public class JobOfferScorer {
       score += LOCATION_WEIGHT;
     }
 
-    if (education.getTypeOfEducation().equals(jobOffer.getRequiredDiploma())) {
-      matchingCriteria.add("diploma");
-      score += EDUCATION_WEIGHT;
+    if (education != null && education.getTypeOfEducation() != null) {
+      if (education.getTypeOfEducation().equals(jobOffer.getRequiredDiploma())) {
+        matchingCriteria.add("diploma");
+        score += EDUCATION_WEIGHT;
+      }
     } else {
       missingUserData.add("diploma");
     }
