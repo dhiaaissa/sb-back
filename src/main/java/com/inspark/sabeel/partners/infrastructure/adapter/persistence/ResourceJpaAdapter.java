@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.*;
 import com.inspark.sabeel.partners.domain.port.output.Resources;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.ResourceSpecification;
@@ -164,8 +165,8 @@ public class ResourceJpaAdapter implements Resources {
     }
 
     @Override
-    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
-        Specification<SocialSupportEntity> spec = ResourceSpecification.searchSocialSupport(search);
+    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable, SocialSupportType type) {
+        Specification<SocialSupportEntity> spec = ResourceSpecification.searchSocialSupport(search, type);
         return socialSupportRepository.findAll(spec, pageable).map(resourceMapper::toSocialSupport);
     }
 

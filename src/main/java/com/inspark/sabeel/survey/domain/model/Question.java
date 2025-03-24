@@ -14,10 +14,10 @@ import lombok.Setter;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Question extends AbstractAuditingModel {
-  private UUID id;
-  private String value;
-  private Integer order;
-  private QuestionType type;
-  private Survey survey;
-  private List<Option> options;
+    private UUID id;
+    private String value;
+    private Integer order;
+    private QuestionType type;
+    private Survey survey;
+    private List<Option> options;
 }

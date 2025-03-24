@@ -22,5 +22,5 @@ public record AddFinancialSupportDto(
         @NotNull(message = "Partner ID should not be null") UUID partnerId,
         @NotNull(message = "Type should not be null") FinancialSupportType type,
         @NotNull(message = "Start date should not be null") LocalDate startDate,
-        @NotNull(message = "End date should not be null") LocalDate endDate,
+        @Nullable LocalDate endDate,
         @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link) {}

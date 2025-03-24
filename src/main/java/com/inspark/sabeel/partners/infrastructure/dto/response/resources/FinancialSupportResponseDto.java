@@ -2,6 +2,7 @@ package com.inspark.sabeel.partners.infrastructure.dto.response.resources;
 
 import com.inspark.sabeel.partners.domain.enums.resources.FinancialSupportType;
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerForOpportunityDto;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -13,4 +14,6 @@ public record FinancialSupportResponseDto(
         LocalDate startDate,
         LocalDate endDate,
         String link,
-        PartnerForOpportunityDto partner) {}
+        PartnerForOpportunityDto partner,
+        Instant createdAt,
+        Instant updatedAt) {}

@@ -24,69 +24,68 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class DirectoryJpaAdapter implements Directories {
 
-  private final DirectoryRepository directoryRepository;
-  private final DirectoryMapper mapper;
+    private final DirectoryRepository directoryRepository;
+    private final DirectoryMapper mapper;
 
-  @Override
-  public Directory create(Directory directory) {
-    DirectoryEntity directoryEntity = mapper.toEntity(directory);
-    return mapper.toModel(directoryRepository.save(directoryEntity));
-  }
-
-  @Override
-  public Directory update(Directory directory) {
-    try {
-      DirectoryEntity directoryEntity =
-          directoryRepository
-              .findById(directory.getId())
-              .orElseThrow(
-                  () ->
-                      new NotFoundException(
-                          NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
-      directoryEntity = mapper.partialUpdate(directory, directoryEntity);
-      return mapper.toModel(directoryRepository.save(directoryEntity));
-    } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
-      throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+    @Override
+    public Directory create(Directory directory) {
+        DirectoryEntity directoryEntity = mapper.toEntity(directory);
+        return mapper.toModel(directoryRepository.save(directoryEntity));
     }
-  }
 
-  @Override
-  public Optional<Directory> findById(UUID id) {
-    return directoryRepository.findById(id).map(mapper::toModel);
-  }
+    @Override
+    public Directory update(Directory directory) {
+        try {
+            DirectoryEntity directoryEntity = directoryRepository
+                    .findById(directory.getId())
+                    .orElseThrow(() ->
+                            new NotFoundException(NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
+            directoryEntity = mapper.partialUpdate(directory, directoryEntity);
+            return mapper.toModel(directoryRepository.save(directoryEntity));
+        } catch (ObjectOptimisticLockingFailureException | StaleObjectStateException ex) {
+            throw new ConflictException(ConflictException.ConflictExceptionType.CONFLICT_LOCK_VERSION);
+        }
+    }
 
-  @Override
-  public void deleteById(UUID id) {
-    directoryRepository.deleteById(id);
-  }
+    @Override
+    public Optional<Directory> findById(UUID id) {
+        return directoryRepository.findById(id).map(mapper::toModel);
+    }
 
-  @Override
-  public void deleteAll() {
-    directoryRepository.deleteAll();
-  }
+    @Override
+    public void deleteById(UUID id) {
+        directoryRepository.deleteById(id);
+    }
 
-  @Override
-  public List<Directory> findAll() {
-    return this.directoryRepository.findAll().stream().map(mapper::toModel).toList();
-  }
+    @Override
+    public void deleteAll() {
+        directoryRepository.deleteAll();
+    }
 
-  @Override
-  public List<Directory> findAllByType(DirectoryType type) {
-    return this.directoryRepository.findAllByType(type).stream().map(mapper::toModel).toList();
-  }
+    @Override
+    public List<Directory> findAll() {
+        return this.directoryRepository.findAll().stream().map(mapper::toModel).toList();
+    }
 
-  @Override
-  public List<Directory> batchCreate(List<Directory> directories) {
-    return this.directoryRepository
-        .saveAll(directories.stream().map(mapper::toEntity).toList())
-        .stream()
-        .map(mapper::toModel)
-        .toList();
-  }
+    @Override
+    public List<Directory> findAllByType(DirectoryType type) {
+        return this.directoryRepository.findAllByType(type).stream()
+                .map(mapper::toModel)
+                .toList();
+    }
 
-  @Override
-  public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
-    Specification<DirectoryEntity> spec = DirectorySpecification.search(search, type);
-    return directoryRepository.findAll(spec, pageable).map(mapper::toModel);
-  }
+    @Override
+    public List<Directory> batchCreate(List<Directory> directories) {
+        return this.directoryRepository
+                .saveAll(directories.stream().map(mapper::toEntity).toList())
+                .stream()
+                .map(mapper::toModel)
+                .toList();
+    }
+
+    @Override
+    public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
+        Specification<DirectoryEntity> spec = DirectorySpecification.search(search, type);
+        return directoryRepository.findAll(spec, pageable).map(mapper::toModel);
+    }
 }

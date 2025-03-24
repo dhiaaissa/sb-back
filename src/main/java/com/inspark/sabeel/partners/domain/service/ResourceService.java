@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.*;
 import com.inspark.sabeel.partners.domain.port.input.ResourceUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
@@ -62,8 +63,8 @@ public class ResourceService implements ResourceUseCases {
     }
 
     @Override
-    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable) {
-        return resources.findAllSocialSupportPaginated(search, pageable);
+    public Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable, SocialSupportType type) {
+        return resources.findAllSocialSupportPaginated(search, pageable, type);
     }
 
     @Override

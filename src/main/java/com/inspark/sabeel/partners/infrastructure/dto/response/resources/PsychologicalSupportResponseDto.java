@@ -2,6 +2,7 @@ package com.inspark.sabeel.partners.infrastructure.dto.response.resources;
 
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerForOpportunityDto;
 import com.inspark.sabeel.shared.entity.Location;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -15,4 +16,6 @@ public record PsychologicalSupportResponseDto(
         LocalDate date,
         int duration,
         String responsible,
-        PartnerForOpportunityDto partner) {}
+        PartnerForOpportunityDto partner,
+        Instant createdAt,
+        Instant updatedAt) {}
