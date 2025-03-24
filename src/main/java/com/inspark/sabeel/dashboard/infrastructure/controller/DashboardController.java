@@ -3,6 +3,7 @@ package com.inspark.sabeel.dashboard.infrastructure.controller;
 import com.inspark.sabeel.dashboard.domain.model.DashboardSummary;
 import com.inspark.sabeel.dashboard.domain.model.DomainStatistics;
 import com.inspark.sabeel.dashboard.domain.model.MatchingStats;
+import com.inspark.sabeel.dashboard.domain.model.Statistics;
 import com.inspark.sabeel.dashboard.domain.service.CommonDashboardService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -31,5 +32,10 @@ public class DashboardController {
     @GetMapping("/matching/by-domain")
     public ResponseEntity<List<DomainStatistics>> getMatchedJobOffersByDomain() {
         return ResponseEntity.ok(commonDashboardService.getMatchedJobOffersByDomain());
+    }
+
+    @GetMapping("/matching/job-offers/by-city")
+    public ResponseEntity<List<Statistics>> getMatchedJobOffersByCity() {
+        return ResponseEntity.ok(commonDashboardService.getMatchedJobOffersByCity());
     }
 }

@@ -42,4 +42,6 @@ public interface UserUseCases {
     void updateNotificationPreference(UUID id, NotificationPreference notificationPreference);
 
     User uploadPersonalInformation(UUID id, UploadProfileRequest uploadProfileRequest);
+
+    User findCurrentUser(UUID id);
 }

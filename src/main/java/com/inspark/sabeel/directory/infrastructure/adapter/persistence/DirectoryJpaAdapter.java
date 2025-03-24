@@ -68,6 +68,13 @@ public class DirectoryJpaAdapter implements Directories {
     }
 
     @Override
+    public List<Directory> findAllByType(DirectoryType type) {
+        return this.directoryRepository.findAllByType(type).stream()
+                .map(mapper::toModel)
+                .toList();
+    }
+
+    @Override
     public List<Directory> batchCreate(List<Directory> directories) {
         return this.directoryRepository
                 .saveAll(directories.stream().map(mapper::toEntity).toList())

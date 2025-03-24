@@ -6,14 +6,24 @@ import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.ForbiddenException;
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.profilling.domain.model.Education;
+import com.inspark.sabeel.profilling.domain.model.WorkExperience;
+import com.inspark.sabeel.profilling.domain.port.output.Educations;
+import com.inspark.sabeel.profilling.domain.port.output.UserConstraints;
+import com.inspark.sabeel.profilling.domain.port.output.UserTrainings;
+import com.inspark.sabeel.profilling.domain.port.output.WorkExperiences;
 import com.inspark.sabeel.shared.annotation.DomainService;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.model.UserMetaData;
 import com.inspark.sabeel.users.domain.port.input.UserUseCases;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.request.UploadProfileRequest;
+import com.inspark.sabeel.users.infrastructure.mapper.UserMapper;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,6 +35,11 @@ public class UserService implements UserUseCases {
     private final Users users;
     private final CloudStorage cloudStorage;
     private final IdentityProviderService identityProviderService;
+    private final Educations educations;
+    private final WorkExperiences workExperiences;
+    private final UserConstraints userConstraints;
+    private final UserTrainings userTrainings;
+    private final UserMapper userMapper;
 
     @Override
     public User findById(UUID id) {
@@ -107,5 +122,104 @@ public class UserService implements UserUseCases {
         user.setVillageName(uploadProfileRequest.villageName());
         user.setLocation(uploadProfileRequest.location());
         return users.update(user);
+    }
+
+    @Override
+    public User findCurrentUser(UUID id) {
+        Education education = educations.getByUserId(id);
+        WorkExperience workExperience = workExperiences.getByUserId(id);
+        //    UserTraining userTraining = userTrainings.getByUserId(id);
+        //    UserConstraint userConstraint = userConstraints.getByUserId(id);
+
+        User baseUser = users.findById(id)
+                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+
+        List<String> filledFields = new ArrayList<>();
+        List<String> missingFields = new ArrayList<>();
+
+        int totalCriteria = 9;
+        int filledCount = 0;
+
+        // Check education.
+        if (education != null && education.getTypeOfEducation() != null) {
+            filledFields.add("education");
+            filledCount++;
+        } else {
+            missingFields.add("education");
+        }
+
+        // Check training.
+        //    if (userTraining != null
+        //        && Boolean.TRUE.equals(userTraining.getHasTraining())
+        //        && userTraining.getTrainingName() != null) {
+        //      filledFields.add("training");
+        //      filledCount++;
+        //    } else {
+        //      missingFields.add("training");
+        //    }
+
+        // Check work experience.
+        if (workExperience != null
+                && Boolean.TRUE.equals(workExperience.getHasWorkExperience())
+                && workExperience.getWorkCategory() != null) {
+            filledFields.add("workExperience");
+            filledCount++;
+        } else {
+            missingFields.add("workExperience");
+        }
+
+        // Check constraints.
+        //    if (userConstraint != null && userConstraint.getConstraintsType() != null) {
+        //      filledFields.add("constraint");
+        //      filledCount++;
+        //    } else {
+        //      missingFields.add("constraint");
+        //    }
+
+        // Check each profile field individually.
+        if (baseUser.getGender() != null) {
+            filledFields.add("gender");
+            filledCount++;
+        } else {
+            missingFields.add("gender");
+        }
+
+        if (baseUser.getLocation() != null) {
+            filledFields.add("location");
+            filledCount++;
+        } else {
+            missingFields.add("location");
+        }
+
+        if (baseUser.getDateOfBirth() != null) {
+            filledFields.add("dateOfBirth");
+            filledCount++;
+        } else {
+            missingFields.add("dateOfBirth");
+        }
+
+        if (baseUser.getMaritalStatus() != null) {
+            filledFields.add("maritalStatus");
+            filledCount++;
+        } else {
+            missingFields.add("maritalStatus");
+        }
+
+        if (baseUser.getVillageName() != null) {
+            filledFields.add("villageName");
+            filledCount++;
+        } else {
+            missingFields.add("villageName");
+        }
+
+        // Compute progress as a percentage.
+        double profilingProgress = (filledCount * 100.0) / totalCriteria;
+        profilingProgress = Math.round(profilingProgress * 100.0) / 100.0;
+
+        UserMetaData userMetaData = userMapper.toUserMetaData(baseUser);
+        userMetaData.setFilledFields(filledFields);
+        userMetaData.setProfilingProgress(profilingProgress);
+        userMetaData.setMissingFields(missingFields);
+        return userMetaData;
     }
 }

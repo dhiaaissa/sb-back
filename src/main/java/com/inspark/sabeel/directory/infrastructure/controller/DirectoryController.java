@@ -50,8 +50,9 @@ public class DirectoryController {
                                         schema = @Schema(implementation = DirectoryDto.class))),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<List<DirectoryDto>> findAll() {
-        List<DirectoryDto> directories = this.directoryUseCases.findAll().stream()
+    public ResponseEntity<List<DirectoryDto>> findAll(
+            @Parameter(description = "Directory type") @RequestParam(required = false) DirectoryType type) {
+        List<DirectoryDto> directories = this.directoryUseCases.findAll(type).stream()
                 .map(directoryMapper::toDto)
                 .toList();
         return ResponseEntity.ok(directories);

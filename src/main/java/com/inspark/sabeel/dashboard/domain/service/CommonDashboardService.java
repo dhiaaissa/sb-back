@@ -3,6 +3,7 @@ package com.inspark.sabeel.dashboard.domain.service;
 import com.inspark.sabeel.dashboard.domain.model.DashboardSummary;
 import com.inspark.sabeel.dashboard.domain.model.DomainStatistics;
 import com.inspark.sabeel.dashboard.domain.model.MatchingStats;
+import com.inspark.sabeel.dashboard.domain.model.Statistics;
 import com.inspark.sabeel.matching.infrastructure.repository.MatchedJobOfferRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.JobOfferRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
@@ -80,6 +81,25 @@ public class CommonDashboardService {
                     Long count = (Long) result[1];
                     double percentage = Math.round((double) count / totalCount * 1000.0) / 10.0;
                     return new DomainStatistics(domain, count, percentage);
+                })
+                .collect(Collectors.toList());
+    }
+
+    public List<Statistics> getMatchedJobOffersByCity() {
+        List<Object[]> results = matchedJobOfferRepository.countByLocationCity();
+
+        long totalCount = results.stream().mapToLong(result -> (Long) result[1]).sum();
+
+        if (totalCount == 0) {
+            return List.of();
+        }
+
+        return results.stream()
+                .map(result -> {
+                    String city = (String) result[0];
+                    Long count = (Long) result[1];
+                    double percentage = Math.round((double) count / totalCount * 1000.0) / 10.0;
+                    return new Statistics(city, count, String.valueOf(percentage));
                 })
                 .collect(Collectors.toList());
     }

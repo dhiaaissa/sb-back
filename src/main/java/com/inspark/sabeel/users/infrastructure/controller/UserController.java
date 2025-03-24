@@ -73,9 +73,12 @@ public class UserController {
                 @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<UserDto> findMe() {
+    public ResponseEntity<User> findMe() {
+        //    UUID id = getCurrentAuthenticatedUserId();
+        //    return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findCurrentUser(id)));
+
         UUID id = getCurrentAuthenticatedUserId();
-        return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findById(id)));
+        return ResponseEntity.ok(usersUseCases.findCurrentUser(id));
     }
 
     @PatchMapping("/update-profile")

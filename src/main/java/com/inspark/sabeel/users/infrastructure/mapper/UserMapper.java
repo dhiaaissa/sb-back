@@ -6,6 +6,7 @@ import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.shared.DoIgnore;
 import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.model.UserMetaData;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.response.*;
 import com.inspark.sabeel.users.infrastructure.entity.AdminEntity;
@@ -32,6 +33,8 @@ public abstract class UserMapper {
     public abstract UserEntity toUserFromAuthUsedr(AuthUser authUser);
 
     public abstract AdminEntity toAdminFromAuthUsedr(AuthUser authUser);
+
+    public abstract UserMetaData toUserMetaData(User user);
 
     @DoIgnore
     public User toUser(UserEntity userEntity) {

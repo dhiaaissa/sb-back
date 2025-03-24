@@ -47,6 +47,14 @@ public class DirectoryService implements DirectoryUseCases {
     }
 
     @Override
+    public List<Directory> findAll(DirectoryType type) {
+        if (type == null) {
+            return directories.findAll();
+        }
+        return directories.findAllByType(type);
+    }
+
+    @Override
     public List<Directory> findAll() {
         return directories.findAll();
     }

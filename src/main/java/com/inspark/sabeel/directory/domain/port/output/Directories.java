@@ -21,6 +21,8 @@ public interface Directories {
 
     List<Directory> findAll();
 
+    List<Directory> findAllByType(DirectoryType type);
+
     List<Directory> batchCreate(List<Directory> directories);
 
     Page<Directory> findAll(Pageable pageable, String search, DirectoryType type);

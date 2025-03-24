@@ -18,4 +18,7 @@ public interface MatchedJobOfferRepository extends JpaRepository<MatchedJobOffer
             + "GROUP BY jo.domain "
             + "ORDER BY count DESC LIMIT 10")
     List<Object[]> countMatchedJobOffersByDomain();
+
+    @Query("SELECT o.jobOffer.location.city, COUNT(o) FROM MatchedJobOfferEntity o GROUP BY o.jobOffer.location.city")
+    List<Object[]> countByLocationCity();
 }

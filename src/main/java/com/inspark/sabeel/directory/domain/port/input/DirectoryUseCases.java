@@ -49,6 +49,8 @@ public interface DirectoryUseCases {
      *
      * @return a list of all Directories
      */
+    List<Directory> findAll(DirectoryType type);
+
     List<Directory> findAll();
 
     /**
