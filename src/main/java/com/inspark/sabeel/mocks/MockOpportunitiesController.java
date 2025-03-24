@@ -56,10 +56,10 @@ public class MockOpportunitiesController {
     trainingRepository.saveAll(trainingEntities);
   }
 
-  @DeleteMapping("/job-offers")
-  public void deleteJobOffers() {
-    jobOfferRepository.deleteAll();
-  }
+  //  @DeleteMapping("/job-offers")
+  //  public void deleteJobOffers() {
+  //    jobOfferRepository.deleteAll();
+  //  }
 
   @PostMapping("/job-offers")
   public void createJobOffers(@RequestParam(name = "count", defaultValue = "50") Integer count) {
