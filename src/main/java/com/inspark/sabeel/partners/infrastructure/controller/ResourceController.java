@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.infrastructure.controller;
 
 import com.inspark.sabeel.partners.domain.enums.ResourceType;
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
 import com.inspark.sabeel.partners.domain.model.Resource;
@@ -186,10 +187,11 @@ public class ResourceController {
             @RequestParam(defaultValue = "") String search,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "id", required = false) String sort,
-            @RequestParam(defaultValue = "ASC") String sortDirection) {
+            @RequestParam(defaultValue = "ASC") String sortDirection,
+            @RequestParam(defaultValue = "type") SocialSupportType type) {
         Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
         Page<SocialSupportResponseDto> socialSupports = resourceUseCases
-                .findAllSocialSupportPaginated(search, pageable)
+                .findAllSocialSupportPaginated(search, pageable, type)
                 .map(resourceMapper::toSocialSupportDto);
         return ResponseEntity.ok(PageMapper.toCustomPage(socialSupports));
     }

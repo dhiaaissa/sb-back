@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.domain.port.output;
 
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
 import com.inspark.sabeel.partners.domain.model.Resource;
@@ -26,7 +27,7 @@ public interface Resources {
 
     Map<String, List<Resource>> getAllByTypeGrouped();
 
-    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
+    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable, SocialSupportType type);
 
     Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
 
