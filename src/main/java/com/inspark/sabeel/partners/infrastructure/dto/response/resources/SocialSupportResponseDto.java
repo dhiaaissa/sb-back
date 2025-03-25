@@ -3,6 +3,7 @@ package com.inspark.sabeel.partners.infrastructure.dto.response.resources;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.infrastructure.dto.response.PartnerForOpportunityDto;
 import com.inspark.sabeel.shared.entity.Location;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -17,4 +18,6 @@ public record SocialSupportResponseDto(
         String organizer,
         Location location,
         LocalDate date,
-        PartnerForOpportunityDto partner) {}
+        PartnerForOpportunityDto partner,
+        Instant createdAt,
+        Instant updatedAt) {}

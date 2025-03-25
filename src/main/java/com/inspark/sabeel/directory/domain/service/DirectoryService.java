@@ -16,58 +16,56 @@ import org.springframework.data.domain.Pageable;
 @RequiredArgsConstructor
 public class DirectoryService implements DirectoryUseCases {
 
-  private final Directories directories;
+    private final Directories directories;
 
-  @Override
-  public Directory create(Directory directory) {
-    return directories.create(directory);
-  }
-
-  @Override
-  public Directory update(Directory directory) {
-    return directories.update(directory);
-  }
-
-  @Override
-  public Directory findById(UUID id) {
-    return directories
-        .findById(id)
-        .orElseThrow(
-            () ->
-                new NotFoundException(
-                    NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
-  }
-
-  @Override
-  public void deleteById(UUID id) {
-    directories.deleteById(id);
-  }
-
-  @Override
-  public void deleteAll() {
-    directories.deleteAll();
-  }
-
-  @Override
-  public List<Directory> findAll(DirectoryType type) {
-    if (type == null) {
-      return directories.findAll();
+    @Override
+    public Directory create(Directory directory) {
+        return directories.create(directory);
     }
-    return directories.findAllByType(type);
-  }
 
-  @Override
-  public List<Directory> findAll() {
-    return directories.findAll();
-  }
+    @Override
+    public Directory update(Directory directory) {
+        return directories.update(directory);
+    }
 
-  @Override
-  public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
-    return directories.findAll(pageable, search, type);
-  }
+    @Override
+    public Directory findById(UUID id) {
+        return directories
+                .findById(id)
+                .orElseThrow(
+                        () -> new NotFoundException(NotFoundException.NotFoundExceptionType.PSYCHOLOGIST_NOT_FOUND));
+    }
 
-  @Override
-  public List<Directory> batchCreate(List<Directory> directories) {
-    return this.directories.batchCreate(directories);
-  }
+    @Override
+    public void deleteById(UUID id) {
+        directories.deleteById(id);
+    }
+
+    @Override
+    public void deleteAll() {
+        directories.deleteAll();
+    }
+
+    @Override
+    public List<Directory> findAll(DirectoryType type) {
+        if (type == null) {
+            return directories.findAll();
+        }
+        return directories.findAllByType(type);
+    }
+
+    @Override
+    public List<Directory> findAll() {
+        return directories.findAll();
+    }
+
+    @Override
+    public Page<Directory> findAll(Pageable pageable, String search, DirectoryType type) {
+        return directories.findAll(pageable, search, type);
+    }
+
+    @Override
+    public List<Directory> batchCreate(List<Directory> directories) {
+        return this.directories.batchCreate(directories);
+    }
 }

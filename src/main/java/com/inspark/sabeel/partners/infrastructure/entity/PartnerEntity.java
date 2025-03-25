@@ -33,6 +33,9 @@ public class PartnerEntity extends AbstractAuditingEntity {
     @Column(name = "name", nullable = false)
     private String name;
 
+    @Column(name = "partner_city")
+    private String partnerCity;
+
     @Column(name = "location")
     @Embedded
     private Location location;

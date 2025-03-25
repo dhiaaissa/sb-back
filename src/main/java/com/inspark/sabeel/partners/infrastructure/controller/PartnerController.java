@@ -123,6 +123,38 @@ public class PartnerController {
         return ResponseEntity.ok(partnerMapper.toDto(partner));
     }
 
+    @GetMapping("/by-city")
+    @Operation(
+            summary = "Get all partners paginated filtered by city",
+            description = "Retrieves partners with pagination, filtered by city, and sorting.")
+    @ApiResponses(
+            value = {
+                @ApiResponse(
+                        responseCode = "200",
+                        description = "Successful retrieval",
+                        content =
+                                @Content(
+                                        mediaType = MediaType.APPLICATION_JSON_VALUE,
+                                        schema = @Schema(implementation = CustomPage.class))),
+                @ApiResponse(responseCode = "400", description = "Invalid pagination parameters", content = @Content),
+                @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
+            })
+    public ResponseEntity<CustomPage<PartnerResponseDto>> findAllPaginatedByCity(
+            @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10") int size,
+            @Parameter(description = "Search term") @RequestParam(defaultValue = "") String city,
+            @Parameter(description = "Page number (starting from 0)", example = "0") @RequestParam(defaultValue = "0")
+                    int page,
+            @Parameter(description = "Sort field", example = "id") @RequestParam(defaultValue = "id", required = false)
+                    String sort,
+            @Parameter(description = "Sort direction (ASC or DESC)", example = "ASC")
+                    @RequestParam(defaultValue = "ASC")
+                    String sortDirection) {
+        Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
+        Page<PartnerResponseDto> partners =
+                partnerUseCases.findAllPaginatedByCity(city, pageable).map(partnerMapper::toDto);
+        return ResponseEntity.ok(PageMapper.toCustomPage(partners));
+    }
+
     @GetMapping
     @Operation(
             summary = "Get all partners paginated",

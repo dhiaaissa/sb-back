@@ -55,12 +55,26 @@ public interface PartnerUseCases {
     Page<Partner> findAllPaginated(String search, Pageable pageable);
 
     /**
+     * Finds all Partner entities by city with pagination.
+     *
+     * @param city the city to filter the results
+     * @param pageable the pagination information
+     * @return a Page containing the found Partner entities
+     */
+    Page<Partner> findAllPaginatedByCity(String city, Pageable pageable);
+
+    /**
      * Finds all Partner entities.
      *
      * @return a list of all Partner entities
      */
     List<Partner> findAll();
 
+    /**
+     * Finds all Partner entities projected by a specific projection.
+     *
+     * @return a list of all Partner projections
+     */
     List<PartnerProjection> findAllProjectedBy();
 
     /**

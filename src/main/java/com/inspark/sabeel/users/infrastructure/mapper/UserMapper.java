@@ -14,36 +14,36 @@ import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import org.mapstruct.*;
 
 @Mapper(
-    unmappedTargetPolicy = ReportingPolicy.IGNORE,
-    componentModel = MappingConstants.ComponentModel.SPRING,
-    nullValuePropertyMappingStrategy = IGNORE)
+        unmappedTargetPolicy = ReportingPolicy.IGNORE,
+        componentModel = MappingConstants.ComponentModel.SPRING,
+        nullValuePropertyMappingStrategy = IGNORE)
 public abstract class UserMapper {
 
-  public abstract UserEntity mapToUserEntity(
-      User user, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract UserEntity mapToUserEntity(
+            User user, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract User mapToUser(
-      UserEntity userEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract User mapToUser(
+            UserEntity userEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  @DoIgnore
-  public UserEntity toUserEntity(User user) {
-    return mapToUserEntity(user, new CycleAvoidingMappingContext());
-  }
+    @DoIgnore
+    public UserEntity toUserEntity(User user) {
+        return mapToUserEntity(user, new CycleAvoidingMappingContext());
+    }
 
-  public abstract UserEntity toUserFromAuthUsedr(AuthUser authUser);
+    public abstract UserEntity toUserFromAuthUsedr(AuthUser authUser);
 
-  public abstract AdminEntity toAdminFromAuthUsedr(AuthUser authUser);
+    public abstract AdminEntity toAdminFromAuthUsedr(AuthUser authUser);
 
-  public abstract UserMetaData toUserMetaData(User user);
+    public abstract UserMetaData toUserMetaData(User user);
 
-  @DoIgnore
-  public User toUser(UserEntity userEntity) {
-    return mapToUser(userEntity, new CycleAvoidingMappingContext());
-  }
+    @DoIgnore
+    public User toUser(UserEntity userEntity) {
+        return mapToUser(userEntity, new CycleAvoidingMappingContext());
+    }
 
-  public abstract UserDto toUserDto(User user);
+    public abstract UserDto toUserDto(User user);
 
-  @Mapping(target = "id", ignore = true)
-  public abstract UserEntity updateUserFromProfileUpdateRequest(
-      UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
+    @Mapping(target = "id", ignore = true)
+    public abstract UserEntity updateUserFromProfileUpdateRequest(
+            UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
 }

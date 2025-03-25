@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.domain.port.input;
 
+import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
 import com.inspark.sabeel.partners.domain.model.Resource;
@@ -74,7 +75,7 @@ public interface ResourceUseCases {
      * @param pageable the pagination information
      * @return a paginated list of social support resources
      */
-    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable);
+    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable, SocialSupportType type);
 
     /**
      * Retrieves a paginated list of financial support resources based on a search query.

@@ -91,6 +91,11 @@ public class PartnerService implements PartnerUseCases {
     }
 
     @Override
+    public Page<Partner> findAllPaginatedByCity(String city, Pageable pageable) {
+        return partners.findAllPaginatedbyCity(city, pageable);
+    }
+
+    @Override
     public List<Partner> findAll() {
         return partners.findAll();
     }
