@@ -5,11 +5,8 @@ import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import com.inspark.sabeel.partners.domain.enums.EmploymentType;
 import com.inspark.sabeel.partners.domain.enums.JobOfferType;
 import com.inspark.sabeel.shared.entity.Location;
-import jakarta.annotation.Nullable;
-import java.util.UUID;
 
 public record AddJobOfferDto(
-        @Nullable UUID id,
         String title,
         String description,
         String domain,

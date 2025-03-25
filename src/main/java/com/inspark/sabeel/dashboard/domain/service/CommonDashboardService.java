@@ -78,7 +78,7 @@ public class CommonDashboardService {
     return results.stream()
         .map(
             result -> {
-              String domain = result[0] == null ? "Not Specified" : (String) result[0];
+              String domain = result[0] == null ? "NOT_SPECIFIED" : (String) result[0];
               Long count = (Long) result[1];
               double percentage = Math.round((double) count / totalCount * 1000.0) / 10.0;
               return new DomainStatistics(domain, count, percentage);

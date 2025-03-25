@@ -129,8 +129,8 @@ public class UserService implements UserUseCases {
   public User findCurrentUser(UUID id) {
     Education education = educations.getByUserId(id);
     WorkExperience workExperience = workExperiences.getByUserId(id);
-//    UserTraining userTraining = userTrainings.getByUserId(id);
-//    UserConstraint userConstraint = userConstraints.getByUserId(id);
+    //    UserTraining userTraining = userTrainings.getByUserId(id);
+    //    UserConstraint userConstraint = userConstraints.getByUserId(id);
 
     User baseUser =
         users
@@ -142,7 +142,7 @@ public class UserService implements UserUseCases {
     List<String> filledFields = new ArrayList<>();
     List<String> missingFields = new ArrayList<>();
 
-    int totalCriteria = 9;
+    int totalCriteria = 7;
     int filledCount = 0;
 
     // Check education.
@@ -154,14 +154,14 @@ public class UserService implements UserUseCases {
     }
 
     // Check training.
-//    if (userTraining != null
-//        && Boolean.TRUE.equals(userTraining.getHasTraining())
-//        && userTraining.getTrainingName() != null) {
-//      filledFields.add("training");
-//      filledCount++;
-//    } else {
-//      missingFields.add("training");
-//    }
+    //    if (userTraining != null
+    //        && Boolean.TRUE.equals(userTraining.getHasTraining())
+    //        && userTraining.getTrainingName() != null) {
+    //      filledFields.add("training");
+    //      filledCount++;
+    //    } else {
+    //      missingFields.add("training");
+    //    }
 
     // Check work experience.
     if (workExperience != null
@@ -174,12 +174,12 @@ public class UserService implements UserUseCases {
     }
 
     // Check constraints.
-//    if (userConstraint != null && userConstraint.getConstraintsType() != null) {
-//      filledFields.add("constraint");
-//      filledCount++;
-//    } else {
-//      missingFields.add("constraint");
-//    }
+    //    if (userConstraint != null && userConstraint.getConstraintsType() != null) {
+    //      filledFields.add("constraint");
+    //      filledCount++;
+    //    } else {
+    //      missingFields.add("constraint");
+    //    }
 
     // Check each profile field individually.
     if (baseUser.getGender() != null) {
@@ -226,6 +226,5 @@ public class UserService implements UserUseCases {
     userMetaData.setProfilingProgress(profilingProgress);
     userMetaData.setMissingFields(missingFields);
     return userMetaData;
-
   }
 }

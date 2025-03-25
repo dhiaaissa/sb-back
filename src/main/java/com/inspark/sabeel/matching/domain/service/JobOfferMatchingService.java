@@ -127,12 +127,41 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
       Boolean matchWithCurrentLocation,
       int distance) {
 
+    int multipliedDistance = distance;
+    Page<JobOffer> page;
+    int attemptCount = 0;
+
     if (matchWithCurrentLocation) {
-      return jobOffers.findNearbyJobOffers(currentLatitude, currentLongitude, distance, pageable);
+      page =
+          jobOffers.findNearbyJobOffers(
+              currentLatitude, currentLongitude, multipliedDistance, pageable);
+      while (page.isEmpty() && attemptCount < 5) {
+        multipliedDistance *= 5;
+        page =
+            jobOffers.findNearbyJobOffers(
+                currentLatitude, currentLongitude, multipliedDistance, pageable);
+        attemptCount++;
+      }
     } else {
-      return jobOffers.findNearbyJobOffers(
-          user.getLocation().getLatitude(), user.getLocation().getLongitude(), distance, pageable);
+      page =
+          jobOffers.findNearbyJobOffers(
+              user.getLocation().getLatitude(),
+              user.getLocation().getLongitude(),
+              multipliedDistance,
+              pageable);
+      while (page.isEmpty() && attemptCount < 5) {
+        multipliedDistance *= 5;
+        page =
+            jobOffers.findNearbyJobOffers(
+                user.getLocation().getLatitude(),
+                user.getLocation().getLongitude(),
+                multipliedDistance,
+                pageable);
+        attemptCount++;
+      }
     }
+
+    return page;
   }
 
   private MatchedJobOffer createMatchedJobOffer(
