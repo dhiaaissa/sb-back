@@ -14,13 +14,13 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PsychologicalStateJpaAdapter implements PsychologicalStateRepositoryPort {
 
-    private final PsychologicalStateJpaRepository psychologicalStateJpaRepository;
-    private final PsychologicalStateMapper psychologicalStateMapper;
+  private final PsychologicalStateJpaRepository psychologicalStateJpaRepository;
+  private final PsychologicalStateMapper psychologicalStateMapper;
 
-    @Override
-    public PsychologicalState saveState(PsychologicalState state) {
-        PsychologicalStateEntity entity = psychologicalStateMapper.toEntity(state);
-        psychologicalStateJpaRepository.save(entity);
-        return state;
-    }
+  @Override
+  public PsychologicalState saveState(PsychologicalState state) {
+    PsychologicalStateEntity entity = psychologicalStateMapper.toEntity(state);
+    psychologicalStateJpaRepository.save(entity);
+    return state;
+  }
 }

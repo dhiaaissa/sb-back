@@ -12,9 +12,9 @@ import lombok.Setter;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Option extends AbstractAuditingModel {
-    private UUID id;
-    private String value;
-    private Integer order;
-    private Integer score;
-    private Question question;
+  private UUID id;
+  private String value;
+  private Integer order;
+  private Integer score;
+  private Question question;
 }
