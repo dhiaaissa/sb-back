@@ -7,7 +7,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface QuestionRepository extends JpaRepository<QuestionEntity, UUID> {
-    List<QuestionEntity> findBySurveyId(UUID surveyId);
+  List<QuestionEntity> findBySurveyId(UUID surveyId);
 
-    Optional<QuestionEntity> findBySurveyIdAndOrder(UUID surveyId, Integer order);
+  Optional<QuestionEntity> findBySurveyIdAndOrder(UUID surveyId, Integer order);
 }
