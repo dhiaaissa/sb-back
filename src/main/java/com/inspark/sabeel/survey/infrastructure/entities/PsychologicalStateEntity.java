@@ -14,15 +14,12 @@ import lombok.Setter;
 @RequiredArgsConstructor
 @Table(name = "psychological_state")
 public class PsychologicalStateEntity extends AbstractAuditingEntity {
-    @Id
-    @GeneratedValue
-    private UUID id;
+  @Id @GeneratedValue private UUID id;
 
-    private double score;
-    private String stateDescription;
-    private int totalScore;
-    private int maxPossibleScore;
+  private double score;
+  private String stateDescription;
+  private int totalScore;
+  private int maxPossibleScore;
 
-    @ManyToOne
-    private UserEntity user;
+  @ManyToOne private UserEntity user;
 }

@@ -19,21 +19,19 @@ import lombok.experimental.SuperBuilder;
 @Entity
 public class UserAnswerEntity extends AbstractAuditingEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private UUID id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.AUTO)
+  private UUID id;
 
-    @ManyToOne
-    private UserEntity user;
+  @ManyToOne private UserEntity user;
 
-    @ManyToOne
-    private QuestionEntity question;
+  @ManyToOne private QuestionEntity question;
 
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "option_id")
-    private OptionsEntity option;
+  @ManyToOne(cascade = CascadeType.ALL)
+  @JoinColumn(name = "option_id")
+  private OptionsEntity option;
 
-    @ManyToOne
-    @JoinColumn(name = "survey_id")
-    private SurveyEntity survey;
+  @ManyToOne
+  @JoinColumn(name = "survey_id")
+  private SurveyEntity survey;
 }

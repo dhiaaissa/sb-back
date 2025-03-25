@@ -22,4 +22,6 @@ public interface Partners {
     List<PartnerProjection> findAllProjectedBy();
 
     Page<Partner> findAllPaginated(String search, Pageable pageable);
+
+    Page<Partner> findAllPaginatedbyCity(String city, Pageable pageable);
 }

@@ -20,6 +20,7 @@ public class Partner extends AbstractAuditingModel {
     private List<Training> trainings;
     private String name;
     private Location location;
+    private String partnerCity;
     private String contactName;
     private String contactOccupation;
     private String contactPhone;
