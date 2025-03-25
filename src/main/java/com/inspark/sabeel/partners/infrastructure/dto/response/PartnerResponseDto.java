@@ -9,6 +9,7 @@ import java.util.UUID;
 public record PartnerResponseDto(
         UUID id,
         String name,
+        String partnerCity,
         Location location,
         String contactName,
         String contactOccupation,

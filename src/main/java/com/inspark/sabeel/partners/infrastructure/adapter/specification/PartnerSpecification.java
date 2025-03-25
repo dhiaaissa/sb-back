@@ -28,4 +28,12 @@ public class PartnerSpecification {
                             criteriaBuilder.lower(root.get(LOCATION).get("country")), likePattern));
         };
     }
+
+    public static Specification<PartnerEntity> searchByCity(String city) {
+        return (root, query, criteriaBuilder) -> {
+            String likePattern = "%" + city.toLowerCase() + "%";
+            return criteriaBuilder.or(
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("partnerCity")), likePattern));
+        };
+    }
 }

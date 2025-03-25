@@ -8,6 +8,7 @@ import java.util.UUID;
 public record PartnerForOpportunityDto(
         UUID id,
         String name,
+        String partnerCity,
         Location location,
         String contactName,
         String contactOccupation,

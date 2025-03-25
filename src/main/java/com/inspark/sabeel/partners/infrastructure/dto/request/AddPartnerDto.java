@@ -11,7 +11,8 @@ public record AddPartnerDto(
                 @NotBlank(message = "Name cannot be blank")
                 @Size(min = 3, message = "Name must be at least 3 characters long")
                 String name,
-        Location location,
+        @NotNull(message = "Location is required") Location location,
+        @NotNull(message = "Partner City is required") String partnerCity,
         @NotNull(message = "Contact name is required")
                 @NotBlank(message = "Contact name cannot be blank")
                 @Size(min = 2, message = "Contact name must be at least 2 characters long")
