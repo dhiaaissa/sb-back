@@ -186,4 +186,14 @@ public class SurveyService implements SurveyUseCases {
     question.getOptions().removeIf(option -> option.getId().equals(optionId));
     questionRepositoryPort.saveQuestion(question);
   }
+
+  @Override
+  public Survey getSurveyById(UUID id) {
+    return surveyRepositoryPort
+        .findSurveyById(id)
+        .orElseThrow(
+            () ->
+                new NotFoundException(
+                    NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND, id));
+  }
 }
