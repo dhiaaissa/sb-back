@@ -9,7 +9,6 @@ import com.inspark.sabeel.survey.domain.port.input.UserAnswerUseCases;
 import com.inspark.sabeel.survey.domain.port.output.SurveyRepositoryPort;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.survey.infrastructure.dto.request.AnswerDto;
-import com.inspark.sabeel.survey.infrastructure.dto.response.SurveyStatusResponseDTO;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import com.inspark.sabeel.users.infrastructure.adapter.persistence.UserJpaAdapter;
@@ -74,7 +73,7 @@ public class UserAnswerService implements UserAnswerUseCases {
                       .stream()
                       .anyMatch(userAnswer -> userAnswer.getOption() != null);
               SurveyStatusType status =
-                  hasAnswered ? SurveyStatusType.DONE : SurveyStatusType.NOT_DONE;
+                  hasAnswered ? SurveyStatusType.DONE : SurveyStatusType.PENDING;
               return new SurveyStatus(status, survey);
             })
         .collect(Collectors.toList());

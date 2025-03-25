@@ -152,6 +152,14 @@ public class SurveyController {
     return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
   }
 
+  @GetMapping("/{id}")
+  public ResponseEntity<SurveyResponseDTO> getSurveyById(
+      @Parameter(description = "ID of the survey to retrieve", required = true) @PathVariable
+          UUID id) {
+    Survey survey = surveyService.getSurveyById(id);
+    return ResponseEntity.ok(surveyMapper.toSurveyResponseDTO(survey));
+  }
+
   @GetMapping("/all")
   @ResponseStatus(HttpStatus.OK)
   @Operation(summary = "Get all surveys")
@@ -278,7 +286,7 @@ public class SurveyController {
     return ResponseEntity.ok(response);
   }
 
-  @GetMapping("/surveys-status")
+  @GetMapping("/status")
   @ResponseStatus(HttpStatus.OK)
   @Operation(summary = "Get survey status by user ID")
   @ApiResponses(
@@ -301,7 +309,7 @@ public class SurveyController {
             content = @Content(schema = @Schema(hidden = true)))
       })
   public ResponseEntity<List<SurveyStatusResponseDTO>> getSurveyStatusByUserId() {
-    UUID userId = AuthUtils.getCurrentUserId();
+    UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
     List<SurveyStatus> statuses = userAnswerUseCase.getSurveyStatusByUserId(userId);
 
     List<SurveyStatusResponseDTO> response =
