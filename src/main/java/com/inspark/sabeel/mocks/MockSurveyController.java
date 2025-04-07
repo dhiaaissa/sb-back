@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -31,7 +32,7 @@ public class MockSurveyController {
   private final QuestionMapper questionMapper;
 
   @PostMapping
-  public List<Survey> createSurveys() throws IOException {
+  public ResponseEntity<List<Survey>> createSurveys() throws IOException {
     List<Survey> surveys = new ArrayList<>();
     ClassPathResource resource = new ClassPathResource(SURVEYS_FOLDER);
     Files.walk(resource.getFile().toPath())
@@ -62,6 +63,6 @@ public class MockSurveyController {
                 e.printStackTrace();
               }
             });
-    return surveys;
+    return ResponseEntity.ok().build();
   }
 }

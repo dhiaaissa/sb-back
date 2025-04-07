@@ -80,4 +80,9 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
     List<SurveyEntity> surveyEntities = surveyRepository.findAll();
     return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
   }
+
+  @Override
+  public void deleteAllSurveys() {
+    surveyRepository.deleteAll();
+  }
 }

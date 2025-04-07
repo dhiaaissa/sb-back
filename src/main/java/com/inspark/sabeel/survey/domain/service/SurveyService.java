@@ -196,4 +196,9 @@ public class SurveyService implements SurveyUseCases {
                 new NotFoundException(
                     NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND, id));
   }
+
+  @Override
+  public void deleteAllSurveys() {
+    surveyRepositoryPort.deleteAllSurveys();
+  }
 }

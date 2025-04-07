@@ -362,4 +362,19 @@ public class SurveyController {
           UUID optionId) {
     surveyService.deleteOption(surveyId, questionId, optionId);
   }
+
+  @DeleteMapping("delete/all")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  @Operation(summary = "Delete all surveys")
+  @ApiResponses(
+      value = {
+        @ApiResponse(responseCode = "204", description = "All surveys deleted successfully"),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content(schema = @Schema(hidden = true)))
+      })
+  public void deleteAllSurveys() {
+    surveyService.deleteAllSurveys();
+  }
 }

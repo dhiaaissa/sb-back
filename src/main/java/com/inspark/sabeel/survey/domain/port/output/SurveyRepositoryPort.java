@@ -16,4 +16,6 @@ public interface SurveyRepositoryPort {
   List<Survey> findSurveysByCategory(SurveyCategory category);
 
   List<Survey> findAllSurveys();
+
+  void deleteAllSurveys();
 }
