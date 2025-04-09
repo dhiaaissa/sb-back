@@ -18,22 +18,20 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "psychological_support")
 public class PsychologicalSupportEntity extends ResourceEntity {
 
-    @Column(name = "resource_city", nullable = false)
-    private String resourceCity;
+  @Column(name = "resource_city", nullable = false)
+  private String resourceCity;
 
-    @Column(name = "target")
-    private String target;
+  @Column(name = "target")
+  private String target;
 
-    @Column(name = "responsible")
-    private String responsible;
+  @Column(name = "responsible")
+  private String responsible;
 
-    @Column(name = "date")
-    private LocalDate date;
+  @Column(name = "date")
+  private LocalDate date;
 
-    @Column(name = "duration")
-    private int duration;
+  @Column(name = "duration")
+  private int duration;
 
-    @Column(name = "location")
-    @Embedded
-    private Location location;
+  @Embedded private Location location;
 }
