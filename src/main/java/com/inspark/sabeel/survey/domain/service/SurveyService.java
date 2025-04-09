@@ -196,4 +196,10 @@ public class SurveyService implements SurveyUseCases {
                 new NotFoundException(
                     NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND, id));
   }
+
+	@Override
+	public Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId) {
+
+		return surveyRepositoryPort.findLatestPsychologicalSurveyAnsweredByUser(userId);
+	}
 }

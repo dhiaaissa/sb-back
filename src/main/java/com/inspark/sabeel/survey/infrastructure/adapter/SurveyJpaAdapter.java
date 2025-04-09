@@ -13,6 +13,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
+
+import com.inspark.sabeel.survey.infrastructure.repository.UserAnswerJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +26,7 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
   private final SurveyRepository surveyRepository;
   private final QuestionRepository questionRepository;
   private final SurveyMapper surveyMapper;
+  private final UserAnswerJpaRepository userAnswerJpaRepository;
 
   @Override
   public Survey saveSurvey(Survey survey) {
@@ -80,4 +83,12 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
     List<SurveyEntity> surveyEntities = surveyRepository.findAll();
     return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
   }
+
+	@Override
+	public Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId) {
+		return userAnswerJpaRepository
+			.findLatestPsychologicalSurveyAnsweredByUser(userId)
+			.map(surveyEntity -> surveyMapper.toSurvey(surveyEntity.getSurvey()))
+			.orElse(null);
+	}
 }
