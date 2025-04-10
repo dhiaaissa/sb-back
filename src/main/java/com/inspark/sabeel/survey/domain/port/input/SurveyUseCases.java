@@ -26,4 +26,6 @@ public interface SurveyUseCases {
   void deleteOption(UUID surveyId, UUID questionId, UUID optionId);
 
   Survey getSurveyById(UUID id);
+
+  Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId);
 }
