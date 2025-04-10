@@ -1,6 +1,7 @@
 package com.inspark.sabeel.partners.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.*;
@@ -8,10 +9,14 @@ import com.inspark.sabeel.partners.domain.port.input.ResourceUseCases;
 import com.inspark.sabeel.partners.domain.port.output.Partners;
 import com.inspark.sabeel.partners.domain.port.output.Resources;
 import com.inspark.sabeel.shared.annotation.DomainService;
+import com.inspark.sabeel.survey.domain.model.PsychologicalState;
+import com.inspark.sabeel.survey.domain.model.Survey;
+import com.inspark.sabeel.survey.domain.port.input.SurveyUseCases;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -24,6 +29,7 @@ public class ResourceService implements ResourceUseCases {
   private final Resources resources;
   private final Partners partners;
   private final Users users;
+  private final SurveyUseCases surveyUseCases;
 
   @Override
   public Resource create(Resource resource, UUID partnerId) {
@@ -152,5 +158,25 @@ public class ResourceService implements ResourceUseCases {
           (double) (radius * 1000),
           type);
     }
+  }
+
+  @Override
+  public Page<PsychologicalSupport> getRecommendedPsychologicalSupport(
+      UUID userId, Pageable pageable) {
+    Survey latestPsychologicalSurvey =
+        this.surveyUseCases.findLatestPsychologicalSurveyAnsweredByUser(userId);
+
+    if (latestPsychologicalSurvey == null) {
+      return resources.findAllPsychologicalSupportPaginated("", pageable);
+    }
+
+    PsychologicalState userState =
+        surveyUseCases.calculateState(userId, latestPsychologicalSurvey.getId());
+
+    Set<PsychologicalSupportTag> tags =
+        PsychologicalSupportTag.getTagsForLevel(userState.getStressLevel());
+
+    // Fetch resources based on the user's state
+    return resources.findPsychologicalSupportByTags(tags, pageable);
   }
 }

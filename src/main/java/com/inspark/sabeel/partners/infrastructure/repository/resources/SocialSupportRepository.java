@@ -29,4 +29,6 @@ public interface SocialSupportRepository
       @Param("radiusInMeters") Double radiusInMeters,
       @Param("type") SocialSupportType type,
       Pageable pageable);
+
+  Long countByPartnerId(UUID id);
 }

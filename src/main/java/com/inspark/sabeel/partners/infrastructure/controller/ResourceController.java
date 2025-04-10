@@ -42,6 +42,26 @@ public class ResourceController {
   private final ResourceUseCases resourceUseCases;
   private final ResourceMapper resourceMapper;
 
+
+  @GetMapping("/psychological-support/recommended")
+  @Operation(
+	  summary = "Retrieve recommended psychological support resources",
+	  description =
+		  "Retrieve recommended psychological support resources based on the user's profile and needs.")
+  public ResponseEntity<CustomPage<PsychologicalSupportResponseDto>> getRecommendedPsychologicalSupport(
+	  @RequestParam(defaultValue = "10") int size,
+	  @RequestParam(defaultValue = "0") int page,
+	  @RequestParam(defaultValue = "id", required = false) String sort,
+	  @RequestParam(defaultValue = "ASC") String sortDirection) {
+	  	Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
+	UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
+	Page<PsychologicalSupportResponseDto> psychologicalSupports =
+		resourceUseCases
+			.getRecommendedPsychologicalSupport(userId, pageable)
+			.map(resourceMapper::toPsychologicalSupportResponseDto);
+	return ResponseEntity.ok(PageMapper.toCustomPage(psychologicalSupports));
+  }
+
   @PostMapping("/social-support")
   @Operation(
       summary = "Create a new social support resource",
@@ -211,7 +231,7 @@ public class ResourceController {
           @RequestParam(defaultValue = "25")
           int radius,
       @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10")
-          int limit,
+          int size,
       @Parameter(description = "Page number (starting from 0)", example = "0")
           @RequestParam(defaultValue = "0")
           int page,
@@ -227,7 +247,7 @@ public class ResourceController {
       throw new IllegalArgumentException(
           "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
     }
-    Pageable pageable = PaginationUtils.createPageable(page, limit, sort, sortDirection);
+    Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
     UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
     Page<SocialSupport> resources =
@@ -263,7 +283,7 @@ public class ResourceController {
           @RequestParam(defaultValue = "25")
           int radius,
       @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10")
-          int limit,
+          int size,
       @Parameter(description = "Page number (starting from 0)", example = "0")
           @RequestParam(defaultValue = "0")
           int page,
@@ -277,7 +297,7 @@ public class ResourceController {
       throw new IllegalArgumentException(
           "currentLatitude and currentLongitude are required when matchWithCurrentLocation is true");
     }
-    Pageable pageable = PaginationUtils.createPageable(page, limit, sort, sortDirection);
+    Pageable pageable = PaginationUtils.createPageable(page, size, sort, sortDirection);
 
     UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
     Page<PsychologicalSupport> resources =

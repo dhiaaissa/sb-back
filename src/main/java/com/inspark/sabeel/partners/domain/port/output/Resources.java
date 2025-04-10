@@ -1,15 +1,13 @@
 package com.inspark.sabeel.partners.domain.port.output;
 
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
 import com.inspark.sabeel.partners.domain.model.Resource;
 import com.inspark.sabeel.partners.domain.model.SocialSupport;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -42,4 +40,6 @@ public interface Resources {
 
   Page<SocialSupport> findNearBySocialSupport(
       Double latitude, Double longitude, Pageable pageable, Double radius, SocialSupportType type);
+
+    Page<PsychologicalSupport> findPsychologicalSupportByTags(Set<PsychologicalSupportTag> tags, Pageable pageable);
 }

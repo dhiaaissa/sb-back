@@ -3,6 +3,7 @@ package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 import static com.inspark.sabeel.partners.domain.enums.ResourceType.*;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.*;
@@ -247,6 +248,15 @@ public class ResourceJpaAdapter implements Resources {
         socialSupportRepository.findNearbySocialSupport(
             latitude, longitude, radius, type, pageable);
     return socialSupportPage.map(resourceMapper::toSocialSupport);
+  }
+
+  @Override
+  public Page<PsychologicalSupport> findPsychologicalSupportByTags(
+      Set<PsychologicalSupportTag> tags, Pageable pageable) {
+    Specification<PsychologicalSupportEntity> spec = ResourceSpecification.filterByTags(tags);
+    return psychologicalSupportRepository
+        .findAll(spec, pageable)
+        .map(resourceMapper::toPsychologicalSupport);
   }
 
   //  @Override

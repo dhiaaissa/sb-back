@@ -40,4 +40,6 @@ public interface PsychologicalSupportRepository
       @Param("longitude") Double longitude,
       @Param("distanceInMeters") Double distanceInMeters,
       Pageable pageable);
+
+  Long countByPartnerId(UUID id);
 }

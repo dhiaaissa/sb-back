@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.domain.port.input;
 
+import com.ibm.asyncutil.util.Either;
 import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
@@ -121,4 +122,6 @@ public interface ResourceUseCases {
       Boolean matchWithCurrentLocation,
       int radius,
       SocialSupportType type);
+
+    Page<PsychologicalSupport> getRecommendedPsychologicalSupport(UUID userId, Pageable pageable);
 }
