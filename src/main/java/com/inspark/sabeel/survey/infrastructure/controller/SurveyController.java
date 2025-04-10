@@ -244,7 +244,7 @@ public class SurveyController {
     UUID userId = AuthUtils.getCurrentUserId();
     List<UserAnswer> userAnswers = userAnswerUseCase.findAnswersByUserId(userId);
     if (userAnswers.isEmpty()) {
-      return ResponseEntity.notFound().build(); // Or handle empty list as needed
+      return ResponseEntity.notFound().build();
     }
     UserResponseDto userDto = userAnswerMapper.toUserResponseDto(userAnswers.getFirst().getUser());
     List<AnswerResponseDto> answerResponseDtos =

@@ -6,12 +6,15 @@ import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.ForbiddenException;
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
+import com.inspark.sabeel.gamification.domain.model.Points;
+import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
-import com.inspark.sabeel.profilling.domain.port.output.Educations;
-import com.inspark.sabeel.profilling.domain.port.output.UserConstraints;
-import com.inspark.sabeel.profilling.domain.port.output.UserTrainings;
-import com.inspark.sabeel.profilling.domain.port.output.WorkExperiences;
+import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
+import com.inspark.sabeel.profilling.domain.port.output.UserConstraintPort;
+import com.inspark.sabeel.profilling.domain.port.output.UserTrainingPort;
+import com.inspark.sabeel.profilling.domain.port.output.WorkExperiencePort;
 import com.inspark.sabeel.shared.annotation.DomainService;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
@@ -35,11 +38,12 @@ public class UserService implements UserUseCases {
   private final Users users;
   private final CloudStorage cloudStorage;
   private final IdentityProviderService identityProviderService;
-  private final Educations educations;
-  private final WorkExperiences workExperiences;
-  private final UserConstraints userConstraints;
-  private final UserTrainings userTrainings;
+  private final EducationPort educationPort;
+  private final WorkExperiencePort workExperiencePort;
+  private final UserConstraintPort userConstraintPort;
+  private final UserTrainingPort userTrainingPort;
   private final UserMapper userMapper;
+  private final PointsRepositoryPort pointsRepositoryPort;
 
   @Override
   public User findById(UUID id) {
@@ -116,19 +120,36 @@ public class UserService implements UserUseCases {
     if (!id.equals(uploadProfileRequest.id())) {
       throw new ForbiddenException(ForbiddenException.ForbiddenExceptionType.ACTION_NOT_ALLOWED);
     }
+
+    // Update user information
     user.setDateOfBirth(uploadProfileRequest.dateOfBirth());
     user.setMaritalStatus(MaritalState.valueOf(uploadProfileRequest.maritalStatus().name()));
     user.setSecondaryPhoneNumber(uploadProfileRequest.secondaryPhoneNumber());
     user.setGender(uploadProfileRequest.gender());
     user.setVillageName(uploadProfileRequest.villageName());
     user.setLocation(uploadProfileRequest.location());
+
+    // Persist points for the first step
+    Points points =
+        pointsRepositoryPort.findPointsByUserId(id).orElseGet(() -> new Points(user, 0, 0, 0, 0));
+    points.setProfileCompletionPoints(
+        points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
+
+    points.setTotalPoints(
+        points.getProfileCompletionPoints()
+            + points.getSurveyPoints()
+            + points.getDailyChallengePoints());
+
+    pointsRepositoryPort.savePoints(points);
+
+    // Update and return the user
     return users.update(user);
   }
 
   @Override
   public User findCurrentUser(UUID id) {
-    Education education = educations.getByUserId(id);
-    WorkExperience workExperience = workExperiences.getByUserId(id);
+    Education education = educationPort.getByUserId(id);
+    WorkExperience workExperience = workExperiencePort.getByUserId(id);
     //    UserTraining userTraining = userTrainings.getByUserId(id);
     //    UserConstraint userConstraint = userConstraints.getByUserId(id);
 
