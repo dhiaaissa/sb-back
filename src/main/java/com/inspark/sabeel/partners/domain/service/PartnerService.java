@@ -68,7 +68,10 @@ public class PartnerService implements PartnerUseCases {
             Blob savedProfilePicture = cloudStorage.uploadFile(logo);
             partner.setLogo(savedProfilePicture.url());
         }
-        identityProviderService.update(partnerUser);
+
+		if(partner.getIsUser()) {
+			identityProviderService.update(partnerUser);
+		}
 
         return partners.update(partner, partner.getId());
     }
