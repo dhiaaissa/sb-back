@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PointsRepositoryPort {
-  Points savePoints(Points points);
+  Points save(Points points);
 
   Optional<Points> findPointsByUserId(UUID userId);
 

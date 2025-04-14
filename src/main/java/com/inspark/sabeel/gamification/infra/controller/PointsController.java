@@ -75,4 +75,28 @@ public class PointsController {
         pointsList.stream().map(pointsMapper::toPointsResponseDTO).toList();
     return ResponseEntity.ok(responseDTOs);
   }
+
+  @PostMapping("/daily-challenge/check-cube")
+  @Operation(summary = "Check a cube and earn points for the daily challenge")
+  @ApiResponses(
+      value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Cube checked successfully, points updated",
+            content = @Content(mediaType = "application/json")),
+        @ApiResponse(
+            responseCode = "400",
+            description = "Cube already checked for today",
+            content = @Content(schema = @Schema(hidden = true))),
+        @ApiResponse(
+            responseCode = "500",
+            description = "Internal server error",
+            content = @Content(schema = @Schema(hidden = true)))
+      })
+  public ResponseEntity<PointsResponseDTO> checkCube() {
+    UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
+    Points updatedPoints = gameService.checkCubeForToday(userId);
+    PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(updatedPoints);
+    return ResponseEntity.ok(responseDTO);
+  }
 }

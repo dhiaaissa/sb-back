@@ -1,9 +1,7 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
-import com.inspark.sabeel.gamification.domain.model.Points;
-import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.partners.domain.model.Skill;
 import com.inspark.sabeel.partners.domain.port.output.Skills;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
@@ -23,7 +21,7 @@ public class WorkExperienceService implements WorkExperienceUseCases {
   private final WorkExperiencePort workExperiencePort;
   private final Users users;
   private final Skills skills;
-  private final PointsRepositoryPort pointsRepositoryPort;
+	private final PointsUseCase pointsUseCase;
 
   @Override
   public WorkExperience save(WorkExperience workExperience, Set<Skill> skillsSet, UUID userId) {
@@ -53,19 +51,7 @@ public class WorkExperienceService implements WorkExperienceUseCases {
         && savedWorkExperience.getRelatedWorkTraining() != null) {
 
       // Award points for the work experience step
-      Points points =
-          pointsRepositoryPort
-              .findPointsByUserId(savedWorkExperience.getUserId())
-              .orElseGet(() -> new Points(user, 0, 0, 0, 0));
-      points.setProfileCompletionPoints(
-          points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
-
-      points.setTotalPoints(
-          points.getProfileCompletionPoints()
-              + points.getSurveyPoints()
-              + points.getDailyChallengePoints());
-
-      pointsRepositoryPort.savePoints(points);
+		pointsUseCase.updateProfileCompletionPoints(user.getId(), 300);
     }
 
     return savedWorkExperience;
@@ -73,6 +59,7 @@ public class WorkExperienceService implements WorkExperienceUseCases {
 
   @Override
   public WorkExperience modify(WorkExperience workExperience, UUID userId) {
+	  pointsUseCase.updateProfileCompletionPoints(userId, 300);
     return workExperiencePort.save(workExperience, userId);
   }
 

@@ -4,7 +4,6 @@ import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
 import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
-import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.survey.domain.enums.SurveyStatusType;
 import com.inspark.sabeel.survey.domain.model.Survey;
 import com.inspark.sabeel.survey.domain.model.SurveyStatus;
@@ -14,9 +13,7 @@ import com.inspark.sabeel.survey.domain.port.output.SurveyRepositoryPort;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.survey.infrastructure.dto.request.AnswerDto;
 import com.inspark.sabeel.users.domain.model.User;
-import com.inspark.sabeel.users.domain.port.input.UserUseCases;
 import com.inspark.sabeel.users.domain.port.output.Users;
-import com.inspark.sabeel.users.infrastructure.adapter.persistence.UserJpaAdapter;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -76,7 +73,7 @@ public class UserAnswerService implements UserAnswerUseCases {
               + points.getDailyChallengePoints());
 
       // Save the updated points
-      pointsRepositoryPort.savePoints(points);
+      pointsRepositoryPort.save(points);
     }
 
     // Save the user's answers

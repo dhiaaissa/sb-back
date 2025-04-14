@@ -1,11 +1,9 @@
 package com.inspark.sabeel.profilling.domain.service;
 
-import static com.inspark.sabeel.auth.domain.enums.KcGroup.users;
-
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
-import com.inspark.sabeel.gamification.domain.model.Points;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
+import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.port.input.EducationUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
@@ -22,6 +20,7 @@ public class EducationService implements EducationUseCases {
   private final EducationPort educationPort;
   private final PointsRepositoryPort pointsRepositoryPort;
   private final Users users;
+  private final PointsUseCase pointsUseCase;
 
   @Override
   public Education save(Education education, UUID userId) {
@@ -39,19 +38,7 @@ public class EducationService implements EducationUseCases {
     if (savedEducation.getLevelOfEducation() != null
         && savedEducation.getTypeOfEducation() != null) {
       // Award points for the education step
-      Points points =
-          pointsRepositoryPort
-              .findPointsByUserId(savedEducation.getUserId())
-              .orElseGet(() -> new Points(user, 0, 0, 0, 0));
-      points.setProfileCompletionPoints(
-          points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
-
-      points.setTotalPoints(
-          points.getProfileCompletionPoints()
-              + points.getSurveyPoints()
-              + points.getDailyChallengePoints());
-
-      pointsRepositoryPort.savePoints(points);
+      pointsUseCase.updateProfileCompletionPoints(user.getId(), 200);
     }
 
     return savedEducation;

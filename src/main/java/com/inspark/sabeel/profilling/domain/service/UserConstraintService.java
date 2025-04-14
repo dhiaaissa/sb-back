@@ -1,9 +1,8 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
-import com.inspark.sabeel.gamification.domain.model.Points;
-import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
+import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.profilling.domain.model.UserConstraint;
 import com.inspark.sabeel.profilling.domain.port.input.UserConstraintUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.UserConstraintPort;
@@ -18,7 +17,7 @@ import org.springframework.stereotype.Service;
 public class UserConstraintService implements UserConstraintUseCases {
 
   private final UserConstraintPort userConstraintPort;
-  private final PointsRepositoryPort pointsRepositoryPort;
+  private final PointsUseCase pointsUseCase;
   private final Users users;
 
   @Override
@@ -41,20 +40,9 @@ public class UserConstraintService implements UserConstraintUseCases {
         && savedUserConstraint.getAvailabilityType() != null) {
 
       // Award points for the user constraint step
-      Points points =
-          pointsRepositoryPort
-              .findPointsByUserId(savedUserConstraint.getUserId())
-              .orElseGet(() -> new Points(user, 0, 0, 0, 0));
-      points.setProfileCompletionPoints(
-          points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
-
-      points.setTotalPoints(
-          points.getProfileCompletionPoints()
-              + points.getSurveyPoints()
-              + points.getDailyChallengePoints());
-
-      pointsRepositoryPort.savePoints(points);
+      pointsUseCase.updateProfileCompletionPoints(user.getId(), 500);
     }
+
     return savedUserConstraint;
   }
 

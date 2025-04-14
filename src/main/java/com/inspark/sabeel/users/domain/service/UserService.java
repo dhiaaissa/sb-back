@@ -8,12 +8,11 @@ import com.inspark.sabeel.exception.ForbiddenException;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
 import com.inspark.sabeel.gamification.domain.model.Points;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
-import com.inspark.sabeel.profilling.domain.port.output.UserConstraintPort;
-import com.inspark.sabeel.profilling.domain.port.output.UserTrainingPort;
 import com.inspark.sabeel.profilling.domain.port.output.WorkExperiencePort;
 import com.inspark.sabeel.shared.annotation.DomainService;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
@@ -40,9 +39,8 @@ public class UserService implements UserUseCases {
   private final IdentityProviderService identityProviderService;
   private final EducationPort educationPort;
   private final WorkExperiencePort workExperiencePort;
-  private final UserConstraintPort userConstraintPort;
-  private final UserTrainingPort userTrainingPort;
   private final UserMapper userMapper;
+  private final PointsUseCase pointsUseCase;
   private final PointsRepositoryPort pointsRepositoryPort;
 
   @Override
@@ -129,18 +127,14 @@ public class UserService implements UserUseCases {
     user.setVillageName(uploadProfileRequest.villageName());
     user.setLocation(uploadProfileRequest.location());
 
-    // Persist points for the first step
-    Points points =
-        pointsRepositoryPort.findPointsByUserId(id).orElseGet(() -> new Points(user, 0, 0, 0, 0));
+    Points points = pointsUseCase.initializeNewPoints(user);
+
     points.setProfileCompletionPoints(
         points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
 
-    points.setTotalPoints(
-        points.getProfileCompletionPoints()
-            + points.getSurveyPoints()
-            + points.getDailyChallengePoints());
+    points.setTotalPoints(points.getSurveyPoints() + points.getProfileCompletionPoints());
 
-    pointsRepositoryPort.savePoints(points);
+    pointsUseCase.updateProfileCompletionPoints(user.getId(), 100);
 
     // Update and return the user
     return users.update(user);

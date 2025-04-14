@@ -4,6 +4,7 @@ import static com.inspark.sabeel.survey.domain.enums.SurveyCategory.Psychology;
 
 import com.inspark.sabeel.exception.BadRequestException;
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.StressLevel;
 import com.inspark.sabeel.survey.domain.enums.SurveyCategory;
 import com.inspark.sabeel.survey.domain.model.*;
 import com.inspark.sabeel.survey.domain.port.input.SurveyUseCases;
@@ -122,10 +123,9 @@ public class SurveyService implements SurveyUseCases {
     }
 
     double normalizedScore = Math.round(((double) totalScore / maxPossibleScore) * 10000) / 100.0;
-    String stateDescription = determineState(normalizedScore);
+    StressLevel stressLevel = determineState(normalizedScore);
 
-    return new PsychologicalState(
-        normalizedScore, stateDescription, totalScore, maxPossibleScore, user);
+    return new PsychologicalState(normalizedScore, stressLevel, totalScore, maxPossibleScore, user);
   }
 
   @Override
@@ -133,13 +133,13 @@ public class SurveyService implements SurveyUseCases {
     return psychologicalStateRepositoryPort.saveState(state);
   }
 
-  private String determineState(double normalizedScore) {
+  private StressLevel determineState(double normalizedScore) {
     if (normalizedScore >= 80) {
-      return "High Stress";
+      return StressLevel.HIGH_STRESS;
     } else if (normalizedScore >= 40) {
-      return "Moderate Stress";
+      return StressLevel.MODERATE_STRESS;
     } else {
-      return "Low Stress";
+      return StressLevel.LOW_STRESS;
     }
   }
 
@@ -195,6 +195,12 @@ public class SurveyService implements SurveyUseCases {
             () ->
                 new NotFoundException(
                     NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND, id));
+  }
+
+  @Override
+  public Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId) {
+
+    return surveyRepositoryPort.findLatestPsychologicalSurveyAnsweredByUser(userId);
   }
 
   @Override

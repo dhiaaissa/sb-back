@@ -1,16 +1,14 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
-import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
-import com.inspark.sabeel.gamification.domain.model.Points;
-import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
+import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.profilling.domain.model.UserTraining;
 import com.inspark.sabeel.profilling.domain.port.input.UserTrainingUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.UserTrainingPort;
-import java.util.UUID;
-
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +17,7 @@ import org.springframework.stereotype.Service;
 public class UserTrainingService implements UserTrainingUseCases {
 
   private final UserTrainingPort userTrainingPort;
-  private final PointsRepositoryPort pointsRepositoryPort;
+  private final PointsUseCase pointsUseCase;
   private final Users users;
 
   @Override
@@ -44,19 +42,7 @@ public class UserTrainingService implements UserTrainingUseCases {
         && savedUserTraining.getDesiredTrainingName() != null) {
 
       // Award points for the user training step
-      Points points =
-          pointsRepositoryPort
-              .findPointsByUserId(savedUserTraining.getUserId())
-              .orElseGet(() -> new Points(user, 0, 0, 0, 0));
-      points.setProfileCompletionPoints(
-          points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
-
-      points.setTotalPoints(
-          points.getProfileCompletionPoints()
-              + points.getSurveyPoints()
-              + points.getDailyChallengePoints());
-
-      pointsRepositoryPort.savePoints(points);
+      pointsUseCase.updateProfileCompletionPoints(user.getId(), 400);
     }
 
     return savedUserTraining;

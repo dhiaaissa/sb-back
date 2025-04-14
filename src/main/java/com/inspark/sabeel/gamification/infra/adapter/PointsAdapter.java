@@ -24,7 +24,7 @@ public class PointsAdapter implements PointsRepositoryPort {
   private final Users users;
 
   @Override
-  public Points savePoints(Points points) {
+  public Points save(Points points) {
     // Check if points already exist for the user
     Optional<PointsEntity> existingPoints = pointsRepository.findByUserId(points.getUser().getId());
 
