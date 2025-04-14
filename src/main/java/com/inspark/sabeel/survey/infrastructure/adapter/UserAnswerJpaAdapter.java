@@ -89,4 +89,6 @@ public class UserAnswerJpaAdapter implements UserAnswerRepositoryPort {
                 .map(userAnswerMapper::mapToUserAnswer)
                 .collect(Collectors.toList());
     }
+
+
 }

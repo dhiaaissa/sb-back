@@ -1,8 +1,11 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.shared.entity.Location;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,22 +21,28 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "psychological_support")
 public class PsychologicalSupportEntity extends ResourceEntity {
 
-    @Column(name = "resource_city", nullable = false)
-    private String resourceCity;
+  @Column(name = "resource_city", nullable = false)
+  private String resourceCity;
 
-    @Column(name = "target")
-    private String target;
+  @Column(name = "target")
+  private String target;
 
-    @Column(name = "responsible")
-    private String responsible;
+  @Column(name = "responsible")
+  private String responsible;
 
-    @Column(name = "date")
-    private LocalDate date;
+  @Column(name = "date")
+  private LocalDate date;
 
-    @Column(name = "duration")
-    private int duration;
+  @Column(name = "duration")
+  private int duration;
 
-    @Column(name = "location")
-    @Embedded
-    private Location location;
+  @Embedded private Location location;
+
+  @ElementCollection(fetch = FetchType.EAGER)
+  @CollectionTable(
+      name = "psychological_support_tags",
+      joinColumns = @JoinColumn(name = "support_id"))
+  @Column(name = "tag")
+  @Enumerated(EnumType.STRING)
+  private Set<PsychologicalSupportTag> tags = new HashSet<>();
 }

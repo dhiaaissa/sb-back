@@ -9,6 +9,7 @@ import com.inspark.sabeel.survey.infrastructure.entities.SurveyEntity;
 import com.inspark.sabeel.survey.infrastructure.mapper.SurveyMapper;
 import com.inspark.sabeel.survey.infrastructure.repository.QuestionRepository;
 import com.inspark.sabeel.survey.infrastructure.repository.SurveyRepository;
+import com.inspark.sabeel.survey.infrastructure.repository.UserAnswerJpaRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,6 +25,7 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
   private final SurveyRepository surveyRepository;
   private final QuestionRepository questionRepository;
   private final SurveyMapper surveyMapper;
+  private final UserAnswerJpaRepository userAnswerJpaRepository;
 
   @Override
   public Survey saveSurvey(Survey survey) {
@@ -79,5 +81,14 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
   public List<Survey> findAllSurveys() {
     List<SurveyEntity> surveyEntities = surveyRepository.findAll();
     return surveyEntities.stream().map(surveyMapper::toSurvey).collect(Collectors.toList());
+  }
+
+  @Override
+  public Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId) {
+
+    return userAnswerJpaRepository
+        .findLatestPsychologicalSurveyAnsweredByUser(userId)
+        .map(surveyMapper::toSurvey)
+        .orElse(null);
   }
 }
