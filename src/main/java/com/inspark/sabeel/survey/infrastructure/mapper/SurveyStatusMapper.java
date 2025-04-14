@@ -9,17 +9,16 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class SurveyStatusMapper {
 
-  public abstract SurveyStatusResponseDTO toDTO(
-      SurveyStatus surveyStatus, @Context CycleAvoidingMappingContext context);
+    public abstract SurveyStatusResponseDTO toDTO(
+            SurveyStatus surveyStatus, @Context CycleAvoidingMappingContext context);
 
-  public abstract SurveyStatus toModel(
-      SurveyStatusResponseDTO dto, @Context CycleAvoidingMappingContext context);
+    public abstract SurveyStatus toModel(SurveyStatusResponseDTO dto, @Context CycleAvoidingMappingContext context);
 
-  public SurveyStatusResponseDTO toDTO(SurveyStatus surveyStatus) {
-    return this.toDTO(surveyStatus, new CycleAvoidingMappingContext());
-  }
+    public SurveyStatusResponseDTO toDTO(SurveyStatus surveyStatus) {
+        return this.toDTO(surveyStatus, new CycleAvoidingMappingContext());
+    }
 
-  public SurveyStatus toModel(SurveyStatusResponseDTO dto) {
-    return this.toModel(dto, new CycleAvoidingMappingContext());
-  }
+    public SurveyStatus toModel(SurveyStatusResponseDTO dto) {
+        return this.toModel(dto, new CycleAvoidingMappingContext());
+    }
 }

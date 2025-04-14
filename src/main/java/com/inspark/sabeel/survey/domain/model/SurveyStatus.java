@@ -12,6 +12,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class SurveyStatus extends AbstractAuditingModel {
-  private SurveyStatusType status;
-  private Survey survey;
+    private SurveyStatusType status;
+    private Survey survey;
 }

@@ -15,25 +15,25 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Partner extends AbstractAuditingModel {
-  private UUID id;
-  private List<JobOffer> jobOffers;
-  private List<Training> trainings;
-  private String name;
-  private Location location;
-  private String partnerCity;
-  private String contactName;
-  private String contactOccupation;
-  private String contactPhone;
-  private String contactEmail;
-  private PartnerCategory category;
-  private PartnerType type;
-  private String field;
-  private String geographicCoverage;
-  private List<String> supportTypes;
-  private String equalOpportunityPolicy;
-  private String plansToHireNextYear;
-  private String logo;
-  private Boolean isUser;
-  private Long ressourcesCount;
-  private Long opportunitiesCount;
+    private UUID id;
+    private List<JobOffer> jobOffers;
+    private List<Training> trainings;
+    private String name;
+    private Location location;
+    private String partnerCity;
+    private String contactName;
+    private String contactOccupation;
+    private String contactPhone;
+    private String contactEmail;
+    private PartnerCategory category;
+    private PartnerType type;
+    private String field;
+    private String geographicCoverage;
+    private List<String> supportTypes;
+    private String equalOpportunityPolicy;
+    private String plansToHireNextYear;
+    private String logo;
+    private Boolean isUser;
+    private Long ressourcesCount;
+    private Long opportunitiesCount;
 }

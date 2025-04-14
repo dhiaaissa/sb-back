@@ -7,11 +7,11 @@ import java.util.UUID;
 
 public interface QuestionRepositoryPort {
 
-  Question findQuestionBySurveyIdAndOrder(UUID surveyId, Integer order);
+    Question findQuestionBySurveyIdAndOrder(UUID surveyId, Integer order);
 
-  List<Question> findQuestionsBySurveyId(UUID surveyId);
+    List<Question> findQuestionsBySurveyId(UUID surveyId);
 
-  Optional<Question> findQuestionById(UUID questionId);
+    Optional<Question> findQuestionById(UUID questionId);
 
-  Question saveQuestion(Question question);
+    Question saveQuestion(Question question);
 }

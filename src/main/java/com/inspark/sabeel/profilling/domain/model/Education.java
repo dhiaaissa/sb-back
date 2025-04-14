@@ -16,7 +16,6 @@ public class Education extends AbstractAuditingModel {
 
     private UUID id;
     private UUID userId;
-
     private String levelOfEducation;
     private DiplomaType typeOfEducation;
 }

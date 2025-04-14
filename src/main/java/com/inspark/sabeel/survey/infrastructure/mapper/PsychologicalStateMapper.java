@@ -12,21 +12,20 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class PsychologicalStateMapper {
 
-  public abstract PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
-      PsychologicalState state,
-      List<UserResponseDto> userResponseDtos,
-      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
+            PsychologicalState state,
+            List<UserResponseDto> userResponseDtos,
+            @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
-      PsychologicalState state, List<UserResponseDto> userResponseDtos) {
-    return toPsychologicalStateResponseDto(
-        state, userResponseDtos, new CycleAvoidingMappingContext());
-  }
+    public PsychologicalStateResponseDTO toPsychologicalStateResponseDto(
+            PsychologicalState state, List<UserResponseDto> userResponseDtos) {
+        return toPsychologicalStateResponseDto(state, userResponseDtos, new CycleAvoidingMappingContext());
+    }
 
-  public abstract PsychologicalStateEntity toEntity(
-      PsychologicalState state, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract PsychologicalStateEntity toEntity(
+            PsychologicalState state, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public PsychologicalStateEntity toEntity(PsychologicalState state) {
-    return toEntity(state, new CycleAvoidingMappingContext());
-  }
+    public PsychologicalStateEntity toEntity(PsychologicalState state) {
+        return toEntity(state, new CycleAvoidingMappingContext());
+    }
 }
