@@ -29,6 +29,15 @@ public class PartnerEntity extends AbstractAuditingEntity {
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
   private List<TrainingEntity> trainings;
 
+  @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  private List<FinancialSupportEntity> financialSupports;
+
+  @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  private List<SocialSupportEntity> socialSupports;
+
+  @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  private List<PsychologicalSupportEntity> psychologicalSupports;
+
   @Column(name = "name", nullable = false)
   private String name;
 
