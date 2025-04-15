@@ -21,65 +21,64 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "partners")
 public class PartnerEntity extends AbstractAuditingEntity {
-    @Id
-    private UUID id;
+  @Id private UUID id;
 
-    @OneToMany(mappedBy = "partner")
-    private List<JobOfferEntity> jobOffers;
+  @OneToMany(mappedBy = "partner")
+  private List<JobOfferEntity> jobOffers;
 
-    @OneToMany(mappedBy = "partner")
-    private List<TrainingEntity> trainings;
+  @OneToMany(mappedBy = "partner")
+  private List<TrainingEntity> trainings;
 
-    @Column(name = "name", nullable = false)
-    private String name;
+  @Column(name = "name", nullable = false)
+  private String name;
 
-    @Column(name = "partner_city")
-    private String partnerCity;
+  @Column(name = "partner_city")
+  private String partnerCity;
 
-    @Column(name = "location")
-    @Embedded
-    private Location location;
+  @Column(name = "location")
+  @Embedded
+  private Location location;
 
-    @Column(name = "contact_name", nullable = false)
-    private String contactName;
+  @Column(name = "contact_name", nullable = false)
+  private String contactName;
 
-    @Column(name = "contact_occupation", nullable = false)
-    private String contactOccupation;
+  @Column(name = "contact_occupation", nullable = false)
+  private String contactOccupation;
 
-    @Column(name = "contact_phone", nullable = false)
-    private String contactPhone;
+  @Column(name = "contact_phone", nullable = false)
+  private String contactPhone;
 
-    @Column(name = "contact_email", nullable = false)
-    private String contactEmail;
+  @Column(name = "contact_email", nullable = false)
+  private String contactEmail;
 
-    @Column(name = "category", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PartnerCategory category;
+  @Column(name = "category", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PartnerCategory category;
 
-    @Column(name = "type", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PartnerType type;
+  @Column(name = "type", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PartnerType type;
 
-    @Column(name = "field", nullable = false)
-    private String field;
+  @Column(name = "field", nullable = false)
+  private String field;
 
-    @Column(name = "geographic_coverage", nullable = false)
-    private String geographicCoverage;
+  @Column(name = "geographic_coverage", nullable = false)
+  private String geographicCoverage;
 
-    @ElementCollection(targetClass = String.class, fetch = FetchType.EAGER)
-    @CollectionTable(name = "partner_support_types", joinColumns = @JoinColumn(name = "partner_id"))
-    @Column(name = "support_type", nullable = false)
-    private List<String> supportTypes;
+  @ElementCollection(targetClass = String.class, fetch = FetchType.EAGER)
+  @CollectionTable(name = "partner_support_types", joinColumns = @JoinColumn(name = "partner_id"))
+  @Column(name = "support_type", nullable = false)
+  private List<String> supportTypes;
 
-    @Column(name = "equal_opportunity_policy", nullable = false)
-    private String equalOpportunityPolicy;
+  @Column(name = "equal_opportunity_policy", nullable = false)
+  private String equalOpportunityPolicy;
 
-    @Column(name = "plans_to_hire_next_year", nullable = false)
-    private String plansToHireNextYear;
+  @Column(name = "plans_to_hire_next_year", nullable = false)
+  private String plansToHireNextYear;
 
-    @Column(name = "logo")
-    private String logo;
+  @Column(name = "logo")
+  private String logo;
 
-    @Column(name = "is_user")
-    private Boolean isUser;
+  @Column(name = "is_user")
+  private Boolean isUser;
 }
