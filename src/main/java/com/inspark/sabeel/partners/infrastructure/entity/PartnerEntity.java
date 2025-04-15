@@ -57,7 +57,7 @@ public class PartnerEntity extends AbstractAuditingEntity {
   @Column(name = "contact_phone", nullable = false)
   private String contactPhone;
 
-  @Column(name = "contact_email", nullable = false, unique = true)
+  @Column(name = "contact_email", nullable = false)
   private String contactEmail;
 
   @Column(name = "category", nullable = false)
