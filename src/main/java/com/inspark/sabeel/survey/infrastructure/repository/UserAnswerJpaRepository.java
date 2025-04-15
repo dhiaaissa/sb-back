@@ -20,4 +20,3 @@ public interface UserAnswerJpaRepository extends JpaRepository<UserAnswerEntity,
 	@Query(value = "SELECT s.* FROM user_answers ua " + "JOIN surveys s ON ua.survey_id = s.id " + "WHERE ua.user_id = :userId AND s.category = 'Psychology' " + "ORDER BY ua.created_at DESC LIMIT 1", nativeQuery = true)
 	Optional<SurveyEntity> findLatestPsychologicalSurveyAnsweredByUser(@Param("userId") UUID userId);
 }
-
