@@ -13,7 +13,7 @@ public interface PartnerRepository
     extends JpaRepository<PartnerEntity, UUID>, JpaSpecificationExecutor<PartnerEntity> {
   Optional<PartnerEntity> findByName(String name);
 
-  PartnerEntity findByContactEmail(String contactEmail);
+  List<PartnerEntity> findByContactEmail(String contactEmail);
 
   List<IPartnerProjection> findAllProjectedBy();
 
