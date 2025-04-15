@@ -32,8 +32,7 @@ public class UserAnswerService implements UserAnswerUseCases {
   private final PointsUseCase pointsUseCase;
 
   @Override
-  public List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
-    // Fetch the user
+  public Points saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
     User user =
         users
             .findById(userId)
@@ -42,7 +41,6 @@ public class UserAnswerService implements UserAnswerUseCases {
                     new NotFoundException(
                         NotFoundException.NotFoundExceptionType.USER_NOT_FOUND, userId));
 
-    // Fetch the survey
     Survey survey =
         surveyRepositoryPort
             .findSurveyById(surveyId)
@@ -51,35 +49,30 @@ public class UserAnswerService implements UserAnswerUseCases {
                     new NotFoundException(
                         NotFoundException.NotFoundExceptionType.SURVEY_NOT_FOUND));
 
-    // Check if this is the user's first answer to the survey
     boolean isFirstAnswer =
         userAnswerRepositoryPort
             .findAnswersByUserIdAndSurveyId(user.getId(), survey.getId())
             .isEmpty();
 
-    // Fetch the user's points or initialize if not found
     Points points =
         pointsRepositoryPort
             .findPointsByUserId(user.getId())
             .orElseGet(() -> pointsUseCase.initializeNewPoints(user));
 
-    // If it's the first answer, award survey completion points
     if (isFirstAnswer) {
-
-      points.setSurveyPoints(points.getSurveyPoints() + EarnedPoints.SURVEY_COMPLETION_POINTS);
-
-      // Recalculate total points
-      points.setTotalPoints(
-          points.getProfileCompletionPoints()
-              + points.getSurveyPoints()
-              + points.getDailyChallengePoints());
-
-      // Save the updated points
-      pointsRepositoryPort.save(points);
+      int completedSurvey = survey.getQuestions().size() * EarnedPoints.POINTS_PER_SURVEY_QUESTION;
+      points.setSurveyPoints(points.getSurveyPoints() + completedSurvey);
+      points.setPointsPerSurvey(completedSurvey);
     }
 
-    // Save the user's answers
-    return userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
+    points.setTotalPoints(
+        points.getProfileCompletionPoints()
+            + points.getSurveyPoints()
+            + points.getDailyChallengePoints());
+
+    userAnswerRepositoryPort.saveUserAnswers(answers, survey, user);
+    pointsRepositoryPort.save(points);
+    return points;
   }
 
   @Override

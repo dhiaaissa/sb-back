@@ -16,5 +16,6 @@ public class Points extends AbstractAuditingModel {
   private int totalPoints;
   private int profileCompletionPoints;
   private int surveyPoints;
+  private int pointsPerSurvey;
   private int dailyChallengePoints;
 }

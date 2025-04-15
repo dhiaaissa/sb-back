@@ -5,6 +5,7 @@ import com.inspark.sabeel.users.infrastructure.dto.response.SimpleUserResponseDt
 public record PointsResponseDTO(
     SimpleUserResponseDto user,
     int surveyPoints,
+    int pointsPerSurvey,
     int profileCompletionPoints,
     int dailyChallengePoints,
     int totalPoints) {}

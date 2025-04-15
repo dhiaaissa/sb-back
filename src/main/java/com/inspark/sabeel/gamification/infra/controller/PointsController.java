@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Gamification Controller", description = "Endpoints for managing gamification points")
 public class PointsController {
 
-  private final PointsUseCase gameService;
+  private final PointsUseCase pointsUseCase;
   private final PointsMapper pointsMapper;
 
   @GetMapping("/user-points")
@@ -48,7 +48,7 @@ public class PointsController {
       })
   public ResponseEntity<PointsResponseDTO> getUserPoints() {
     UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-    Points points = gameService.getUserPoints(userId);
+    Points points = pointsUseCase.getUserPoints(userId);
     PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(points);
     return ResponseEntity.ok(responseDTO);
   }
@@ -70,7 +70,7 @@ public class PointsController {
             content = @Content(schema = @Schema(hidden = true)))
       })
   public ResponseEntity<List<PointsResponseDTO>> getAllUsersWithPoints() {
-    List<Points> pointsList = gameService.getAllUsersWithPoints();
+    List<Points> pointsList = pointsUseCase.getAllUsersWithPoints();
     List<PointsResponseDTO> responseDTOs =
         pointsList.stream().map(pointsMapper::toPointsResponseDTO).toList();
     return ResponseEntity.ok(responseDTOs);
@@ -95,7 +95,7 @@ public class PointsController {
       })
   public ResponseEntity<PointsResponseDTO> checkCube() {
     UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
-    Points updatedPoints = gameService.checkCubeForToday(userId);
+    Points updatedPoints = pointsUseCase.checkCubeForToday(userId);
     PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(updatedPoints);
     return ResponseEntity.ok(responseDTO);
   }
