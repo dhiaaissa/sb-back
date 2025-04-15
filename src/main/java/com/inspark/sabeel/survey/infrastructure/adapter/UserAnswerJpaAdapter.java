@@ -2,7 +2,6 @@ package com.inspark.sabeel.survey.infrastructure.adapter;
 
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.survey.domain.model.Survey;
-import com.inspark.sabeel.survey.domain.model.SurveyStatus;
 import com.inspark.sabeel.survey.domain.model.UserAnswer;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.survey.infrastructure.dto.request.AnswerDto;
@@ -89,6 +88,4 @@ public class UserAnswerJpaAdapter implements UserAnswerRepositoryPort {
                 .map(userAnswerMapper::mapToUserAnswer)
                 .collect(Collectors.toList());
     }
-
-
 }

@@ -76,7 +76,6 @@ public class UserController {
     public ResponseEntity<User> findMe() {
         //    UUID id = getCurrentAuthenticatedUserId();
         //    return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findCurrentUser(id)));
-
         UUID id = getCurrentAuthenticatedUserId();
         return ResponseEntity.ok(usersUseCases.findCurrentUser(id));
     }

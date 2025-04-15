@@ -9,10 +9,9 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public abstract class QuestionMapper {
 
-  public abstract QuestionEntity toQuestionEntity(
-      Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract QuestionEntity toQuestionEntity(
+            Question question, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 
-  public abstract Question toQuestion(
-      QuestionEntity questionEntity,
-      @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+    public abstract Question toQuestion(
+            QuestionEntity questionEntity, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
 }
