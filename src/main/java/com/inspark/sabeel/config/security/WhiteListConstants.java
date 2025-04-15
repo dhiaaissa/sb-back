@@ -18,6 +18,8 @@ public class WhiteListConstants {
     "/actuator/**",
     "/auth/**",
     "/notifications/**",
+	  "/api/v1/codes/verify/**",
+	  "/api/v1/kc/sync"
   };
 
   public static final String[] ADMIN_WHITE_LIST = {
