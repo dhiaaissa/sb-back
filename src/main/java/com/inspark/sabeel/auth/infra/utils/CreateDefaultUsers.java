@@ -46,7 +46,7 @@ public class CreateDefaultUsers {
       log.info("Creating default admin, user and partner if not exists in Keycloak or Database");
       createDefaultAdmin(keycloak, adminRepository);
       createDefaultUser(keycloak, userRepository);
-      //      createDefaultPartner(keycloak, partnerRepository);
+      createDefaultPartner(keycloak, partnerRepository);
     };
   }
 
@@ -237,8 +237,7 @@ public class CreateDefaultUsers {
         keycloak.realm(realm).users().searchByEmail(contactEmail, true);
     if (!keycloakPartners.isEmpty()) {
       log.info("Partner found in Keycloak, checking database...");
-      PartnerEntity existingPartnerInDb =
-          partnerRepository.findByContactEmail(contactEmail).stream().findFirst().orElse(null);
+      PartnerEntity existingPartnerInDb = partnerRepository.findByContactEmail(contactEmail);
       if (existingPartnerInDb != null) {
         log.info("Partner already exists in Keycloak and Database.");
       } else {
