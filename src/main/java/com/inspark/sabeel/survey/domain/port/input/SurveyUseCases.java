@@ -7,25 +7,27 @@ import java.util.List;
 import java.util.UUID;
 
 public interface SurveyUseCases {
-    Survey createSurvey(Survey survey);
+  Survey createSurvey(Survey survey);
 
-    Survey updateSurvey(UUID id, Survey survey);
+  Survey updateSurvey(UUID id, Survey survey);
 
-    void deleteSurvey(UUID id);
+  void deleteSurvey(UUID id);
 
-    List<Survey> getSurveysByCategory(SurveyCategory category);
+  List<Survey> getSurveysByCategory(SurveyCategory category);
 
-    List<Survey> getAllSurveys();
+  List<Survey> getAllSurveys();
 
-    PsychologicalState calculateState(UUID userId, UUID surveyId);
+  PsychologicalState calculateState(UUID userId, UUID surveyId);
 
-    PsychologicalState saveState(PsychologicalState state);
+  PsychologicalState saveState(PsychologicalState state);
 
-    void deleteQuestion(UUID surveyId, UUID questionId);
+  void deleteQuestion(UUID surveyId, UUID questionId);
 
-    void deleteOption(UUID surveyId, UUID questionId, UUID optionId);
+  void deleteOption(UUID surveyId, UUID questionId, UUID optionId);
 
-    Survey getSurveyById(UUID id);
+  Survey getSurveyById(UUID id);
 
-    Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId);
+  Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId);
+
+  void deleteAllSurveys();
 }
