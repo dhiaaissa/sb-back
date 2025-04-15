@@ -3,6 +3,7 @@ package com.inspark.sabeel.survey.domain.service;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
 import com.inspark.sabeel.gamification.domain.model.Points;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
 import com.inspark.sabeel.survey.domain.enums.SurveyStatusType;
 import com.inspark.sabeel.survey.domain.model.Survey;
@@ -28,6 +29,7 @@ public class UserAnswerService implements UserAnswerUseCases {
   private final SurveyRepositoryPort surveyRepositoryPort;
   private final Users users;
   private final PointsRepositoryPort pointsRepositoryPort;
+  private final PointsUseCase pointsUseCase;
 
   @Override
   public List<UserAnswer> saveUserAnswers(List<AnswerDto> answers, UUID surveyId, UUID userId) {
@@ -59,12 +61,12 @@ public class UserAnswerService implements UserAnswerUseCases {
     Points points =
         pointsRepositoryPort
             .findPointsByUserId(user.getId())
-            .orElseGet(() -> new Points(user, 0, 0, 0, 0));
+            .orElseGet(() -> pointsUseCase.initializeNewPoints(user));
 
     // If it's the first answer, award survey completion points
     if (isFirstAnswer) {
-      int surveyPoints = EarnedPoints.SURVEY_COMPLETION_POINTS;
-      points.setSurveyPoints(points.getSurveyPoints() + surveyPoints);
+
+      points.setSurveyPoints(points.getSurveyPoints() + EarnedPoints.SURVEY_COMPLETION_POINTS);
 
       // Recalculate total points
       points.setTotalPoints(

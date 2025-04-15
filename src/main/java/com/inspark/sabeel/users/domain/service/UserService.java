@@ -127,12 +127,15 @@ public class UserService implements UserUseCases {
     user.setVillageName(uploadProfileRequest.villageName());
     user.setLocation(uploadProfileRequest.location());
 
-    Points points = pointsUseCase.initializeNewPoints(user);
+    Points points =
+        pointsRepositoryPort
+            .findPointsByUserId(user.getId())
+            .orElseGet(() -> pointsUseCase.initializeNewPoints(user));
 
-    points.setProfileCompletionPoints(
-        points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
-
-    points.setTotalPoints(points.getSurveyPoints() + points.getProfileCompletionPoints());
+    if (points.getProfileCompletionPoints() == 0) {
+      points.setProfileCompletionPoints(EarnedPoints.POINTS_PER_STEP);
+      points.setTotalPoints(points.getSurveyPoints() + points.getProfileCompletionPoints());
+    }
 
     pointsUseCase.updateProfileCompletionPoints(user.getId(), 100);
 
