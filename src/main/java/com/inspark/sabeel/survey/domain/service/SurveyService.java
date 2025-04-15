@@ -202,4 +202,9 @@ public class SurveyService implements SurveyUseCases {
 
     return surveyRepositoryPort.findLatestPsychologicalSurveyAnsweredByUser(userId);
   }
+
+  @Override
+  public void deleteAllSurveys() {
+    surveyRepositoryPort.deleteAllSurveys();
+  }
 }

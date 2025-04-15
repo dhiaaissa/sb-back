@@ -91,4 +91,9 @@ public class SurveyJpaAdapter implements SurveyRepositoryPort {
         .map(surveyMapper::toSurvey)
         .orElse(null);
   }
+
+  @Override
+  public void deleteAllSurveys() {
+    surveyRepository.deleteAll();
+  }
 }

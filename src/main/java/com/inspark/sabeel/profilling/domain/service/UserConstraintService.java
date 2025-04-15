@@ -1,9 +1,13 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
+import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.profilling.domain.model.UserConstraint;
 import com.inspark.sabeel.profilling.domain.port.input.UserConstraintUseCases;
-import com.inspark.sabeel.profilling.domain.port.output.UserConstraints;
+import com.inspark.sabeel.profilling.domain.port.output.UserConstraintPort;
+import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.port.output.Users;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -12,29 +16,54 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class UserConstraintService implements UserConstraintUseCases {
 
-    private final UserConstraints userConstraints;
+  private final UserConstraintPort userConstraintPort;
+  private final PointsUseCase pointsUseCase;
+  private final Users users;
 
-    @Override
-    public UserConstraint save(UserConstraint userConstraint) {
-        return userConstraints.save(userConstraint, userConstraint.getUserId());
+  @Override
+  public UserConstraint save(UserConstraint userConstraint) {
+    // Fetch the user to ensure it exists
+    User user =
+        users
+            .findById(userConstraint.getUserId())
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+
+    // Save the user constraint
+    UserConstraint savedUserConstraint =
+        userConstraintPort.save(userConstraint, userConstraint.getUserId());
+
+    // Check if the user constraint step is completed by verifying required fields
+    if (savedUserConstraint != null
+        && savedUserConstraint.getConstraintsType() != null
+        && savedUserConstraint.getAvailabilityType() != null) {
+
+      // Award points for the user constraint step
+      pointsUseCase.updateProfileCompletionPoints(user.getId(), 500);
     }
 
-    @Override
-    public UserConstraint getByUserId(UUID userId) {
-        return userConstraints.getByUserId(userId);
-    }
+    return savedUserConstraint;
+  }
 
-    @Override
-    public UserConstraint getById(UUID id) {
-        return userConstraints
-                .getById(id)
-                .orElseThrow(
-                        () -> new NotFoundException(NotFoundException.NotFoundExceptionType.USER_CONSTRAINT_NOT_FOUND));
-    }
+  @Override
+  public UserConstraint getByUserId(UUID userId) {
+    return userConstraintPort.getByUserId(userId);
+  }
 
-    @Override
-    public void deleteById(UUID id) {
-        this.getById(id);
-        userConstraints.deleteById(id);
-    }
+  @Override
+  public UserConstraint getById(UUID id) {
+    return userConstraintPort
+        .getById(id)
+        .orElseThrow(
+            () ->
+                new NotFoundException(
+                    NotFoundException.NotFoundExceptionType.USER_CONSTRAINT_NOT_FOUND));
+  }
+
+  @Override
+  public void deleteById(UUID id) {
+    this.getById(id);
+    userConstraintPort.deleteById(id);
+  }
 }

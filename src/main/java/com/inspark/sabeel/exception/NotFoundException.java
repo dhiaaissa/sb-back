@@ -123,7 +123,11 @@ public class NotFoundException extends ApplicationException {
     INVALID_CATEGORY(
         "error.server.not-found.invalid-category.title",
         "error.server.not-found.invalid-category.msg",
-        "Invalid category : {0}");
+        "Invalid category : {0}"),
+    POINTS_NOT_FOUND(
+        "error.server.not-found.points.title",
+        "error.server.not-found.points.msg",
+        "Points not found : {0}");
 
     private final String messageKey;
     private final String titleKey;

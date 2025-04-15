@@ -19,4 +19,6 @@ public interface SurveyRepositoryPort {
 
     Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId);
 
+
+  void deleteAllSurveys();
 }

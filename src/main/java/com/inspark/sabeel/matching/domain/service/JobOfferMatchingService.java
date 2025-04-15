@@ -12,8 +12,8 @@ import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
-import com.inspark.sabeel.profilling.domain.port.output.Educations;
-import com.inspark.sabeel.profilling.domain.port.output.WorkExperiences;
+import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
+import com.inspark.sabeel.profilling.domain.port.output.WorkExperiencePort;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import java.math.BigDecimal;
@@ -34,8 +34,8 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
 
   private final JobOffers jobOffers;
   private final Users users;
-  private final WorkExperiences workExperiences;
-  private final Educations educations;
+  private final WorkExperiencePort workExperiencePort;
+  private final EducationPort educationPort;
   private final MatchedJobOffers matchedJobOffers;
 
   /**
@@ -60,8 +60,8 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
                 () ->
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
-    WorkExperience workExperience = workExperiences.getByUserId(userId);
-    Education education = educations.getByUserId(userId);
+    WorkExperience workExperience = workExperiencePort.getByUserId(userId);
+    Education education = educationPort.getByUserId(userId);
 
     if (user.getLocation() == null && !matchWithCurrentLocation) {
       Page<JobOffer> page = jobOffers.findAllPaginated("", pageable, null);

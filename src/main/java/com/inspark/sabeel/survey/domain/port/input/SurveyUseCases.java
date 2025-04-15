@@ -28,4 +28,6 @@ public interface SurveyUseCases {
   Survey getSurveyById(UUID id);
 
   Survey findLatestPsychologicalSurveyAnsweredByUser(UUID userId);
+
+  void deleteAllSurveys();
 }
