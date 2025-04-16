@@ -10,4 +10,6 @@ public interface FinancialSupportRepository
         extends JpaRepository<FinancialSupportEntity, UUID>, JpaSpecificationExecutor<FinancialSupportEntity> {
 
     List<FinancialSupportEntity> findAllByPartnerId(UUID partnerId);
+
+    Long countByPartnerId(UUID id);
 }

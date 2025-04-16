@@ -36,4 +36,6 @@ public interface TrainingRepository
 
     @Query("SELECT t.location.city, COUNT(t) FROM TrainingEntity t WHERE t.type = :type GROUP BY t.location.city")
     List<Object[]> countByCityAndType(@Param("type") OpportunityType type);
+
+    Long countByPartnerId(UUID id);
 }

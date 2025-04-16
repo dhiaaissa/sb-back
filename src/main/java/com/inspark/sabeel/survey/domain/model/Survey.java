@@ -14,9 +14,9 @@ import lombok.Setter;
 @AllArgsConstructor
 @RequiredArgsConstructor
 public class Survey extends AbstractAuditingModel {
-  private UUID id;
-  private String title;
-  private String description;
-  private SurveyCategory category;
-  private List<Question> questions;
+    private UUID id;
+    private String title;
+    private String description;
+    private SurveyCategory category;
+    private List<Question> questions;
 }

@@ -16,8 +16,10 @@ public class WhiteListConstants {
     "/favicon.ico",
     "/ws/**",
     "/actuator/**",
-    "/auth/**",
-    "/notifications/**",
+    "/api/v1/auth/**",
+    "/api/v1/notifications/**",
+    "/api/v1/codes/verify/**",
+    "/api/v1/kc/sync"
   };
 
   public static final String[] ADMIN_WHITE_LIST = {

@@ -36,4 +36,6 @@ public interface JobOfferRepository
 
     @Query("SELECT o.location.city, COUNT(o) FROM JobOfferEntity o WHERE o.type = :type GROUP BY o.location.city")
     List<Object[]> countByCityAndType(@Param("type") OpportunityType type);
+
+    Long countByPartnerId(UUID id);
 }

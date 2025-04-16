@@ -22,5 +22,7 @@ public record PartnerResponseDto(
         List<String> supportTypes,
         String equalOpportunityPolicy,
         String plansToHireNextYear,
+        Long ressourcesCount,
+        Long opportunitiesCount,
         String logo,
         Boolean isUser) {}

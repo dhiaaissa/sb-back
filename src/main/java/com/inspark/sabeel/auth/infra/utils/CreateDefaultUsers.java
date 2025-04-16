@@ -236,7 +236,8 @@ public class CreateDefaultUsers {
         keycloak.realm(realm).users().searchByEmail(contactEmail, true);
     if (!keycloakPartners.isEmpty()) {
       log.info("Partner found in Keycloak, checking database...");
-      PartnerEntity existingPartnerInDb = partnerRepository.findByContactEmail(contactEmail);
+      PartnerEntity existingPartnerInDb =
+          partnerRepository.findByContactEmail(contactEmail).stream().findFirst().orElse(null);
       if (existingPartnerInDb != null) {
         log.info("Partner already exists in Keycloak and Database.");
       } else {

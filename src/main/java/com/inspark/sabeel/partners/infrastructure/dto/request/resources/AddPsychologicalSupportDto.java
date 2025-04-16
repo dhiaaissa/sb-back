@@ -1,12 +1,15 @@
 package com.inspark.sabeel.partners.infrastructure.dto.request.resources;
 
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.shared.entity.Location;
+import com.inspark.sabeel.shared.validators.NotEmptyCollection;
 import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
+import java.util.Set;
 import java.util.UUID;
 
 public record AddPsychologicalSupportDto(
@@ -24,4 +27,5 @@ public record AddPsychologicalSupportDto(
         @NotNull(message = "Duration should not be null") int duration,
         @NotNull(message = "Target should not be null") String target,
         @NotNull(message = "Responsible should not be null") String responsible,
-        @NotNull(message = "Location should not be null") Location location) {}
+        @NotNull(message = "Location should not be null") Location location,
+        @NotEmptyCollection Set<PsychologicalSupportTag> tags) {}

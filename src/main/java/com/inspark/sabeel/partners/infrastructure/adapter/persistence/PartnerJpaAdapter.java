@@ -7,7 +7,12 @@ import com.inspark.sabeel.partners.infrastructure.adapter.specification.PartnerS
 import com.inspark.sabeel.partners.infrastructure.entity.PartnerEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.projection.IPartnerProjection;
 import com.inspark.sabeel.partners.infrastructure.mapper.PartnerMapper;
+import com.inspark.sabeel.partners.infrastructure.repository.JobOfferRepository;
 import com.inspark.sabeel.partners.infrastructure.repository.PartnerRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.TrainingRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.FinancialSupportRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.PsychologicalSupportRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.SocialSupportRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -25,6 +30,11 @@ public class PartnerJpaAdapter implements Partners {
 
     private final PartnerRepository partnerRepository;
     private final PartnerMapper partnerMapper;
+    private final TrainingRepository trainingRepository;
+    private final JobOfferRepository jobOfferRepository;
+    private final PsychologicalSupportRepository psychologicalSupportRepository;
+    private final SocialSupportRepository socialSupportRepository;
+    private final FinancialSupportRepository financialSupportRepository;
 
     @Override
     public Partner save(Partner partner) {
@@ -60,7 +70,19 @@ public class PartnerJpaAdapter implements Partners {
     @Override
     public List<Partner> findAll() {
         List<PartnerEntity> partners = partnerRepository.findAll();
-        return partners.stream().map(partnerMapper::toModel).toList();
+        List<Partner> mappedPartners =
+                partners.stream().map(partnerMapper::toModel).toList();
+
+        for (Partner partner : mappedPartners) {
+
+            var totalPsychologicalSupport = psychologicalSupportRepository.countByPartnerId(partner.getId());
+            var totalSocialSupport = socialSupportRepository.countByPartnerId(partner.getId());
+            var totalFinancialSupport = financialSupportRepository.countByPartnerId(partner.getId());
+            partner.setOpportunitiesCount((long)
+                    (partner.getJobOffers().size() + partner.getTrainings().size()));
+            partner.setRessourcesCount(totalPsychologicalSupport + totalSocialSupport + totalFinancialSupport);
+        }
+        return mappedPartners;
     }
 
     @Override

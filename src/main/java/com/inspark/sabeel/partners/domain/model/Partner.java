@@ -34,4 +34,6 @@ public class Partner extends AbstractAuditingModel {
     private String plansToHireNextYear;
     private String logo;
     private Boolean isUser;
+    private Long ressourcesCount;
+    private Long opportunitiesCount;
 }

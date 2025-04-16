@@ -1,5 +1,6 @@
 package com.inspark.sabeel.survey.infrastructure.entities;
 
+import com.inspark.sabeel.partners.domain.enums.StressLevel;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
@@ -14,12 +15,18 @@ import lombok.Setter;
 @RequiredArgsConstructor
 @Table(name = "psychological_state")
 public class PsychologicalStateEntity extends AbstractAuditingEntity {
-  @Id @GeneratedValue private UUID id;
+    @Id
+    @GeneratedValue
+    private UUID id;
 
-  private double score;
-  private String stateDescription;
-  private int totalScore;
-  private int maxPossibleScore;
+    private double score;
 
-  @ManyToOne private UserEntity user;
+    @Enumerated(EnumType.STRING)
+    private StressLevel stressLevel;
+
+    private int totalScore;
+    private int maxPossibleScore;
+
+    @ManyToOne
+    private UserEntity user;
 }

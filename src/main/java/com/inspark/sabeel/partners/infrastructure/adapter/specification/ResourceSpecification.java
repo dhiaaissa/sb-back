@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.specification;
 
+import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.partners.infrastructure.entity.FinancialSupportEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.PsychologicalSupportEntity;
@@ -7,6 +8,7 @@ import com.inspark.sabeel.partners.infrastructure.entity.SocialSupportEntity;
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.jpa.domain.Specification;
 
 public class ResourceSpecification {
@@ -55,6 +57,21 @@ public class ResourceSpecification {
                     criteriaBuilder.like(
                             criteriaBuilder.lower(root.get("location").get("address")), likePattern),
                     criteriaBuilder.like(criteriaBuilder.lower(root.get("responsible")), likePattern));
+        };
+    }
+
+    public static Specification<PsychologicalSupportEntity> filterByTags(Set<PsychologicalSupportTag> tags) {
+        return (root, query, criteriaBuilder) -> {
+            if (tags == null || tags.isEmpty()) {
+                return criteriaBuilder.conjunction();
+            }
+
+            List<Predicate> predicates = new ArrayList<>();
+            for (PsychologicalSupportTag tag : tags) {
+                // Use isMember to check if tag is in the collection of tags for the entity
+                predicates.add(criteriaBuilder.isMember(tag, root.get("tags")));
+            }
+            return criteriaBuilder.or(predicates.toArray(new Predicate[0]));
         };
     }
 }
