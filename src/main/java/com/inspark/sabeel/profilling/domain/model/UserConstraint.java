@@ -12,9 +12,9 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 public class UserConstraint extends AbstractAuditingModel {
-    private UUID id;
-    private UUID userId;
+  private UUID id;
+  private UUID userId;
 
-    private String constraintsType;
-    private String availabilityType;
+  private String constraintsType;
+  private String availabilityType;
 }
