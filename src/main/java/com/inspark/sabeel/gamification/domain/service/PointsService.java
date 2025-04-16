@@ -12,10 +12,7 @@ import com.inspark.sabeel.profilling.domain.port.output.WorkExperiencePort;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -32,12 +29,16 @@ public class PointsService implements PointsUseCase {
 
   @Override
   public Points getUserPoints(UUID userId) {
+    User user =
+        users
+            .findById(userId)
+            .orElseThrow(
+                () ->
+                    new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
+
     return pointsRepositoryPort
-        .findPointsByUserId(userId)
-        .orElseThrow(
-            () ->
-                new NotFoundException(
-                    NotFoundException.NotFoundExceptionType.POINTS_NOT_FOUND, userId));
+        .findPointsByUserId(user.getId())
+        .orElseGet(() -> initializeNewPoints(user));
   }
 
   @Override
@@ -90,31 +91,8 @@ public class PointsService implements PointsUseCase {
     return pointsRepositoryPort.save(newPoints);
   }
 
-  private boolean hasCheckedCubeToday(Points points) {
-    // Handle case where updatedAt is null
-    if (points.getUpdatedAt() == null) {
-      return false; // User has not checked the cube today
-    }
-
-    // Check if the last updated timestamp is within the current day
-    Date lastUpdated = Date.from(points.getUpdatedAt());
-    long startOfDay = getStartOfDayTimestamp();
-    return lastUpdated.getTime() >= startOfDay;
-  }
-
-  private long getStartOfDayTimestamp() {
-    // Calculate the start of the current day in milliseconds
-    Calendar calendar = Calendar.getInstance();
-    calendar.set(Calendar.HOUR_OF_DAY, 0);
-    calendar.set(Calendar.MINUTE, 0);
-    calendar.set(Calendar.SECOND, 0);
-    calendar.set(Calendar.MILLISECOND, 0);
-    return calendar.getTimeInMillis();
-  }
-
   @Override
   public Points checkCubeForToday(UUID userId) {
-    // Fetch the user or throw an exception if not found
     User user =
         users
             .findById(userId)
@@ -122,26 +100,21 @@ public class PointsService implements PointsUseCase {
                 () ->
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
 
-    // Retrieve existing points or initialize a new record
     Points points =
         pointsRepositoryPort.findPointsByUserId(userId).orElseGet(() -> initializeNewPoints(user));
 
-    // Check if the cube has already been checked today
     if (hasCheckedCubeToday(points)) {
       throw new ExistsException(
           ExistsException.ExistsExceptionType.CUBE_ALREADY_CHECKED_TODAY,
           "You have already checked the cube today.");
     }
 
-    // Calculate streak dynamically
     int streak = calculateStreak(points);
 
-    // Award bonus for 7-day streak
     if (streak == 7) {
       points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
     }
 
-    // Update points for the daily challenge
     points.setDailyChallengePoints(
         points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
     points.setTotalPoints(
@@ -150,10 +123,32 @@ public class PointsService implements PointsUseCase {
             + points.getDailyChallengePoints());
     points.setUpdatedAt(new Date().toInstant());
 
-    // Save the updated Points record
     pointsRepositoryPort.save(points);
 
     return points;
+  }
+
+  private boolean hasCheckedCubeToday(Points points) {
+    if (points.getUpdatedAt() == null) {
+      return false;
+    }
+
+    Date lastUpdated = Date.from(points.getUpdatedAt());
+    Date startOfDay = getStartOfDay();
+
+    System.out.println("Last Updated: " + lastUpdated);
+    System.out.println("Start of Day: " + startOfDay);
+
+    return !lastUpdated.before(startOfDay);
+  }
+
+  private Date getStartOfDay() {
+    Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+    calendar.set(Calendar.HOUR_OF_DAY, 0);
+    calendar.set(Calendar.MINUTE, 0);
+    calendar.set(Calendar.SECOND, 0);
+    calendar.set(Calendar.MILLISECOND, 0);
+    return calendar.getTime();
   }
 
   private int calculateStreak(Points points) {
