@@ -7,12 +7,12 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record UpdateUserRequestDto(
-    @NotBlank String id,
-    @Email @NotBlank String email,
-    @NotBlank @Size(min = 2, max = 50) String firstName,
-    @NotBlank @Size(min = 2, max = 50) String lastName,
-    @NotNull Boolean enabled,
-    Locale locale,
-    String phoneNumber,
-    String profilePicture,
-    @NotNull Boolean emailVerified) {}
+        @NotBlank String id,
+        @Email @NotBlank String email,
+        @NotBlank @Size(min = 2, max = 50) String firstName,
+        @NotBlank @Size(min = 2, max = 50) String lastName,
+        @NotNull Boolean enabled,
+        Locale locale,
+        String phoneNumber,
+        String profilePicture,
+        @NotNull Boolean emailVerified) {}

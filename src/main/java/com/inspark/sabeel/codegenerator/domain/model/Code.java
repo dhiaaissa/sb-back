@@ -22,6 +22,7 @@ public class Code extends AbstractAuditingModel {
     @Id
     @GeneratedValue
     private UUID id;
+
     private String code;
     private LocalDateTime expirationDate;
     private Short validityPeriodInMonths;

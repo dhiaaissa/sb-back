@@ -27,42 +27,35 @@ import org.springframework.web.filter.CorsFilter;
 @Log4j2
 public class SecurityConfig {
 
-  @Value("${application.cors.allowed-origins:*}")
-  private List<String> allowedOrigins;
+    @Value("${application.cors.allowed-origins:*}")
+    private List<String> allowedOrigins;
 
-  @Bean
-  public SecurityFilterChain jwtAuthorizationSecurityFilterChain(HttpSecurity http)
-      throws Exception {
-    return http.cors(Customizer.withDefaults())
-        .csrf(
-            AbstractHttpConfigurer
-                ::disable) // we don't need CSRF protection for JWT based authentication
-        .sessionManagement(
-            session ->
-                session.sessionCreationPolicy(
-                    SessionCreationPolicy.STATELESS)) // JWT doesn't need sessions
-        .authorizeHttpRequests(
-            request ->
-                request.requestMatchers(AUTH_WHITE_LIST).permitAll().anyRequest().authenticated())
-        .oauth2ResourceServer(
-            oauth2 ->
-                oauth2.jwt(
-                    token ->
-                        token.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter())))
-        .addFilterAfter(new RequestLoggingFilter(), UsernamePasswordAuthenticationFilter.class)
-        .build();
-  }
+    @Bean
+    public SecurityFilterChain jwtAuthorizationSecurityFilterChain(HttpSecurity http) throws Exception {
+        return http.cors(Customizer.withDefaults())
+                .csrf(AbstractHttpConfigurer::disable) // we don't need CSRF protection for JWT based authentication
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // JWT doesn't need sessions
+                .authorizeHttpRequests(request -> request.requestMatchers(AUTH_WHITE_LIST)
+                        .permitAll()
+                        .anyRequest()
+                        .authenticated())
+                .oauth2ResourceServer(oauth2 ->
+                        oauth2.jwt(token -> token.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter())))
+                .addFilterAfter(new RequestLoggingFilter(), UsernamePasswordAuthenticationFilter.class)
+                .build();
+    }
 
-  @Bean
-  public CorsFilter corsFilter() {
-    log.info("Configuring CORS filter with allowed origins: {}", allowedOrigins);
-    CorsConfiguration config = new CorsConfiguration();
-    config.setAllowCredentials(true);
-    config.setAllowedOrigins(allowedOrigins);
-    config.setAllowedHeaders(List.of("*"));
-    config.setAllowedMethods(List.of("*"));
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/**", config);
-    return new CorsFilter(source);
-  }
+    @Bean
+    public CorsFilter corsFilter() {
+        log.info("Configuring CORS filter with allowed origins: {}", allowedOrigins);
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.setAllowedOrigins(allowedOrigins);
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowedMethods(List.of("*"));
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);
+    }
 }

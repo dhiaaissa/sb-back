@@ -1,5 +1,8 @@
 package com.inspark.sabeel.survey.infrastructure.controller;
 
+import com.inspark.sabeel.gamification.domain.model.Points;
+import com.inspark.sabeel.gamification.infra.dto.Response.PointsResponseDTO;
+import com.inspark.sabeel.gamification.infra.mapper.PointsMapper;
 import com.inspark.sabeel.survey.domain.enums.SurveyCategory;
 import com.inspark.sabeel.survey.domain.model.PsychologicalState;
 import com.inspark.sabeel.survey.domain.model.Survey;
@@ -41,6 +44,7 @@ public class SurveyController {
   private final UserAnswerUseCases userAnswerUseCase;
   private final UserAnswerMapper userAnswerMapper;
   private final PsychologicalStateMapper psychologicalStateMapper;
+  private final PointsMapper pointsMapper;
 
   @PostMapping("/create")
   @ResponseStatus(HttpStatus.CREATED)
@@ -206,18 +210,14 @@ public class SurveyController {
             description = "Internal server error",
             content = @Content(schema = @Schema(hidden = true)))
       })
-  public ResponseEntity<List<AnswerResponseDto>> saveUserAnswers(
+  public ResponseEntity<PointsResponseDTO> saveUserAnswers(
       @RequestBody UserAnswerRequestDto requestDto,
       @Parameter(description = "ID of the survey to answer", required = true) @PathVariable
           UUID surveyId) {
     UUID userId = AuthUtils.getCurrentUserId();
-    List<UserAnswer> userAnswers =
-        userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
-    List<AnswerResponseDto> responseDtos =
-        userAnswers.stream()
-            .map(userAnswerMapper::toAnswerResponseDto)
-            .collect(Collectors.toList());
-    return ResponseEntity.ok(responseDtos);
+    Points points = userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
+    PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(points);
+    return ResponseEntity.ok(responseDTO);
   }
 
   @GetMapping("/answers")
