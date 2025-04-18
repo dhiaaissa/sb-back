@@ -12,6 +12,7 @@ import com.inspark.sabeel.profilling.domain.port.output.WorkExperiencePort;
 import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
+import java.time.Instant;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -109,19 +110,18 @@ public class PointsService implements PointsUseCase {
           "You have already checked the cube today.");
     }
 
-    int streak = calculateStreak(points);
+    int newStreak = calculateStreak(points);
+    points.setStreakOfDays(newStreak);
 
-    if (streak == 7) {
-      points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
-    }
+    points.setDailyCheckout(Date.from(Instant.now()));
 
     points.setDailyChallengePoints(
         points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
+
     points.setTotalPoints(
         points.getProfileCompletionPoints()
             + points.getSurveyPoints()
             + points.getDailyChallengePoints());
-    points.setUpdatedAt(new Date().toInstant());
 
     pointsRepositoryPort.save(points);
 
@@ -129,21 +129,20 @@ public class PointsService implements PointsUseCase {
   }
 
   private boolean hasCheckedCubeToday(Points points) {
-    if (points.getUpdatedAt() == null) {
+    if (points.getDailyCheckout() == null) {
       return false;
     }
 
-    Date lastUpdated = Date.from(points.getUpdatedAt());
+    Date lastUpdated = Date.from(points.getDailyCheckout().toInstant());
     Date startOfDay = getStartOfDay();
-
-    System.out.println("Last Updated: " + lastUpdated);
-    System.out.println("Start of Day: " + startOfDay);
 
     return !lastUpdated.before(startOfDay);
   }
 
   private Date getStartOfDay() {
-    Calendar calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+    Calendar calendar = Calendar.getInstance();
+    calendar.setTime(new Date());
+    // Reset to start of current day
     calendar.set(Calendar.HOUR_OF_DAY, 0);
     calendar.set(Calendar.MINUTE, 0);
     calendar.set(Calendar.SECOND, 0);
@@ -152,26 +151,17 @@ public class PointsService implements PointsUseCase {
   }
 
   private int calculateStreak(Points points) {
-    if (points.getUpdatedAt() == null) {
-      return 1; // Start streak if no previous record
+    if (points.getDailyCheckout() == null) {
+      return 1;
     }
 
-    int streak = 1;
-    Date lastUpdated = Date.from(points.getUpdatedAt());
-    Calendar calendar = Calendar.getInstance();
+    int currentStreak = points.getStreakOfDays();
+    int newStreak = currentStreak >= 7 ? 1 : currentStreak + 1;
 
-    // Check consecutive days
-    while (true) {
-      calendar.setTime(lastUpdated);
-      calendar.add(Calendar.DAY_OF_YEAR, 1); // Move to the next day
-      if (calendar.getTime().before(new Date())) {
-        streak++;
-        lastUpdated = calendar.getTime();
-      } else {
-        break;
-      }
+    if (newStreak == 7) {
+      points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
     }
 
-    return streak;
+    return newStreak;
   }
 }
