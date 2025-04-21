@@ -13,9 +13,9 @@ import lombok.Setter;
 @RequiredArgsConstructor
 @AllArgsConstructor
 public class PsychologicalState extends AbstractAuditingModel {
-  private double score;
-  private StressLevel stressLevel;
-  private int totalScore;
-  private int maxPossibleScore;
-  private User user;
+    private double score;
+    private StressLevel stressLevel;
+    private int totalScore;
+    private int maxPossibleScore;
+    private User user;
 }

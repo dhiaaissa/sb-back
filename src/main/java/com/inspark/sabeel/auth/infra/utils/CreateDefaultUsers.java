@@ -67,8 +67,7 @@ public class CreateDefaultUsers {
         log.info("Admin user already exists in Keycloak and Database.");
       } else {
         log.info("Admin user found in Keycloak but not in Database, adding to Database.");
-        UserRepresentation adminRepresentation =
-            keycloakAdminUsers.getFirst(); // Assuming first match is the correct one
+        UserRepresentation adminRepresentation = keycloakAdminUsers.getFirst();
         AdminEntity defaultAdmin =
             AdminEntity.builder()
                 .id(UUID.fromString(adminRepresentation.getId()))
@@ -147,7 +146,7 @@ public class CreateDefaultUsers {
       } else {
         log.info("User found in Keycloak but not in Database, adding to Database.");
         UserRepresentation userRepresentation =
-            keycloakUsers.getFirst(); // Assuming first match is the correct one
+            keycloakUsers.get(0); // Assuming first match is the correct one
         Location location = new Location();
         location.setAddress("Dar Chaabane El Fehri");
         location.setCity("Dar Chaabane");
@@ -237,13 +236,14 @@ public class CreateDefaultUsers {
         keycloak.realm(realm).users().searchByEmail(contactEmail, true);
     if (!keycloakPartners.isEmpty()) {
       log.info("Partner found in Keycloak, checking database...");
-      PartnerEntity existingPartnerInDb = partnerRepository.findByContactEmail(contactEmail);
+      PartnerEntity existingPartnerInDb =
+          partnerRepository.findByContactEmail(contactEmail).stream().findFirst().orElse(null);
       if (existingPartnerInDb != null) {
         log.info("Partner already exists in Keycloak and Database.");
       } else {
         log.info("Partner found in Keycloak but not in Database, adding to Database.");
         UserRepresentation partnerRepresentation =
-            keycloakPartners.getFirst(); // Assuming first match is the correct one
+            keycloakPartners.get(0); // Assuming first match is the correct one
         Location location = new Location();
         location.setAddress("Dar Chaabane El Fehri");
         location.setCity("Dar Chaabane");

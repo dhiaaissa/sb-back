@@ -28,79 +28,78 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class PartnerJpaAdapter implements Partners {
 
-  private final PartnerRepository partnerRepository;
-  private final PartnerMapper partnerMapper;
-  private final TrainingRepository trainingRepository;
-  private final JobOfferRepository jobOfferRepository;
-  private final PsychologicalSupportRepository psychologicalSupportRepository;
-  private final SocialSupportRepository socialSupportRepository;
-  private final FinancialSupportRepository financialSupportRepository;
+    private final PartnerRepository partnerRepository;
+    private final PartnerMapper partnerMapper;
+    private final TrainingRepository trainingRepository;
+    private final JobOfferRepository jobOfferRepository;
+    private final PsychologicalSupportRepository psychologicalSupportRepository;
+    private final SocialSupportRepository socialSupportRepository;
+    private final FinancialSupportRepository financialSupportRepository;
 
-  @Override
-  public Partner save(Partner partner) {
-    PartnerEntity partnerEntity = partnerMapper.toEntity(partner);
-    PartnerEntity savedPartnerEntity = partnerRepository.save(partnerEntity);
-    return partnerMapper.toModel(savedPartnerEntity);
-  }
-
-  @Override
-  public Partner update(Partner partner, UUID id) {
-    PartnerEntity oldPartner = partnerRepository.findById(id).orElse(null);
-    if (oldPartner == null) {
-      return save(partner);
+    @Override
+    public Partner save(Partner partner) {
+        PartnerEntity partnerEntity = partnerMapper.toEntity(partner);
+        PartnerEntity savedPartnerEntity = partnerRepository.save(partnerEntity);
+        return partnerMapper.toModel(savedPartnerEntity);
     }
-    PartnerEntity newPartner = partnerMapper.toEntity(partner);
-    PartnerEntity updatedPartner = partnerMapper.partialUpdate(newPartner, oldPartner);
-    if (partner.getLogo() == null) {
-      updatedPartner.setLogo(null);
+
+    @Override
+    public Partner update(Partner partner, UUID id) {
+        PartnerEntity oldPartner = partnerRepository.findById(id).orElse(null);
+        if (oldPartner == null) {
+            return save(partner);
+        }
+        PartnerEntity newPartner = partnerMapper.toEntity(partner);
+        PartnerEntity updatedPartner = partnerMapper.partialUpdate(newPartner, oldPartner);
+        if (partner.getLogo() == null) {
+            updatedPartner.setLogo(null);
+        }
+        return partnerMapper.toModel(partnerRepository.save(updatedPartner));
     }
-    return partnerMapper.toModel(partnerRepository.save(updatedPartner));
-  }
 
-  @Override
-  public void deleteById(UUID id) {
-    partnerRepository.deleteById(id);
-  }
-
-  @Override
-  public Optional<Partner> findById(UUID id) {
-    return partnerRepository.findById(id).map(partnerMapper::toModel);
-  }
-
-  @Override
-  public List<Partner> findAll() {
-    List<PartnerEntity> partners = partnerRepository.findAll();
-    List<Partner> mappedPartners = partners.stream().map(partnerMapper::toModel).toList();
-
-    for (Partner partner : mappedPartners) {
-
-      var totalPsychologicalSupport =
-          psychologicalSupportRepository.countByPartnerId(partner.getId());
-      var totalSocialSupport = socialSupportRepository.countByPartnerId(partner.getId());
-      var totalFinancialSupport = financialSupportRepository.countByPartnerId(partner.getId());
-      partner.setOpportunitiesCount(
-          (long) (partner.getJobOffers().size() + partner.getTrainings().size()));
-      partner.setRessourcesCount(
-          totalPsychologicalSupport + totalSocialSupport + totalFinancialSupport);
+    @Override
+    public void deleteById(UUID id) {
+        partnerRepository.deleteById(id);
     }
-    return mappedPartners;
-  }
 
-  @Override
-  public List<PartnerProjection> findAllProjectedBy() {
-    List<IPartnerProjection> projections = partnerRepository.findAllProjectedBy();
-    return projections.stream().map(partnerMapper::toProjection).toList();
-  }
+    @Override
+    public Optional<Partner> findById(UUID id) {
+        return partnerRepository.findById(id).map(partnerMapper::toModel);
+    }
 
-  @Override
-  public Page<Partner> findAllPaginated(String search, Pageable pageable) {
-    Specification<PartnerEntity> spec = PartnerSpecification.search(search);
-    return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
-  }
+    @Override
+    public List<Partner> findAll() {
+        List<PartnerEntity> partners = partnerRepository.findAll();
+        List<Partner> mappedPartners =
+                partners.stream().map(partnerMapper::toModel).toList();
 
-  @Override
-  public Page<Partner> findAllPaginatedbyCity(String city, Pageable pageable) {
-    Specification<PartnerEntity> spec = PartnerSpecification.searchByCity(city);
-    return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
-  }
+        for (Partner partner : mappedPartners) {
+
+            var totalPsychologicalSupport = psychologicalSupportRepository.countByPartnerId(partner.getId());
+            var totalSocialSupport = socialSupportRepository.countByPartnerId(partner.getId());
+            var totalFinancialSupport = financialSupportRepository.countByPartnerId(partner.getId());
+            partner.setOpportunitiesCount((long)
+                    (partner.getJobOffers().size() + partner.getTrainings().size()));
+            partner.setRessourcesCount(totalPsychologicalSupport + totalSocialSupport + totalFinancialSupport);
+        }
+        return mappedPartners;
+    }
+
+    @Override
+    public List<PartnerProjection> findAllProjectedBy() {
+        List<IPartnerProjection> projections = partnerRepository.findAllProjectedBy();
+        return projections.stream().map(partnerMapper::toProjection).toList();
+    }
+
+    @Override
+    public Page<Partner> findAllPaginated(String search, Pageable pageable) {
+        Specification<PartnerEntity> spec = PartnerSpecification.search(search);
+        return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
+    }
+
+    @Override
+    public Page<Partner> findAllPaginatedbyCity(String city, Pageable pageable) {
+        Specification<PartnerEntity> spec = PartnerSpecification.searchByCity(city);
+        return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
+    }
 }

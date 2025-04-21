@@ -18,24 +18,25 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "social_support")
 public class SocialSupportEntity extends ResourceEntity {
-  @Column(name = "type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private SocialSupportType type;
+    @Column(name = "type", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private SocialSupportType type;
 
-  @Column(name = "description")
-  private String description;
+    @Column(name = "description")
+    private String description;
 
-  @Column(name = "resource_city")
-  private String resourceCity;
+    @Column(name = "resource_city")
+    private String resourceCity;
 
-  @Column(name = "offered_services")
-  private String offeredServices;
+    @Column(name = "offered_services")
+    private String offeredServices;
 
-  @Embedded private Location location;
+    @Embedded
+    private Location location;
 
-  @Column(name = "organizer")
-  private String organizer;
+    @Column(name = "organizer")
+    private String organizer;
 
-  @Column(name = "date")
-  private LocalDate date;
+    @Column(name = "date")
+    private LocalDate date;
 }

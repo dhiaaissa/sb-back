@@ -23,6 +23,5 @@ public class PsychologicalSupport extends Resource {
     private LocalDate date;
     private int duration;
     private Location location;
-	private Set<PsychologicalSupportTag> tags = new HashSet<>();
-
+    private Set<PsychologicalSupportTag> tags = new HashSet<>();
 }

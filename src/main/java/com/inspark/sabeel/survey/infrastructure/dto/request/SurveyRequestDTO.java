@@ -5,8 +5,4 @@ import java.util.List;
 import java.util.UUID;
 
 public record SurveyRequestDTO(
-	UUID id,
-    String title,
-    String description,
-    SurveyCategory category,
-    List<QuestionRequestDTO> questions) {}
+        UUID id, String title, String description, SurveyCategory category, List<QuestionRequestDTO> questions) {}
