@@ -1,8 +1,10 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
+import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
-import com.inspark.sabeel.gamification.domain.service.PointsService;
+import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
 import com.inspark.sabeel.profilling.domain.model.UserConstraint;
 import com.inspark.sabeel.profilling.domain.port.input.UserConstraintUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.UserConstraintPort;
@@ -19,8 +21,10 @@ public class UserConstraintService implements UserConstraintUseCases {
   private final UserConstraintPort userConstraintPort;
   private final PointsUseCase pointsUseCase;
   private final Users users;
+  private final PointsRepositoryPort pointsRepositoryPort;
 
-  @Override
+
+	@Override
   public UserConstraint save(UserConstraint userConstraint) {
     // Fetch the user to ensure it exists
     User user =
@@ -39,8 +43,17 @@ public class UserConstraintService implements UserConstraintUseCases {
         && savedUserConstraint.getConstraintsType() != null
         && savedUserConstraint.getAvailabilityType() != null) {
 
-      // Award points for the user constraint step
-      pointsUseCase.updateProfileCompletionPoints(user.getId(), 500);
+		Points points =
+			pointsRepositoryPort
+				.findPointsByUserId(user.getId())
+				.orElseThrow(
+					() ->
+						new NotFoundException(
+							NotFoundException.NotFoundExceptionType.POINTS_NOT_FOUND));
+		points.setProfileCompletionPoints(
+			points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
+
+		pointsUseCase.updateProfileCompletionPoints(user.getId(), 500);
     }
 
     return savedUserConstraint;

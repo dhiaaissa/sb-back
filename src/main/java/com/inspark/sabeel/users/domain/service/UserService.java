@@ -132,10 +132,8 @@ public class UserService implements UserUseCases {
             .findPointsByUserId(user.getId())
             .orElseGet(() -> pointsUseCase.initializeNewPoints(user));
 
-    if (points.getProfileCompletionPoints() == 0) {
-      points.setProfileCompletionPoints(EarnedPoints.POINTS_PER_STEP);
-      points.setTotalPoints(points.getSurveyPoints() + points.getProfileCompletionPoints());
-    }
+    points.setProfileCompletionPoints(EarnedPoints.POINTS_PER_STEP);
+    points.setTotalPoints(points.getTotalPoints() + EarnedPoints.POINTS_PER_STEP);
 
     pointsUseCase.updateProfileCompletionPoints(user.getId(), 100);
 

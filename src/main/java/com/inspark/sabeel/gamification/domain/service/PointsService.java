@@ -1,6 +1,5 @@
 package com.inspark.sabeel.gamification.domain.service;
 
-import com.inspark.sabeel.exception.ExistsException;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
 import com.inspark.sabeel.gamification.domain.model.Points;
@@ -88,7 +87,8 @@ public class PointsService implements PointsUseCase {
     newPoints.setDailyChallengePoints(0);
     newPoints.setProfileCompletionPoints(0);
     newPoints.setSurveyPoints(0);
-    newPoints.setUpdatedAt(new Date().toInstant()); // Initialize with the current timestamp
+    newPoints.setUpdatedAt(new Date().toInstant());
+    newPoints.setJourneyCheckedIn(false);
     return pointsRepositoryPort.save(newPoints);
   }
 
@@ -105,27 +105,31 @@ public class PointsService implements PointsUseCase {
         pointsRepositoryPort.findPointsByUserId(userId).orElseGet(() -> initializeNewPoints(user));
 
     if (hasCheckedCubeToday(points)) {
-      throw new ExistsException(
-          ExistsException.ExistsExceptionType.CUBE_ALREADY_CHECKED_TODAY,
-          "You have already checked the cube today.");
+      return points;
+    } else {
+      points.setJourneyCheckedIn(true);
+
+      int newStreak = calculateStreak(points);
+      points.setStreakOfDays(newStreak);
+
+      points.setDailyChallengePoints(
+          points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
+
+      points.setDailyCheckout(Date.from(Instant.now()));
+
+      if (newStreak == 7) {
+        points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
+      } else {
+        points.setTotalPoints(
+            points.getProfileCompletionPoints()
+                + points.getSurveyPoints()
+                + points.getDailyChallengePoints());
+      }
+
+      pointsRepositoryPort.save(points);
+
+      return points;
     }
-
-    int newStreak = calculateStreak(points);
-    points.setStreakOfDays(newStreak);
-
-    points.setDailyCheckout(Date.from(Instant.now()));
-
-    points.setDailyChallengePoints(
-        points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
-
-    points.setTotalPoints(
-        points.getProfileCompletionPoints()
-            + points.getSurveyPoints()
-            + points.getDailyChallengePoints());
-
-    pointsRepositoryPort.save(points);
-
-    return points;
   }
 
   private boolean hasCheckedCubeToday(Points points) {
@@ -157,10 +161,6 @@ public class PointsService implements PointsUseCase {
 
     int currentStreak = points.getStreakOfDays();
     int newStreak = currentStreak >= 7 ? 1 : currentStreak + 1;
-
-    if (newStreak == 7) {
-      points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
-    }
 
     return newStreak;
   }

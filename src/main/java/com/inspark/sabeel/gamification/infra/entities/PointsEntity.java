@@ -40,4 +40,7 @@ public class PointsEntity extends AbstractAuditingEntity {
 
   @Column(name = "streak_of_days", nullable = false)
   private int streakOfDays;
+
+  @Column(name = "is_journey_checked_in", nullable = false)
+  private boolean isJourneyCheckedIn;
 }

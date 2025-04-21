@@ -10,5 +10,6 @@ public record PointsResponseDTO(
     int profileCompletionPoints,
     int dailyChallengePoints,
     Date dailyCheckout,
+    boolean isJourneyCheckedIn,
     int streakOfDays,
     int totalPoints) {}

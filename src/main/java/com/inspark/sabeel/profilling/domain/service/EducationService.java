@@ -1,9 +1,10 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
+import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
-import com.inspark.sabeel.gamification.domain.service.PointsService;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.port.input.EducationUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
@@ -37,7 +38,12 @@ public class EducationService implements EducationUseCases {
     // Check if the education step is completed
     if (savedEducation.getLevelOfEducation() != null
         && savedEducation.getTypeOfEducation() != null) {
-      // Award points for the education step
+		Points points = pointsRepositoryPort
+		    .findPointsByUserId(user.getId())
+		    .orElseThrow(() ->
+		        new NotFoundException(NotFoundException.NotFoundExceptionType.POINTS_NOT_FOUND));
+		points.setProfileCompletionPoints(points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
+
       pointsUseCase.updateProfileCompletionPoints(user.getId(), 200);
     }
 
