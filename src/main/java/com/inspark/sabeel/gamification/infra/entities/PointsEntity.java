@@ -34,13 +34,13 @@ public class PointsEntity extends AbstractAuditingEntity {
   @Column(name = "daily_challenge_points", nullable = false)
   private int dailyChallengePoints;
 
+  @Column(name = "is_journey_checked_in", nullable = false)
+  private Boolean isJourneyCheckedIn;
+
   @Column(name = "daily_checkout", nullable = false)
   @Temporal(TemporalType.TIMESTAMP)
   private Date dailyCheckout;
 
   @Column(name = "streak_of_days", nullable = false)
   private int streakOfDays;
-
-  @Column(name = "is_journey_checked_in", nullable = false)
-  private boolean isJourneyCheckedIn;
 }

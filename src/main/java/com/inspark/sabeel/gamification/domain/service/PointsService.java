@@ -87,8 +87,8 @@ public class PointsService implements PointsUseCase {
     newPoints.setDailyChallengePoints(0);
     newPoints.setProfileCompletionPoints(0);
     newPoints.setSurveyPoints(0);
-    newPoints.setUpdatedAt(new Date().toInstant());
-    newPoints.setJourneyCheckedIn(false);
+    newPoints.setIsJourneyCheckedIn(Boolean.FALSE);
+    newPoints.setDailyCheckout(Date.from(Instant.now()));
     return pointsRepositoryPort.save(newPoints);
   }
 
@@ -106,30 +106,28 @@ public class PointsService implements PointsUseCase {
 
     if (hasCheckedCubeToday(points)) {
       return points;
-    } else {
-      points.setJourneyCheckedIn(true);
-
-      int newStreak = calculateStreak(points);
-      points.setStreakOfDays(newStreak);
-
-      points.setDailyChallengePoints(
-          points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
-
-      points.setDailyCheckout(Date.from(Instant.now()));
-
-      if (newStreak == 7) {
-        points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
-      } else {
-        points.setTotalPoints(
-            points.getProfileCompletionPoints()
-                + points.getSurveyPoints()
-                + points.getDailyChallengePoints());
-      }
-
-      pointsRepositoryPort.save(points);
-
-      return points;
     }
+
+    int newStreak = calculateStreak(points);
+    points.setStreakOfDays(newStreak);
+
+    points.setDailyChallengePoints(
+        points.getDailyChallengePoints() + EarnedPoints.DAILY_TASK_POINTS);
+
+    points.setDailyCheckout(Date.from(Instant.now()));
+    points.setIsJourneyCheckedIn(Boolean.TRUE);
+
+    if (newStreak == 7) {
+      points.setTotalPoints(points.getTotalPoints() + EarnedPoints.SEVEN_DAY_STREAK_BONUS);
+    }
+
+    points.setTotalPoints(
+        points.getProfileCompletionPoints()
+            + points.getSurveyPoints()
+            + points.getDailyChallengePoints());
+
+    pointsRepositoryPort.save(points);
+    return points;
   }
 
   private boolean hasCheckedCubeToday(Points points) {
