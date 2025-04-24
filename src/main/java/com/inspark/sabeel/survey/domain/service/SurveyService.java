@@ -161,7 +161,7 @@ public class SurveyService implements SurveyUseCases {
                     new NotFoundException(
                         NotFoundException.NotFoundExceptionType.QUESTION_NOT_FOUND, questionId));
 
-    survey.getQuestions().removeIf(q -> q.getId().equals(questionId));
+    survey.getQuestions().removeIf(q -> q.getId().equals(question.getId()));
     surveyRepositoryPort.saveSurvey(survey);
   }
 

@@ -36,6 +36,10 @@ public class PointsAdapter implements PointsRepositoryPort {
       pointsEntity.setProfileCompletionPoints(points.getProfileCompletionPoints());
       pointsEntity.setDailyChallengePoints(points.getDailyChallengePoints());
       pointsEntity.setTotalPoints(points.getTotalPoints());
+      pointsEntity.setDailyCheckout(points.getDailyCheckout());
+      pointsEntity.setIsJourneyCheckedIn(points.getIsJourneyCheckedIn());
+      pointsEntity.setStreakOfDays(points.getStreakOfDays());
+
     } else {
       // Create a new points entry
       pointsEntity = pointsMapper.toPointsEntity(points);

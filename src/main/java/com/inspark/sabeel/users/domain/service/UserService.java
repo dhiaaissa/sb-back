@@ -1,7 +1,7 @@
 package com.inspark.sabeel.users.domain.service;
 
 import com.inspark.sabeel.auth.domain.model.AuthUser;
-import com.inspark.sabeel.auth.domain.service.IdentityProviderService;
+import com.inspark.sabeel.auth.domain.port.output.IdentityProvider;
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.cloudstorage.domain.service.CloudStorage;
 import com.inspark.sabeel.exception.ForbiddenException;
@@ -36,7 +36,7 @@ public class UserService implements UserUseCases {
 
   private final Users users;
   private final CloudStorage cloudStorage;
-  private final IdentityProviderService identityProviderService;
+  private final IdentityProvider identityProvider;
   private final EducationPort educationPort;
   private final WorkExperiencePort workExperiencePort;
   private final UserMapper userMapper;
@@ -62,7 +62,7 @@ public class UserService implements UserUseCases {
     authUser.setFirstName(updateProfileRequest.firstName());
     authUser.setLastName(updateProfileRequest.lastName());
     authUser.setPhoneNumber(updateProfileRequest.phoneNumber());
-    identityProviderService.update(authUser);
+    identityProvider.update(authUser);
     return updatedUser;
   }
 
@@ -80,7 +80,7 @@ public class UserService implements UserUseCases {
       AuthUser authUser = new AuthUser();
       authUser.setId(id.toString());
       authUser.setProfilePicture(uploadFile.url());
-      identityProviderService.update(authUser);
+      identityProvider.update(authUser);
       return uploadFile;
     } catch (Exception e) {
       cloudStorage.deleteFile(uploadFile.url());
@@ -98,7 +98,7 @@ public class UserService implements UserUseCases {
       AuthUser authUser = new AuthUser();
       authUser.setId(id.toString());
       authUser.setProfilePicture(null);
-      identityProviderService.update(authUser);
+      identityProvider.update(authUser);
       return true;
 
     } catch (Exception e) {
@@ -132,10 +132,8 @@ public class UserService implements UserUseCases {
             .findPointsByUserId(user.getId())
             .orElseGet(() -> pointsUseCase.initializeNewPoints(user));
 
-    if (points.getProfileCompletionPoints() == 0) {
-      points.setProfileCompletionPoints(EarnedPoints.POINTS_PER_STEP);
-      points.setTotalPoints(points.getSurveyPoints() + points.getProfileCompletionPoints());
-    }
+    points.setProfileCompletionPoints(EarnedPoints.POINTS_PER_STEP);
+    points.setTotalPoints(points.getTotalPoints() + EarnedPoints.POINTS_PER_STEP);
 
     pointsUseCase.updateProfileCompletionPoints(user.getId(), 100);
 

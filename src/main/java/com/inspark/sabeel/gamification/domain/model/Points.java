@@ -18,4 +18,7 @@ public class Points extends AbstractAuditingModel {
   private int surveyPoints;
   private int pointsPerSurvey;
   private int dailyChallengePoints;
+  private Boolean isJourneyCheckedIn;
+  private Date dailyCheckout;
+  private int streakOfDays;
 }

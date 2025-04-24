@@ -38,7 +38,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @Tag(name = "Survey Controller", description = "Endpoints for managing surveys and user answers")
 public class SurveyController {
-  private final SurveyUseCases surveyService;
+  private final SurveyUseCases surveyUseCase;
   private final SurveyMapper surveyMapper;
   private final SurveyStatusMapper surveyStatusMapper;
   private final UserAnswerUseCases userAnswerUseCase;
@@ -69,7 +69,7 @@ public class SurveyController {
       })
   public SurveyResponseDTO createSurvey(@RequestBody SurveyRequestDTO surveyRequestDTO) {
     Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
-    survey = surveyService.createSurvey(survey);
+    survey = surveyUseCase.createSurvey(survey);
     return surveyMapper.toSurveyResponseDTO(survey);
   }
 
@@ -103,7 +103,7 @@ public class SurveyController {
           UUID id,
       @RequestBody SurveyRequestDTO surveyRequestDTO) {
     Survey survey = surveyMapper.toSurvey(surveyRequestDTO);
-    survey = surveyService.updateSurvey(id, survey);
+    survey = surveyUseCase.updateSurvey(id, survey);
     return surveyMapper.toSurveyResponseDTO(survey);
   }
 
@@ -125,7 +125,7 @@ public class SurveyController {
   public void deleteSurvey(
       @Parameter(description = "ID of the survey to be deleted", required = true) @PathVariable
           UUID id) {
-    surveyService.deleteSurvey(id);
+    surveyUseCase.deleteSurvey(id);
   }
 
   @GetMapping("/category/{category}")
@@ -152,7 +152,7 @@ public class SurveyController {
   public List<SurveyResponseDTO> getSurveysByCategory(
       @Parameter(description = "Category of surveys to retrieve", required = true) @PathVariable
           SurveyCategory category) {
-    List<Survey> surveys = surveyService.getSurveysByCategory(category);
+    List<Survey> surveys = surveyUseCase.getSurveysByCategory(category);
     return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
   }
 
@@ -160,7 +160,7 @@ public class SurveyController {
   public ResponseEntity<SurveyResponseDTO> getSurveyById(
       @Parameter(description = "ID of the survey to retrieve", required = true) @PathVariable
           UUID id) {
-    Survey survey = surveyService.getSurveyById(id);
+    Survey survey = surveyUseCase.getSurveyById(id);
     return ResponseEntity.ok(surveyMapper.toSurveyResponseDTO(survey));
   }
 
@@ -182,7 +182,7 @@ public class SurveyController {
             content = @Content(schema = @Schema(hidden = true)))
       })
   public List<SurveyResponseDTO> getAllSurveys() {
-    List<Survey> surveys = surveyService.getAllSurveys();
+    List<Survey> surveys = surveyUseCase.getAllSurveys();
     return surveys.stream().map(surveyMapper::toSurveyResponseDTO).collect(Collectors.toList());
   }
 
@@ -276,8 +276,8 @@ public class SurveyController {
   public ResponseEntity<PsychologicalStateResponseDTO> getUserPsychologicalState(
       @Parameter(description = "ID of the user", required = true) @PathVariable UUID userId,
       @Parameter(description = "ID of the survey", required = true) @PathVariable UUID surveyId) {
-    PsychologicalState state = surveyService.calculateState(userId, surveyId);
-    state = surveyService.saveState(state);
+    PsychologicalState state = surveyUseCase.calculateState(userId, surveyId);
+    state = surveyUseCase.saveState(state);
     List<UserAnswer> userAnswers = userAnswerUseCase.findAnswersByUserId(userId);
     List<UserResponseDto> userResponseDtos =
         userAnswers.stream().map(userAnswerMapper::toUserAnswerResponseDto).toList();
@@ -337,7 +337,7 @@ public class SurveyController {
       @Parameter(description = "ID of the survey", required = true) @PathVariable UUID surveyId,
       @Parameter(description = "ID of the question to be deleted", required = true) @PathVariable
           UUID questionId) {
-    surveyService.deleteQuestion(surveyId, questionId);
+    surveyUseCase.deleteQuestion(surveyId, questionId);
   }
 
   @DeleteMapping("/{surveyId}/questions/{questionId}/options/{optionId}")
@@ -360,7 +360,7 @@ public class SurveyController {
       @Parameter(description = "ID of the question", required = true) @PathVariable UUID questionId,
       @Parameter(description = "ID of the option to be deleted", required = true) @PathVariable
           UUID optionId) {
-    surveyService.deleteOption(surveyId, questionId, optionId);
+    surveyUseCase.deleteOption(surveyId, questionId, optionId);
   }
 
   @DeleteMapping("delete/all")
@@ -375,6 +375,6 @@ public class SurveyController {
             content = @Content(schema = @Schema(hidden = true)))
       })
   public void deleteAllSurveys() {
-    surveyService.deleteAllSurveys();
+    surveyUseCase.deleteAllSurveys();
   }
 }

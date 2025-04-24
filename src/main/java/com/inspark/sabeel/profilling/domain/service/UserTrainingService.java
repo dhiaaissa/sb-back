@@ -1,8 +1,10 @@
 package com.inspark.sabeel.profilling.domain.service;
 
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
+import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
-import com.inspark.sabeel.gamification.domain.service.PointsService;
+import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
 import com.inspark.sabeel.profilling.domain.model.UserTraining;
 import com.inspark.sabeel.profilling.domain.port.input.UserTrainingUseCases;
 import com.inspark.sabeel.profilling.domain.port.output.UserTrainingPort;
@@ -19,6 +21,7 @@ public class UserTrainingService implements UserTrainingUseCases {
   private final UserTrainingPort userTrainingPort;
   private final PointsUseCase pointsUseCase;
   private final Users users;
+  private final PointsRepositoryPort pointsRepositoryPort;
 
   @Override
   public UserTraining save(UserTraining userTraining) {
@@ -41,7 +44,15 @@ public class UserTrainingService implements UserTrainingUseCases {
         && savedUserTraining.getHasDesiredTraining() != null
         && savedUserTraining.getDesiredTrainingName() != null) {
 
-      // Award points for the user training step
+      Points points =
+          pointsRepositoryPort
+              .findPointsByUserId(user.getId())
+              .orElseThrow(
+                  () ->
+                      new NotFoundException(
+                          NotFoundException.NotFoundExceptionType.POINTS_NOT_FOUND));
+      points.setProfileCompletionPoints(
+          points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
       pointsUseCase.updateProfileCompletionPoints(user.getId(), 400);
     }
 

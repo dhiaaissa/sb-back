@@ -1,6 +1,5 @@
 package com.inspark.sabeel.gamification.infra.entities;
 
-import com.inspark.sabeel.gamification.infra.utils.UUIDListConverter;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
@@ -34,4 +33,14 @@ public class PointsEntity extends AbstractAuditingEntity {
 
   @Column(name = "daily_challenge_points", nullable = false)
   private int dailyChallengePoints;
+
+  @Column(name = "is_journey_checked_in", nullable = false)
+  private Boolean isJourneyCheckedIn;
+
+  @Column(name = "daily_checkout", nullable = false)
+  @Temporal(TemporalType.TIMESTAMP)
+  private Date dailyCheckout;
+
+  @Column(name = "streak_of_days", nullable = false)
+  private int streakOfDays;
 }
