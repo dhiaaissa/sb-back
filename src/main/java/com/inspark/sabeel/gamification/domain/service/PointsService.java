@@ -65,7 +65,7 @@ public class PointsService implements PointsUseCase {
                 });
 
     // Check if the profile completion points match the given score
-    if (points.getProfileCompletionPoints() != profileScore) {
+    if (points.getProfileCompletionPoints() < profileScore) {
       points.setProfileCompletionPoints(
           points.getProfileCompletionPoints() + EarnedPoints.POINTS_PER_STEP);
 
