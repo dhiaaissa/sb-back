@@ -102,6 +102,22 @@ services:
     command: [ "-config.file=/etc/loki/local-config.yaml" ]
     networks:
       - sabeel-network
+  rabbitmq:
+    container_name: rabbitmq-sabeel
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - sabeel-network
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: [ "CMD", "rabbitmqctl", "status" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 networks:
   sabeel-network:
