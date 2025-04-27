@@ -3,6 +3,8 @@ package com.inspark.sabeel.partners.domain.port.input;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
 import java.util.List;
 import java.util.UUID;
+
+import com.inspark.sabeel.partners.domain.model.Opportunity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -55,4 +57,7 @@ public interface JobOfferUseCases {
      * @param id the ID of the JobOffer to delete
      */
     void deleteById(UUID id);
+
+
+	List<JobOffer> findFavoriteJobOffers();
 }

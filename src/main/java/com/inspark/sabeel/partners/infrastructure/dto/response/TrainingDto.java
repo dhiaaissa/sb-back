@@ -23,6 +23,7 @@ public record TrainingDto(
         Location location,
         Integer score,
         String villageName,
+		Boolean isFavorite,
         TrainingRequirement requirement,
         Instant createdAt,
         Instant updatedAt) {}

@@ -186,6 +186,7 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
           DistanceCategory.UNKNOWN,
           Duration.between(jobOffer.getCreatedAt(), Instant.now()).toDays(),
           Instant.now());
+
     }
     double distanceInMeters = calculateDistanceInMeters(user, jobOffer);
     boolean isExactMatch = Math.abs(distanceInMeters) < 1;
@@ -230,4 +231,7 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
         jobOffer.getLocation().getLatitude(),
         jobOffer.getLocation().getLongitude());
   }
+
+
+
 }

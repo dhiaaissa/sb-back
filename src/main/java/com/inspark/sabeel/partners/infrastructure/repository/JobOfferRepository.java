@@ -4,6 +4,8 @@ import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.infrastructure.entity.JobOfferEntity;
 import java.util.List;
 import java.util.UUID;
+
+import com.inspark.sabeel.partners.infrastructure.entity.OpportunityEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -38,4 +40,8 @@ public interface JobOfferRepository
     List<Object[]> countByCityAndType(@Param("type") OpportunityType type);
 
     Long countByPartnerId(UUID id);
+
+	@Query("SELECT o FROM JobOfferEntity o WHERE o.isFavorite = :isFavorite")
+	List<JobOfferEntity> findFavoriteJobOffers( @Param("isFavorite") boolean isFavorite);
+
 }

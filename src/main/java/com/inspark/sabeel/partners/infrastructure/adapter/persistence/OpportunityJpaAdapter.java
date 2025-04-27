@@ -1,5 +1,7 @@
 package com.inspark.sabeel.partners.infrastructure.adapter.persistence;
 
+import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.domain.model.Opportunity;
 import com.inspark.sabeel.partners.domain.port.output.Opportunities;
 import com.inspark.sabeel.partners.infrastructure.adapter.specification.OpportunitySpecification;
@@ -7,6 +9,8 @@ import com.inspark.sabeel.partners.infrastructure.entity.OpportunityEntity;
 import com.inspark.sabeel.partners.infrastructure.mapper.OpportunityMapper;
 import com.inspark.sabeel.partners.infrastructure.repository.OpportunityRepository;
 import java.util.List;
+import java.util.UUID;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,4 +35,8 @@ public class OpportunityJpaAdapter implements Opportunities {
         Specification<OpportunityEntity> spec = OpportunitySpecification.search(search);
         return opportunityRepository.findAll(spec, pageable).map(opportunityMapper::toModel);
     }
+
+
+
+
 }

@@ -71,4 +71,12 @@ public class JobOfferJpaAdapter implements JobOffers {
     public void deleteById(UUID id) {
         jobOfferRepository.deleteById(id);
     }
+
+	@Override
+	public List<JobOffer> findFavoriteJobOffers() {
+		return jobOfferRepository.findFavoriteJobOffers(true)
+				.stream()
+				.map(jobOfferMapper::toModel)
+				.toList();
+	}
 }

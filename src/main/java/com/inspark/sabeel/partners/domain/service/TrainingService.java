@@ -57,4 +57,9 @@ public class TrainingService implements TrainingUseCases {
     public void deleteById(UUID id) {
         this.trainings.deleteById(id);
     }
+
+	@Override
+	public List<Training> findFavoriteTrainings() {
+		return this.trainings.findFavoriteTrainings();
+	}
 }

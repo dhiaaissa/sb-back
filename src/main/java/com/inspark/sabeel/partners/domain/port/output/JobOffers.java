@@ -21,4 +21,6 @@ public interface JobOffers {
     Page<JobOffer> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
     void deleteById(UUID id);
+
+	List<JobOffer> findFavoriteJobOffers();
 }

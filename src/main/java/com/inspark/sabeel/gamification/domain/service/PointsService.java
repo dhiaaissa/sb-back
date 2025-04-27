@@ -12,6 +12,7 @@ import com.inspark.sabeel.survey.domain.port.output.UserAnswerRepositoryPort;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.output.Users;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -35,10 +36,10 @@ public class PointsService implements PointsUseCase {
             .orElseThrow(
                 () ->
                     new NotFoundException(NotFoundException.NotFoundExceptionType.USER_NOT_FOUND));
-
-    return pointsRepositoryPort
-        .findPointsByUserId(user.getId())
-        .orElseGet(() -> initializeNewPoints(user));
+	Points points = pointsRepositoryPort.findPointsByUserId(user.getId())
+		.orElseGet(() -> initializeNewPoints(user));
+	updateJourneyCheckInStatus(points);
+    return points;
   }
 
   @Override
@@ -88,7 +89,7 @@ public class PointsService implements PointsUseCase {
     newPoints.setProfileCompletionPoints(0);
     newPoints.setSurveyPoints(0);
     newPoints.setIsJourneyCheckedIn(Boolean.FALSE);
-    newPoints.setDailyCheckout(Date.from(Instant.now()));
+	newPoints.setDailyCheckout(Date.from(Instant.now().minus(1, ChronoUnit.DAYS)));
     return pointsRepositoryPort.save(newPoints);
   }
 
@@ -161,5 +162,17 @@ public class PointsService implements PointsUseCase {
     int newStreak = currentStreak >= 7 ? 1 : currentStreak + 1;
 
     return newStreak;
+  }
+
+  private void updateJourneyCheckInStatus(Points points) {
+	  if (Boolean.TRUE.equals(points.getIsJourneyCheckedIn())) {
+		  Date now =new Date();
+		  long timeDifference = now.getTime() - points.getDailyCheckout().getTime();
+		  long hoursDifference = timeDifference / (1000 * 60 * 60);
+		  if (hoursDifference >= 24) {
+			  points.setIsJourneyCheckedIn(Boolean.FALSE);
+			  pointsRepositoryPort.save(points);
+		  }
+	  }
   }
 }

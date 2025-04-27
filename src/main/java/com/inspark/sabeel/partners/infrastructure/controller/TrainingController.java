@@ -1,7 +1,10 @@
 package com.inspark.sabeel.partners.infrastructure.controller;
 
+import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.domain.port.input.TrainingUseCases;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddTrainingDto;
+import com.inspark.sabeel.partners.infrastructure.dto.request.ModifyTrainingDto;
+import com.inspark.sabeel.partners.infrastructure.dto.response.JobOfferDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.TrainingDto;
 import com.inspark.sabeel.partners.infrastructure.mapper.TrainingMapper;
 import com.inspark.sabeel.shared.pagination.CustomPage;
@@ -144,10 +147,10 @@ public class TrainingController {
                 @ApiResponse(responseCode = "404", description = "Training not found", content = @Content),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<TrainingDto> update(@RequestBody AddTrainingDto addTrainingDto) {
-        return new ResponseEntity<>(
-                trainingMapper.toDto(trainingUseCases.update(trainingMapper.toModelFromTrainingDto(addTrainingDto))),
-                HttpStatus.OK);
+    public ResponseEntity<TrainingDto> update(@RequestBody ModifyTrainingDto modifyTrainingDto) {
+		Training training = trainingMapper.toModelFromTrainingDto(modifyTrainingDto);
+		Training savedTraining = trainingUseCases.update(training);
+        return new ResponseEntity<>(trainingMapper.toDto(savedTraining), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
@@ -163,4 +166,12 @@ public class TrainingController {
         trainingUseCases.deleteById(id);
         return ResponseEntity.noContent().build();
     }
+
+	@GetMapping("/favorites")
+	public ResponseEntity<List<TrainingDto>> getFavoriteTrainings() {
+		List<TrainingDto> favoriteTainings = trainingUseCases.findFavoriteTrainings().stream()
+			.map(trainingMapper::toDto)
+			.toList();
+		return ResponseEntity.ok(favoriteTainings);
+	}
 }

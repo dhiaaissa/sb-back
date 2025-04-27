@@ -17,6 +17,7 @@ public record JobOfferDto(
         JobOfferType jobOfferType,
         Location location,
         Integer score,
+		Boolean isFavorite,
         DiplomaType requiredDiploma,
         Instant createdAt,
         Instant updatedAt) {}

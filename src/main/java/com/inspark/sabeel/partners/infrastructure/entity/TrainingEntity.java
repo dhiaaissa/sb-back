@@ -40,4 +40,5 @@ public class TrainingEntity extends OpportunityEntity {
 
     @Column(nullable = false, name = "duration_in_days")
     private Integer durationInDays;
+
 }

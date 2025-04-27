@@ -71,4 +71,11 @@ public class TrainingJpaAdapter implements Trainings {
     public void deleteById(UUID id) {
         trainingRepository.deleteById(id);
     }
+
+	@Override
+	public List<Training> findFavoriteTrainings() {
+		return this.trainingRepository.findFavoriteTrainings(true).stream()
+				.map(trainingMapper::toModel)
+				.toList();
+	}
 }

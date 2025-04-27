@@ -21,4 +21,6 @@ public interface Trainings {
     Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
     void deleteById(UUID id);
+
+	List<Training> findFavoriteTrainings();
 }

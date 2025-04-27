@@ -38,4 +38,8 @@ public interface TrainingRepository
     List<Object[]> countByCityAndType(@Param("type") OpportunityType type);
 
     Long countByPartnerId(UUID id);
+
+	@Query("SELECT t FROM TrainingEntity t WHERE t.isFavorite = :isFavorite")
+	List<TrainingEntity> findFavoriteTrainings( @Param("isFavorite") boolean isFavorite);
+
 }

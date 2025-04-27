@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.domain.port.input;
 
+import com.inspark.sabeel.partners.domain.model.Opportunity;
 import com.inspark.sabeel.partners.domain.model.Training;
 import java.util.List;
 import java.util.UUID;
@@ -55,4 +56,6 @@ public interface TrainingUseCases {
      * @param id the ID of the Training to delete
      */
     void deleteById(UUID id);
+
+	List<Training> findFavoriteTrainings();
 }

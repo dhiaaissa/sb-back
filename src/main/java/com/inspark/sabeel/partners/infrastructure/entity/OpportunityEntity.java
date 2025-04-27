@@ -55,4 +55,9 @@ public class OpportunityEntity extends AbstractAuditingEntity {
     @Enumerated(STRING)
     @Column(nullable = false)
     private AudienceType targetAudience;
+
+	@Column(nullable = false)
+	private Boolean isFavorite;
+
+
 }
