@@ -29,4 +29,7 @@ public interface SocialSupportRepository
             Pageable pageable);
 
     Long countByPartnerId(UUID id);
+
+	@Query("SELECT o FROM SocialSupportEntity o WHERE o.isFavorite = :isFavorite")
+	List<SocialSupportEntity> findFavoriteSocialSupport(@Param("isFavorite") boolean isFavorite);
 }

@@ -28,4 +28,7 @@ public class ResourceEntity extends AbstractAuditingEntity {
 
     @ManyToOne
     private PartnerEntity partner;
+
+	@Column(nullable = false)
+	private Boolean isFavorite;
 }

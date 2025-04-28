@@ -156,4 +156,32 @@ public class ResourceService implements ResourceUseCases {
         // Fetch resources based on the user's state
         return resources.findPsychologicalSupportByTags(tags, pageable);
     }
+
+	@Override
+	public List<FinancialSupport> findFavoriteFinancialSupport(){
+		return resources.findFavoriteFinancialSupport();
+	}
+
+	@Override
+	public List<SocialSupport> findFavoriteSocialSupport() {
+		return resources.findFavoriteSocialSupport();
+	}
+
+	@Override
+	public List<PsychologicalSupport> findFavoritePsychologicalSupport() {
+		return resources.findFavoritePsychologicalSupport();
+	}
+
+	@Override
+	public FinancialSupport updateIsFavoriteFinancialSupport(UUID id, Boolean isFavorite) {
+		return resources.updateIsFavoriteFinancialSupport(id, isFavorite);
+	}
+	@Override
+	public SocialSupport updateIsFavoriteSocialSupport(UUID id, Boolean isFavorite) {
+		return resources.updateIsFavoriteSocialSupport(id, isFavorite);
+	}
+	@Override
+	public PsychologicalSupport updateIsFavoritePsychologicalSupport(UUID id, Boolean isFavorite) {
+		return resources.updateIsFavoritePsychologicalSupport(id, isFavorite);
+	}
 }

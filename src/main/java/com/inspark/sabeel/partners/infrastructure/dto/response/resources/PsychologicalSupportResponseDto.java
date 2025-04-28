@@ -17,5 +17,6 @@ public record PsychologicalSupportResponseDto(
         int duration,
         String responsible,
         PartnerForOpportunityDto partner,
+		Boolean isFavorite,
         Instant createdAt,
         Instant updatedAt) {}

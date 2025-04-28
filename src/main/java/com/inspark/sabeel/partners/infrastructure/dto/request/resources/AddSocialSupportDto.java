@@ -30,4 +30,5 @@ public record AddSocialSupportDto(
         @NotNull(message = "Organizer should not be null") String organizer,
         @NotNull(message = "Link should not be null") @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL")
                 String link,
-        @NotNull(message = "Date should not be null") LocalDate date) {}
+        @NotNull(message = "Date should not be null") LocalDate date,
+		Boolean isFavorite) {}

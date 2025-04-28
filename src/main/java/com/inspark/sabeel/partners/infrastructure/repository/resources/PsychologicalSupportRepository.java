@@ -39,4 +39,7 @@ public interface PsychologicalSupportRepository
             Pageable pageable);
 
     Long countByPartnerId(UUID id);
+
+	@Query("SELECT o FROM PsychologicalSupportEntity o WHERE o.isFavorite = :isFavorite")
+	List<PsychologicalSupportEntity> findFavoritePsychologicalSupport(@Param("isFavorite") boolean isFavorite);
 }

@@ -122,4 +122,19 @@ public interface ResourceUseCases {
             SocialSupportType type);
 
     Page<PsychologicalSupport> getRecommendedPsychologicalSupport(UUID userId, Pageable pageable);
+
+	List<FinancialSupport> findFavoriteFinancialSupport();
+
+	List<SocialSupport> findFavoriteSocialSupport();
+
+	List<PsychologicalSupport> findFavoritePsychologicalSupport();
+
+	FinancialSupport updateIsFavoriteFinancialSupport(UUID id, Boolean isFavorite);
+
+	SocialSupport updateIsFavoriteSocialSupport(UUID id, Boolean isFavorite);
+
+	PsychologicalSupport updateIsFavoritePsychologicalSupport(UUID id, Boolean isFavorite);
+
 }
+
+

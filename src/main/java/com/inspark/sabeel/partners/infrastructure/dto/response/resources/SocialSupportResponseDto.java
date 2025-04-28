@@ -19,5 +19,6 @@ public record SocialSupportResponseDto(
         Location location,
         LocalDate date,
         PartnerForOpportunityDto partner,
+		Boolean isFavorite,
         Instant createdAt,
         Instant updatedAt) {}

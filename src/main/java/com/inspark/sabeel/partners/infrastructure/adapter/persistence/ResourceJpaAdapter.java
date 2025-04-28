@@ -245,4 +245,59 @@ public class ResourceJpaAdapter implements Resources {
     //
     //    return new PageImpl<>(resources, pageable, socialSupportPage.getTotalElements());
     //  }
+
+	@Override
+	public List<FinancialSupport> findFavoriteFinancialSupport() {
+		return financialSupportRepository.findFavoriteFinancialSupport(true)
+				.stream()
+				.map(resourceMapper::toFinancialSupport)
+				.toList();
+	}
+
+	@Override
+	public List<SocialSupport> findFavoriteSocialSupport() {
+		return socialSupportRepository.findFavoriteSocialSupport(true)
+				.stream()
+				.map(resourceMapper::toSocialSupport)
+				.toList();
+	}
+	@Override
+	public List<PsychologicalSupport> findFavoritePsychologicalSupport() {
+		return psychologicalSupportRepository.findFavoritePsychologicalSupport(true)
+				.stream()
+				.map(resourceMapper::toPsychologicalSupport)
+				.toList();
+	}
+
+	public FinancialSupport updateIsFavoriteFinancialSupport(UUID id, Boolean isFavorite) {
+		FinancialSupportEntity financialSupportEntity = financialSupportRepository
+			.findById(id)
+			.orElseThrow(() ->
+				new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+		financialSupportEntity.setIsFavorite(isFavorite);
+		FinancialSupportEntity updatedFinancialSupportEntity =
+			financialSupportRepository.save(financialSupportEntity);
+		return resourceMapper.toFinancialSupport(updatedFinancialSupportEntity);
+	}
+	public SocialSupport updateIsFavoriteSocialSupport(UUID id, Boolean isFavorite) {
+		SocialSupportEntity socialSupportEntity = socialSupportRepository
+			.findById(id)
+			.orElseThrow(() ->
+				new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+		socialSupportEntity.setIsFavorite(isFavorite);
+		SocialSupportEntity updatedSocialSupportEntity =
+			socialSupportRepository.save(socialSupportEntity);
+		return resourceMapper.toSocialSupport(updatedSocialSupportEntity);
+	}
+	public PsychologicalSupport updateIsFavoritePsychologicalSupport(UUID id, Boolean isFavorite) {
+		PsychologicalSupportEntity psychologicalSupportEntity = psychologicalSupportRepository
+			.findById(id)
+			.orElseThrow(() ->
+				new NotFoundException(NotFoundException.NotFoundExceptionType.RESOURCE_NOT_FOUND));
+		psychologicalSupportEntity.setIsFavorite(isFavorite);
+		PsychologicalSupportEntity updatedPsychologicalSupportEntity =
+			psychologicalSupportRepository.save(psychologicalSupportEntity);
+		return resourceMapper.toPsychologicalSupport(updatedPsychologicalSupportEntity);
+	}
+
 }

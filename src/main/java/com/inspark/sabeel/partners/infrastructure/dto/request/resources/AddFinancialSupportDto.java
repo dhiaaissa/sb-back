@@ -23,4 +23,5 @@ public record AddFinancialSupportDto(
         @NotNull(message = "Type should not be null") FinancialSupportType type,
         @NotNull(message = "Start date should not be null") LocalDate startDate,
         @Nullable LocalDate endDate,
-        @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link) {}
+        @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link,
+		Boolean isFavorite) {}

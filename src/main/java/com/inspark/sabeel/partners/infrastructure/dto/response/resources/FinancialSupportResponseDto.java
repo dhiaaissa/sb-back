@@ -15,5 +15,6 @@ public record FinancialSupportResponseDto(
         LocalDate endDate,
         String link,
         PartnerForOpportunityDto partner,
+		Boolean isFavorite,
         Instant createdAt,
         Instant updatedAt) {}

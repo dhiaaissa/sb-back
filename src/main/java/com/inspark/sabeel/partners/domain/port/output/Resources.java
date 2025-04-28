@@ -41,4 +41,18 @@ public interface Resources {
             Double latitude, Double longitude, Pageable pageable, Double radius, SocialSupportType type);
 
     Page<PsychologicalSupport> findPsychologicalSupportByTags(Set<PsychologicalSupportTag> tags, Pageable pageable);
+
+	List<FinancialSupport> findFavoriteFinancialSupport();
+
+	List<SocialSupport> findFavoriteSocialSupport();
+
+	List<PsychologicalSupport> findFavoritePsychologicalSupport();
+
+	FinancialSupport updateIsFavoriteFinancialSupport(UUID id, Boolean isFavorite);
+
+	SocialSupport updateIsFavoriteSocialSupport(UUID id, Boolean isFavorite);
+
+	PsychologicalSupport updateIsFavoritePsychologicalSupport(UUID id, Boolean isFavorite);
+
+
 }
