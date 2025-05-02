@@ -164,15 +164,13 @@ public class PointsService implements PointsUseCase {
     return newStreak;
   }
 
-  private void updateJourneyCheckInStatus(Points points) {
-	  if (Boolean.TRUE.equals(points.getIsJourneyCheckedIn())) {
-		  Date now =new Date();
-		  long timeDifference = now.getTime() - points.getDailyCheckout().getTime();
-		  long hoursDifference = timeDifference / (1000 * 60 * 60);
-		  if (hoursDifference >= 24) {
-			  points.setIsJourneyCheckedIn(Boolean.FALSE);
-			  pointsRepositoryPort.save(points);
-		  }
-	  }
-  }
+	private void updateJourneyCheckInStatus(Points points) {
+		if (Boolean.TRUE.equals(points.getIsJourneyCheckedIn())) {
+			Date todayStart = getStartOfDay();
+			if (points.getDailyCheckout().before(todayStart)) {
+				points.setIsJourneyCheckedIn(Boolean.FALSE);
+				pointsRepositoryPort.save(points);
+			}
+		}
+	}
 }
