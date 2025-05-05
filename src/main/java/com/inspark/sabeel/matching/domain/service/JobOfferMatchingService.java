@@ -8,6 +8,9 @@ import com.inspark.sabeel.matching.domain.model.MatchedJobOffer;
 import com.inspark.sabeel.matching.domain.port.input.JobOfferMatchingUseCases;
 import com.inspark.sabeel.matching.domain.port.output.MatchedJobOffers;
 import com.inspark.sabeel.matching.domain.utils.GeoUtils;
+import com.inspark.sabeel.notification.domain.enums.NotificationType;
+import com.inspark.sabeel.notification.domain.model.Notification;
+import com.inspark.sabeel.notification.domain.service.NotificationnService;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
 import com.inspark.sabeel.profilling.domain.model.Education;
@@ -37,6 +40,7 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
   private final WorkExperiencePort workExperiencePort;
   private final EducationPort educationPort;
   private final MatchedJobOffers matchedJobOffers;
+	private final NotificationnService notificationService;
 
   /**
    * Generic recommendation method
@@ -115,6 +119,21 @@ public class JobOfferMatchingService implements JobOfferMatchingUseCases {
     if (!newMatches.isEmpty()) {
       matchedJobOffers.createBatch(newMatches);
     }
+	  for (MatchedJobOffer match : newMatches) {
+		  Notification notification = Notification.builder()
+			  .id(UUID.randomUUID())
+			  .type(NotificationType.OPPORTUNITY_ADDED)
+			  .userId(match.getUser().getId())
+			  .isRead(false)
+			  .data(Map.of(
+				  "jobTitle", match.getJobOffer().getTitle(),
+				  "domain", match.getJobOffer().getDomain(),
+				  "jobOfferId", match.getJobOffer().getId().toString()
+			  ))
+			  .build();
+
+		  notificationService.sendNotification(notification);
+	  }
 
     return new PageImpl<>(newMatches, page.getPageable(), page.getTotalElements());
   }

@@ -92,6 +92,15 @@ services:
       - ../monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
     networks:
       - sabeel-network
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"         # Port pour les messages (AMQP)
+      - "15672:15672"       # Port pour l'interface web
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
   loki:
     image: grafana/loki:latest
     container_name: loki-sabeel
@@ -114,3 +123,6 @@ volumes:
     driver: local
   loki-data:
     driver: local
+
+
+

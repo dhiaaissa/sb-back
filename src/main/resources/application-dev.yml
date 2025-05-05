@@ -23,8 +23,8 @@ spring:
   mail:
     host: localhost
     port: 1025
-    username: saha@contact.com
-    password: changeme
+    username: sabeel@contact.com
+    password: sabeel
     properties:
       mail:
         smtp:
@@ -38,4 +38,9 @@ spring:
   threads:
     virtual:
       enabled: false
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin
 

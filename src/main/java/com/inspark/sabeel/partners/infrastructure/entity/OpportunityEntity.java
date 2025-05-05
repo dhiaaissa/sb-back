@@ -5,6 +5,7 @@ import static jakarta.persistence.EnumType.STRING;
 import com.inspark.sabeel.partners.domain.enums.*;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.shared.entity.Location;
+import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
@@ -58,6 +59,7 @@ public class OpportunityEntity extends AbstractAuditingEntity {
 
 	@Column(nullable = false)
 	private Boolean isFavorite;
+
 
 
 }

@@ -29,7 +29,5 @@ public class Opportunity extends AbstractAuditingModel {
     private AudienceType targetAudience;
 	private Boolean isFavorite ;
 
-	public void selectFavorite() {
-		this.isFavorite = !this.isFavorite;
-	}
+
 }
