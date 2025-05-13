@@ -29,4 +29,5 @@ public record AddPsychologicalSupportDto(
         @NotNull(message = "Responsible should not be null") String responsible,
         @NotNull(message = "Location should not be null") Location location,
         @NotEmptyCollection Set<PsychologicalSupportTag> tags,
-		Boolean isFavorite) {}
+		Boolean isFavorite,
+		Integer score) {}

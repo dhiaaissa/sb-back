@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.inspark.sabeel.partners.domain.enums.PartnerCategory;
 import com.inspark.sabeel.partners.domain.enums.PartnerType;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
@@ -26,6 +27,7 @@ public class PartnerEntity extends AbstractAuditingEntity {
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
   private List<JobOfferEntity> jobOffers;
 
+  @JsonManagedReference
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
   private List<TrainingEntity> trainings;
 

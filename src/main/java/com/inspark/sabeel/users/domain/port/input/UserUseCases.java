@@ -1,10 +1,14 @@
 package com.inspark.sabeel.users.domain.port.input;
 
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
+import com.inspark.sabeel.partners.domain.enums.ResourceType;
+import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.request.UploadProfileRequest;
+
+import java.util.List;
 import java.util.UUID;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -44,4 +48,6 @@ public interface UserUseCases {
     User uploadPersonalInformation(UUID id, UploadProfileRequest uploadProfileRequest);
 
     User findCurrentUser(UUID id);
+
+
 }

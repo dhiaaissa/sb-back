@@ -4,6 +4,7 @@ import static com.inspark.sabeel.utils.AuthUtils.getCurrentAuthenticatedUserId;
 import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 
 import com.inspark.sabeel.cloudstorage.domain.model.Blob;
+import com.inspark.sabeel.partners.infrastructure.mapper.ResourceMapper;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.port.input.UserUseCases;
@@ -19,6 +20,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+
+import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -37,6 +40,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class UserController {
     private final UserUseCases usersUseCases;
     private final UserMapper userMapper;
+	private final ResourceMapper resourceMapper;
 
     @GetMapping("{id}")
     @Operation(summary = "Find user by ID", description = "Retrieve user information by their unique ID.")
@@ -73,12 +77,14 @@ public class UserController {
                 @ApiResponse(responseCode = "401", description = "Unauthorized", content = @Content),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content)
             })
-    public ResponseEntity<User> findMe() {
+    public ResponseEntity<UserDto> findMe() {
         //    UUID id = getCurrentAuthenticatedUserId();
         //    return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findCurrentUser(id)));
         UUID id = getCurrentAuthenticatedUserId();
-        return ResponseEntity.ok(usersUseCases.findCurrentUser(id));
-    }
+		User user = usersUseCases.findCurrentUser(id);
+		return new ResponseEntity<>(userMapper.toUserDto(user), HttpStatus.OK);
+
+	}
 
     @PatchMapping("/update-profile")
     @Operation(
@@ -196,4 +202,8 @@ public class UserController {
         User user = usersUseCases.uploadPersonalInformation(request.id(), request);
         return new ResponseEntity<>(userMapper.toUserDto(user), HttpStatus.OK);
     }
+
+
+	//kkkkkkkkkkki yenzel yzid fel base financial w na9es el score
+
 }

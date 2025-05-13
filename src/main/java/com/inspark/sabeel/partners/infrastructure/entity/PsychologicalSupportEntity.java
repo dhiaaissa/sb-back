@@ -2,9 +2,11 @@ package com.inspark.sabeel.partners.infrastructure.entity;
 
 import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.shared.entity.Location;
+import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -44,4 +46,10 @@ public class PsychologicalSupportEntity extends ResourceEntity {
     @Column(name = "tag")
     @Enumerated(EnumType.STRING)
     private Set<PsychologicalSupportTag> tags = new HashSet<>();
+
+
+	@ManyToMany(mappedBy = "psychologicalSupports")
+	private List<UserEntity> user;
+
+
 }

@@ -127,7 +127,21 @@ public class NotFoundException extends ApplicationException {
     POINTS_NOT_FOUND(
         "error.server.not-found.points.title",
         "error.server.not-found.points.msg",
-        "Points not found : {0}");
+        "Points not found : {0}"),
+	  FINANCIAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.financial-support.title",
+		"error.server.not-found.financial-support.msg",
+		"Financial Support not found : {0}"),
+	  SOCIAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.social-support.title",
+		"error.server.not-found.social-support.msg",
+		"Social Support not found : {0}"),
+	  PSYCHOLOGICAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.psychological-support.title",
+		"error.server.not-found.psychological-support.msg",
+		"Psychological Support not found : {0}"
+	  );
+
 
     private final String messageKey;
     private final String titleKey;

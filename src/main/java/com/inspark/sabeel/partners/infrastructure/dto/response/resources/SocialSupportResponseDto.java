@@ -23,5 +23,6 @@ public record SocialSupportResponseDto(
 		ResourceType resourceType,
         PartnerForOpportunityDto partner,
 		Boolean isFavorite,
+		Integer score,
         Instant createdAt,
         Instant updatedAt) {}

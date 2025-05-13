@@ -2,9 +2,14 @@ package com.inspark.sabeel.users.domain.port.output;
 
 import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
+import com.inspark.sabeel.partners.domain.model.FinancialSupport;
+import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
+import com.inspark.sabeel.partners.domain.model.SocialSupport;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -29,4 +34,7 @@ public interface Users {
     void updateLocale(String id, Locale locale);
 
     void updateAdminLocale(String id, Locale locale);
+
+
+
 }

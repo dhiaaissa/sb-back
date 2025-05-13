@@ -2,8 +2,11 @@ package com.inspark.sabeel.partners.infrastructure.entity;
 
 import com.inspark.sabeel.partners.domain.enums.resources.SocialSupportType;
 import com.inspark.sabeel.shared.entity.Location;
+import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -39,4 +42,8 @@ public class SocialSupportEntity extends ResourceEntity {
 
     @Column(name = "date")
     private LocalDate date;
+
+
+	@ManyToMany(mappedBy = "socialSupports")
+	private List<UserEntity> user;
 }

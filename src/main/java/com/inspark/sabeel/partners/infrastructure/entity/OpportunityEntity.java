@@ -2,6 +2,8 @@ package com.inspark.sabeel.partners.infrastructure.entity;
 
 import static jakarta.persistence.EnumType.STRING;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.inspark.sabeel.partners.domain.enums.*;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.shared.entity.Location;
@@ -26,7 +28,7 @@ public class OpportunityEntity extends AbstractAuditingEntity {
     @Id
     @GeneratedValue
     private UUID id;
-
+	@JsonBackReference
     @ManyToOne
     @JoinColumn(name = "partner_id")
     private PartnerEntity partner;

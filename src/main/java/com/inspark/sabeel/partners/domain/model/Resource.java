@@ -19,4 +19,5 @@ public class Resource extends AbstractAuditingModel {
     private String link;
     private Partner partner;
 	private Boolean isFavorite ;
+	private Integer score;
 }

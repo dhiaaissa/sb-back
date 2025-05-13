@@ -31,4 +31,5 @@ public class ResourceEntity extends AbstractAuditingEntity {
 
 	@Column(nullable = false)
 	private Boolean isFavorite;
+
 }

@@ -93,7 +93,19 @@ public class PointsService implements PointsUseCase {
     return pointsRepositoryPort.save(newPoints);
   }
 
-  @Override
+	@Override
+	public Points calculateResourcesScore(Points points, int resourcesScore) {
+		points = pointsRepositoryPort.findPointsByUserId(points.getUser().getId()).orElse(points);
+
+		if (points.getTotalPoints() < resourcesScore) {
+			throw new IllegalArgumentException("Insufficient points to deduct.");
+		}
+		points.setTotalPoints(points.getTotalPoints() - resourcesScore);
+		pointsRepositoryPort.save(points);
+		return points;
+	}
+
+	@Override
   public Points checkCubeForToday(UUID userId) {
     User user =
         users
@@ -173,4 +185,6 @@ public class PointsService implements PointsUseCase {
 			}
 		}
 	}
+
+
 }

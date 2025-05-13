@@ -1,8 +1,11 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
 import com.inspark.sabeel.partners.domain.enums.resources.FinancialSupportType;
+import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,4 +32,8 @@ public class FinancialSupportEntity extends ResourceEntity {
 
     @Column(name = "end_date")
     private LocalDate endDate;
+
+	@ManyToMany(mappedBy = "financialSupports")
+	private List<UserEntity> user;
+
 }

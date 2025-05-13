@@ -1,12 +1,15 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.inspark.sabeel.gamification.infra.entities.PointsEntity;
-import com.inspark.sabeel.partners.infrastructure.entity.SkillEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.*;
 import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -52,4 +55,27 @@ public class UserEntity extends BaseUserEntity {
   @OneToOne(cascade = CascadeType.ALL)
   @JoinColumn(name = "gamification_points_id", referencedColumnName = "id")
   private PointsEntity gamificationPoints;
+
+	@ManyToMany
+	@JoinTable(
+		name = "user_financial_support",
+		joinColumns = @JoinColumn(name = "user_id"),
+		inverseJoinColumns = @JoinColumn(name = "financial_support_id"))
+	@JsonIgnore
+	private List<FinancialSupportEntity> financialSupports;
+
+	@ManyToMany
+	@JoinTable(
+		name = "user_social_support",
+		joinColumns = @JoinColumn(name = "user_id"),
+		inverseJoinColumns = @JoinColumn(name = "social_support_id"))
+	private List<SocialSupportEntity> socialSupports;
+
+	@ManyToMany
+	@JoinTable(
+		name = "user_psychological_support",
+		joinColumns = @JoinColumn(name = "user_id"),
+		inverseJoinColumns = @JoinColumn(name = "psychological_support_id"))
+	private List<PsychologicalSupportEntity> psychologicalSupports;
+
 }

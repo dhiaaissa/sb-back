@@ -10,6 +10,11 @@ import com.inspark.sabeel.gamification.domain.constant.EarnedPoints;
 import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.domain.port.output.PointsRepositoryPort;
+import com.inspark.sabeel.partners.domain.enums.ResourceType;
+import com.inspark.sabeel.partners.domain.model.FinancialSupport;
+import com.inspark.sabeel.partners.domain.model.SocialSupport;
+import com.inspark.sabeel.partners.infrastructure.mapper.ResourceMapper;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.FinancialSupportRepository;
 import com.inspark.sabeel.profilling.domain.model.Education;
 import com.inspark.sabeel.profilling.domain.model.WorkExperience;
 import com.inspark.sabeel.profilling.domain.port.output.EducationPort;
@@ -42,6 +47,8 @@ public class UserService implements UserUseCases {
   private final UserMapper userMapper;
   private final PointsUseCase pointsUseCase;
   private final PointsRepositoryPort pointsRepositoryPort;
+  private final FinancialSupportRepository financialSupportRepository;
+  private final ResourceMapper resourceMapper;
 
   @Override
   public User findById(UUID id) {
@@ -243,4 +250,7 @@ public class UserService implements UserUseCases {
     userMetaData.setMissingFields(missingFields);
     return userMetaData;
   }
+
+
+
 }
