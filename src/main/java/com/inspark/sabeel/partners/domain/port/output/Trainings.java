@@ -8,19 +8,18 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Trainings {
-    Training create(Training training);
+  Training create(Training training);
 
-    Training update(Training training);
+  Training update(Training training);
 
-    Optional<Training> findById(UUID id);
+  Optional<Training> findById(UUID id);
 
-    List<Training> findAll();
+  List<Training> findAll();
 
-    Page<Training> findNearbyTrainings(double latitude, double longitude, double distance, Pageable pageable);
+  Page<Training> findNearbyTrainings(
+      double latitude, double longitude, double distance, Pageable pageable);
 
-    Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId);
+  Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId);
 
-    void deleteById(UUID id);
-
-	List<Training> findFavoriteTrainings();
+  void deleteById(UUID id);
 }

@@ -1,19 +1,20 @@
 package com.inspark.sabeel.favorite.domain.port.output;
 
+import com.inspark.sabeel.favorite.domain.enums.FavoriteType;
 import com.inspark.sabeel.favorite.domain.model.Favorite;
-
-
+import com.inspark.sabeel.users.domain.model.User;
 import java.util.List;
 import java.util.UUID;
 
 public interface FavoriteRepositoryPort {
 
-	Favorite saveFavorite();
+  Favorite saveFavorite(Favorite favorite, User user);
 
-	void deleteFavorite();
+  List<?> getAllFavoritesByType(FavoriteType favoriteType, UUID userId);
 
-	boolean isFavorited();
+  Boolean verifyIsPresent(UUID itemId, FavoriteType favoriteType);
 
-	List<Favorite> getFavorite();
+  void deleteFavorite(UUID itemId);
 
+  Boolean isExsisted(UUID itemId, UUID userId);
 }

@@ -1,4 +1,0 @@
-ALTER TABLE job_offers
-    ADD COLUMN is_favorite BOOLEAN DEFAULT FALSE;
-ALTER TABLE trainings
-    ADD COLUMN is_favorite BOOLEAN DEFAULT FALSE;

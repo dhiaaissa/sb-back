@@ -3,7 +3,6 @@ package com.inspark.sabeel.partners.domain.service;
 import com.inspark.sabeel.exception.NotFoundException;
 import com.inspark.sabeel.partners.domain.enums.OpportunityType;
 import com.inspark.sabeel.partners.domain.model.JobOffer;
-import com.inspark.sabeel.partners.domain.model.Opportunity;
 import com.inspark.sabeel.partners.domain.model.Partner;
 import com.inspark.sabeel.partners.domain.port.input.JobOfferUseCases;
 import com.inspark.sabeel.partners.domain.port.output.JobOffers;
@@ -58,8 +57,5 @@ public class JobOfferService implements JobOfferUseCases {
         this.joboffers.deleteById(id);
     }
 
-	@Override
-	public List<JobOffer> findFavoriteJobOffers() {
-		return joboffers.findFavoriteJobOffers();
-	}
+
 }

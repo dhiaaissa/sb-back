@@ -16,19 +16,13 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @MappedSuperclass
 public class ResourceEntity extends AbstractAuditingEntity {
-    @Id
-    @GeneratedValue
-    private UUID id;
+  @Id @GeneratedValue private UUID id;
 
-    @Column(name = "name", nullable = false)
-    private String name;
+  @Column(name = "name", nullable = false)
+  private String name;
 
-    @Column(name = "link")
-    private String link;
+  @Column(name = "link")
+  private String link;
 
-    @ManyToOne
-    private PartnerEntity partner;
-
-	@Column(nullable = false)
-	private Boolean isFavorite;
+  @ManyToOne private PartnerEntity partner;
 }
