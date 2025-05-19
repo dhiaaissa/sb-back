@@ -47,8 +47,6 @@ public class UserService implements UserUseCases {
   private final UserMapper userMapper;
   private final PointsUseCase pointsUseCase;
   private final PointsRepositoryPort pointsRepositoryPort;
-  private final FinancialSupportRepository financialSupportRepository;
-  private final ResourceMapper resourceMapper;
 
   @Override
   public User findById(UUID id) {
@@ -149,7 +147,7 @@ public class UserService implements UserUseCases {
   }
 
   @Override
-  public User findCurrentUser(UUID id) {
+  public UserMetaData findCurrentUser(UUID id) {
     Education education = educationPort.getByUserId(id);
     WorkExperience workExperience = workExperiencePort.getByUserId(id);
     //    UserTraining userTraining = userTrainings.getByUserId(id);

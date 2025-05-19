@@ -65,8 +65,7 @@ public class PurchaseRessourceController {
 	public ResponseEntity<Void> addSupport(
 	    @RequestParam ResourceType type, @RequestParam UUID supportId) {
 	    UUID userId = getCurrentAuthenticatedUserId();
-		User user = userUseCases.findById(userId);
-	    purchaseUseCases.addFinancialSupport(userId, supportId, type);
+	    purchaseUseCases.addSupport(userId, supportId, type);
 	    return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
 	@GetMapping
@@ -148,7 +147,7 @@ public ResponseEntity<UserSupportDto> getSupportsByUser() {
 		@RequestParam UUID supportId,
 		@RequestParam ResourceType type) {
 		UUID userId = getCurrentAuthenticatedUserId();
-		Boolean financialSupportPurchased = purchaseUseCases.isExistingFinancialSupportInUser(userId, supportId, type);
+		Boolean financialSupportPurchased = purchaseUseCases.isExistingSupportInUser(userId, supportId, type);
 		return ResponseEntity.ok(financialSupportPurchased);
 	}
 }

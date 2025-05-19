@@ -5,6 +5,7 @@ import com.inspark.sabeel.partners.domain.enums.ResourceType;
 import com.inspark.sabeel.partners.domain.model.FinancialSupport;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.model.UserMetaData;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.request.UploadProfileRequest;
 
@@ -47,7 +48,7 @@ public interface UserUseCases {
 
     User uploadPersonalInformation(UUID id, UploadProfileRequest uploadProfileRequest);
 
-    User findCurrentUser(UUID id);
+    UserMetaData findCurrentUser(UUID id);
 
 
 }

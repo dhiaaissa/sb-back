@@ -15,14 +15,11 @@ public record AddFinancialSupportDto(
                 @NotNull(message = "Name should not be null")
                 @Size(max = 100, message = "Name should not exceed 100 characters")
                 String name,
-        @NotBlank(message = "Description should not be blank")
-                @NotNull(message = "Description should not be null")
                 @Size(max = 255, message = "Description should not exceed 255 characters")
                 String description,
-        @NotNull(message = "Partner ID should not be null") UUID partnerId,
-        @NotNull(message = "Type should not be null") FinancialSupportType type,
-        @NotNull(message = "Start date should not be null") LocalDate startDate,
+         UUID partnerId,
+         FinancialSupportType type,
+         LocalDate startDate,
         @Nullable LocalDate endDate,
         @Pattern(regexp = "^(http|https)://.*$", message = "Invalid URL") String link,
-		Boolean isFavorite,
-		Integer score) {}
+		 Integer score) {}

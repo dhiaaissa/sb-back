@@ -41,10 +41,6 @@ public class UserJpaAdapter implements Users {
     private final UserRepository userRepository;
     private final AdminRepository adminRepository;
     private final UserMapper userMapper;
-	private final FinancialSupportRepository financialSupportRepository;
-	private final SocialSupportRepository socialSupportRepository;
-	private final PsychologicalSupportRepository psychologicalSupportRepository;
-	private final ResourceMapper resourceMapper;
 
     @Override
     @Transactional

@@ -45,6 +45,8 @@ public abstract class UserMapper {
 
     public abstract UserDto toUserDto(User user);
 
+	public abstract UserDto toUserMetaData(UserMetaData userMetaData);
+
 	public abstract UserPurchaseDto toUserRessourcesDto(User user);
 
     @Mapping(target = "id", ignore = true)

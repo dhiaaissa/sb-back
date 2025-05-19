@@ -7,6 +7,7 @@ import com.inspark.sabeel.cloudstorage.domain.model.Blob;
 import com.inspark.sabeel.partners.infrastructure.mapper.ResourceMapper;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
+import com.inspark.sabeel.users.domain.model.UserMetaData;
 import com.inspark.sabeel.users.domain.port.input.UserUseCases;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
 import com.inspark.sabeel.users.infrastructure.dto.request.UploadProfileRequest;
@@ -81,8 +82,8 @@ public class UserController {
         //    UUID id = getCurrentAuthenticatedUserId();
         //    return ResponseEntity.ok(userMapper.toUserDto(usersUseCases.findCurrentUser(id)));
         UUID id = getCurrentAuthenticatedUserId();
-		User user = usersUseCases.findCurrentUser(id);
-		return new ResponseEntity<>(userMapper.toUserDto(user), HttpStatus.OK);
+		UserMetaData user = usersUseCases.findCurrentUser(id);
+		return new ResponseEntity<>(userMapper.toUserMetaData(user), HttpStatus.OK);
 
 	}
 
@@ -203,7 +204,5 @@ public class UserController {
         return new ResponseEntity<>(userMapper.toUserDto(user), HttpStatus.OK);
     }
 
-
-	//kkkkkkkkkkki yenzel yzid fel base financial w na9es el score
 
 }

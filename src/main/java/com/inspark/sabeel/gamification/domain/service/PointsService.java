@@ -95,10 +95,12 @@ public class PointsService implements PointsUseCase {
 
 	@Override
 	public Points calculateResourcesScore(Points points, int resourcesScore) {
-		points = pointsRepositoryPort.findPointsByUserId(points.getUser().getId()).orElse(points);
+		points = pointsRepositoryPort.findPointsByUserId(points.getUser().getId())
+			.orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.POINTS_NOT_FOUND));
 
 		if (points.getTotalPoints() < resourcesScore) {
-			throw new IllegalArgumentException("Insufficient points to deduct.");
+			throw new NotFoundException(
+				NotFoundException.NotFoundExceptionType.INSUFFICIENT_POINTS);
 		}
 		points.setTotalPoints(points.getTotalPoints() - resourcesScore);
 		pointsRepositoryPort.save(points);

@@ -5,6 +5,7 @@ import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 public record UserDto(
@@ -19,6 +20,9 @@ public record UserDto(
         LocalDate dateOfBirth,
         Gender gender,
         NotificationPreference notificationPreference,
+		double profilingProgress,
+		List<String>missingFields,
+		List<String> filledFields,
         String maritalStatus,
         String villageName,
         Location location,

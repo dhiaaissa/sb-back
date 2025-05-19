@@ -32,4 +32,7 @@ public class ResourceEntity extends AbstractAuditingEntity {
 	@Column(nullable = false)
 	private Boolean isFavorite;
 
+	@Column(name="score")
+	private Integer score;
+
 }

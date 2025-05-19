@@ -140,7 +140,11 @@ public class NotFoundException extends ApplicationException {
 		"error.server.not-found.psychological-support.title",
 		"error.server.not-found.psychological-support.msg",
 		"Psychological Support not found : {0}"
-	  );
+	  ),
+	  INSUFFICIENT_POINTS(
+		"error.server.not-found.insufficient-points.title",
+		"error.server.not-found.insufficient-points.msg",
+		"Insufficient points : {0}");
 
 
     private final String messageKey;

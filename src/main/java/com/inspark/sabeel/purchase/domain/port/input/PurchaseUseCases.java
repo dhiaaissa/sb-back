@@ -9,12 +9,12 @@ import java.util.UUID;
 
 public interface PurchaseUseCases {
 
-	void addFinancialSupport(UUID userId, UUID supportId, ResourceType type);
+	void addSupport(UUID userId, UUID supportId, ResourceType type);
 
 	List<?> getSupportsByUser(UUID userId, ResourceType type);
 
 	User getAllSupportsByUser(UUID userId);
 
-	Boolean isExistingFinancialSupportInUser( UUID userId, UUID financialSupportId, ResourceType type);
+	Boolean isExistingSupportInUser( UUID userId, UUID financialSupportId, ResourceType type);
 
 }

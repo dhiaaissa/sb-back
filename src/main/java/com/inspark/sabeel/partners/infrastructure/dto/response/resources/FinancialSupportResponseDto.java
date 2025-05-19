@@ -18,6 +18,6 @@ public record FinancialSupportResponseDto(
 		ResourceType resourceType,
         PartnerForOpportunityDto partner,
 		Boolean isFavorite,
-		Integer score,
         Instant createdAt,
-        Instant updatedAt) {}
+        Instant updatedAt,
+		Integer score) {}
