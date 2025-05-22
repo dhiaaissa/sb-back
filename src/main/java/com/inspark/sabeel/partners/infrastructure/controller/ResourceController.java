@@ -24,8 +24,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-
-import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -326,77 +324,5 @@ public class ResourceController {
                 .map(resourceMapper::toPsychologicalSupportResponseDto);
         return ResponseEntity.ok(PageMapper.toCustomPage(psychologicalSupports));
     }
-    //  @GetMapping("/grouped/{partnerId}")
-    //  @Operation(
-    //      summary = "Group resources by type for a specific partner",
-    //      description =
-    //          "Group resources by type for a specific partner, returning a list of resources for
-    // each type.")
-    //  public ResponseEntity<Map<String, List<Resource>>> getGroupedByPartnerId(
-    //      @PathVariable UUID partnerId) {
-    //    return ResponseEntity.ok(resourceUseCases.getAllByPartnerId(partnerId));
-    //  }
-
-	@GetMapping("/favorite/financial-support")
-	@Operation(
-			summary = "Retrieve favorite financial support resources",
-			description = "Retrieve a list of favorite financial support resources.")
-	public ResponseEntity<List<FinancialSupportResponseDto>> getFavoriteFinancialSupport() {
-		return ResponseEntity.ok(resourceUseCases.findFavoriteFinancialSupport().stream()
-				.map(resourceMapper::toFinancialSupportResponseDto)
-				.toList());
-	}
-
-	@GetMapping("/favorite/social-support")
-	@Operation(
-			summary = "Retrieve favorite social support resources",
-			description = "Retrieve a list of favorite social support resources.")
-	public ResponseEntity<List<SocialSupportResponseDto>> getFavoriteSocialSupport() {
-		return ResponseEntity.ok(resourceUseCases.findFavoriteSocialSupport().stream()
-				.map(resourceMapper::toSocialSupportDto)
-				.toList());
-	}
-
-	@GetMapping("/favorite/psychological-support")
-	@Operation(
-			summary = "Retrieve favorite psychological support resources",
-			description = "Retrieve a list of favorite psychological support resources.")
-	public ResponseEntity<List<PsychologicalSupportResponseDto>> getFavoritePsychologicalSupport() {
-		return ResponseEntity.ok(resourceUseCases.findFavoritePsychologicalSupport().stream()
-				.map(resourceMapper::toPsychologicalSupportResponseDto)
-				.toList());
-	}
-
-	@PatchMapping("/favorite/financial-support/{id}")
-	@Operation(
-			summary = "Update favorite status of a financial support resource",
-			description = "Update the favorite status of a financial support resource.")
-	public ResponseEntity<FinancialSupportResponseDto> updateFavoriteFinancialSupport(
-			@PathVariable UUID id,
-			@RequestBody Boolean isFavorite) {
-		FinancialSupport financialSupport = resourceUseCases.updateIsFavoriteFinancialSupport(id, isFavorite);
-		return ResponseEntity.ok(resourceMapper.toFinancialSupportResponseDto(financialSupport));
-	}
-
-	@PatchMapping("/favorite/social-support/{id}")
-	@Operation(
-			summary = "Update favorite status of a social support resource",
-			description = "Update the favorite status of a social support resource.")
-	public ResponseEntity<SocialSupportResponseDto> updateFavoriteSocialSupport(
-			@PathVariable UUID id,
-			@RequestBody Boolean isFavorite) {
-		SocialSupport socialSupport = resourceUseCases.updateIsFavoriteSocialSupport(id, isFavorite);
-		return ResponseEntity.ok(resourceMapper.toSocialSupportDto(socialSupport));
-	}
-	@PatchMapping("/favorite/psychological-support/{id}")
-	@Operation(
-			summary = "Update favorite status of a psychological support resource",
-			description = "Update the favorite status of a psychological support resource.")
-	public ResponseEntity<PsychologicalSupportResponseDto> updateFavoritePsychologicalSupport(
-			@PathVariable UUID id,
-			@RequestBody Boolean isFavorite) {
-		PsychologicalSupport psychologicalSupport = resourceUseCases.updateIsFavoritePsychologicalSupport(id, isFavorite);
-		return ResponseEntity.ok(resourceMapper.toPsychologicalSupportResponseDto(psychologicalSupport));
-	}
 
 }

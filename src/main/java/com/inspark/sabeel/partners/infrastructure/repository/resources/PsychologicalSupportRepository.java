@@ -11,35 +11,37 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface PsychologicalSupportRepository
-        extends JpaRepository<PsychologicalSupportEntity, UUID>, JpaSpecificationExecutor<PsychologicalSupportEntity> {
-    List<PsychologicalSupportEntity> findAllByPartnerId(UUID partnerId);
+    extends JpaRepository<PsychologicalSupportEntity, UUID>,
+        JpaSpecificationExecutor<PsychologicalSupportEntity> {
+  List<PsychologicalSupportEntity> findAllByPartnerId(UUID partnerId);
 
-    @Query(
-            value = "SELECT jo FROM PsychologicalSupportEntity jo "
-                    + "JOIN FETCH jo.location loc "
-                    + "WHERE earth_distance("
-                    + "ll_to_earth(:latitude, :longitude), "
-                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :radiusInMeters")
-    Page<PsychologicalSupportEntity> findNearby(
-            @Param("latitude") Double latitude,
-            @Param("longitude") Double longitude,
-            @Param("radiusInMeters") Double radiusInMeters,
-            Pageable pageable);
+  @Query(
+      value =
+          "SELECT jo FROM PsychologicalSupportEntity jo "
+              + "JOIN FETCH jo.location loc "
+              + "WHERE earth_distance("
+              + "ll_to_earth(:latitude, :longitude), "
+              + "ll_to_earth(loc.latitude, loc.longitude)) <= :radiusInMeters")
+  Page<PsychologicalSupportEntity> findNearby(
+      @Param("latitude") Double latitude,
+      @Param("longitude") Double longitude,
+      @Param("radiusInMeters") Double radiusInMeters,
+      Pageable pageable);
 
-    @Query(
-            value = "SELECT jo FROM PsychologicalSupportEntity jo "
-                    + "JOIN FETCH jo.location loc "
-                    + "WHERE earth_distance("
-                    + "ll_to_earth(:latitude, :longitude), "
-                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters")
-    Page<PsychologicalSupportEntity> findNearbyPsychologicalSupport(
-            @Param("latitude") Double latitude,
-            @Param("longitude") Double longitude,
-            @Param("distanceInMeters") Double distanceInMeters,
-            Pageable pageable);
+  @Query(
+      value =
+          "SELECT jo FROM PsychologicalSupportEntity jo "
+              + "JOIN FETCH jo.location loc "
+              + "WHERE earth_distance("
+              + "ll_to_earth(:latitude, :longitude), "
+              + "ll_to_earth(loc.latitude, loc.longitude)) <= :distanceInMeters")
+  Page<PsychologicalSupportEntity> findNearbyPsychologicalSupport(
+      @Param("latitude") Double latitude,
+      @Param("longitude") Double longitude,
+      @Param("distanceInMeters") Double distanceInMeters,
+      Pageable pageable);
 
-    Long countByPartnerId(UUID id);
+  Long countByPartnerId(UUID id);
 
-	@Query("SELECT o FROM PsychologicalSupportEntity o WHERE o.isFavorite = :isFavorite")
-	List<PsychologicalSupportEntity> findFavoritePsychologicalSupport(@Param("isFavorite") boolean isFavorite);
+  List<PsychologicalSupportEntity> findAllByIdIn(List<UUID> ids);
 }

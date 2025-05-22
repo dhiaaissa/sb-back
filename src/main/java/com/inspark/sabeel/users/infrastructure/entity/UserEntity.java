@@ -1,6 +1,7 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.inspark.sabeel.favorite.infrastructure.entity.FavoriteEntity;
 import com.inspark.sabeel.gamification.infra.entities.PointsEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.*;
 import com.inspark.sabeel.shared.entity.Location;
@@ -55,6 +56,9 @@ public class UserEntity extends BaseUserEntity {
   @OneToOne(cascade = CascadeType.ALL)
   @JoinColumn(name = "gamification_points_id", referencedColumnName = "id")
   private PointsEntity gamificationPoints;
+
+  @OneToMany(mappedBy = "users")
+  private Set<FavoriteEntity> favorites;
 
 	@ManyToMany
 	@JoinTable(

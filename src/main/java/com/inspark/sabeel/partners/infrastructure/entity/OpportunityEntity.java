@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.inspark.sabeel.partners.domain.enums.*;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.shared.entity.Location;
-import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import java.util.UUID;
 import lombok.AllArgsConstructor;
@@ -55,13 +54,7 @@ public class OpportunityEntity extends AbstractAuditingEntity {
     //  @JoinColumn(name = "partner_id", nullable = false)
     //  private PartnerEntity partner;
 
-    @Enumerated(STRING)
-    @Column(nullable = false)
-    private AudienceType targetAudience;
-
-	@Column(nullable = false)
-	private Boolean isFavorite;
-
-
-
+  @Enumerated(STRING)
+  @Column(nullable = false)
+  private AudienceType targetAudience;
 }
