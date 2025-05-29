@@ -3,7 +3,6 @@ package com.inspark.sabeel.partners.infrastructure.entity;
 import static jakarta.persistence.EnumType.STRING;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.inspark.sabeel.partners.domain.enums.*;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
 import com.inspark.sabeel.shared.entity.Location;
@@ -21,38 +20,36 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 @Entity
-@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 @Table(name = "opportunities")
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class OpportunityEntity extends AbstractAuditingEntity {
-    @Id
-    @GeneratedValue
-    private UUID id;
-	@JsonBackReference
-    @ManyToOne
-    @JoinColumn(name = "partner_id")
-    private PartnerEntity partner;
+  @Id @GeneratedValue private UUID id;
 
-    @Column(name = "title", nullable = false)
-    private String title;
+  @ManyToOne
+  @JoinColumn(name = "partner_id")
+  @JsonBackReference("partner-opportunities")
+  private PartnerEntity partner;
 
-    @Column(name = "description", nullable = false)
-    private String description;
+  @Column(name = "title", nullable = false)
+  private String title;
 
-    @Column(name = "domain", nullable = false)
-    private String domain;
+  @Column(name = "description", nullable = false)
+  private String description;
 
-    @Embedded
-    private Location location;
+  @Column(name = "domain", nullable = false)
+  private String domain;
 
-    private Integer score;
+  @Embedded private Location location;
 
-    @Enumerated(STRING)
-    @Column(nullable = false)
-    private OpportunityType type;
+  private Integer score;
 
-    //  @ManyToOne
-    //  @JoinColumn(name = "partner_id", nullable = false)
-    //  private PartnerEntity partner;
+  @Enumerated(STRING)
+  @Column(nullable = false)
+  private OpportunityType type;
+
+  //  @ManyToOne
+  //  @JoinColumn(name = "partner_id", nullable = false)
+  //  private PartnerEntity partner;
 
   @Enumerated(STRING)
   @Column(nullable = false)

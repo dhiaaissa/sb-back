@@ -1,5 +1,6 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.inspark.sabeel.partners.domain.enums.PsychologicalSupportTag;
 import com.inspark.sabeel.shared.entity.Location;
 import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
@@ -23,33 +24,32 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "psychological_support")
 public class PsychologicalSupportEntity extends ResourceEntity {
 
-    @Column(name = "resource_city", nullable = false)
-    private String resourceCity;
+  @Column(name = "resource_city", nullable = false)
+  private String resourceCity;
 
-    @Column(name = "target")
-    private String target;
+  @Column(name = "target")
+  private String target;
 
-    @Column(name = "responsible")
-    private String responsible;
+  @Column(name = "responsible")
+  private String responsible;
 
-    @Column(name = "date")
-    private LocalDate date;
+  @Column(name = "date")
+  private LocalDate date;
 
-    @Column(name = "duration")
-    private int duration;
+  @Column(name = "duration")
+  private int duration;
 
-    @Embedded
-    private Location location;
+  @Embedded private Location location;
 
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "psychological_support_tags", joinColumns = @JoinColumn(name = "support_id"))
-    @Column(name = "tag")
-    @Enumerated(EnumType.STRING)
-    private Set<PsychologicalSupportTag> tags = new HashSet<>();
+  @ElementCollection(fetch = FetchType.EAGER)
+  @CollectionTable(
+      name = "psychological_support_tags",
+      joinColumns = @JoinColumn(name = "support_id"))
+  @Column(name = "tag")
+  @Enumerated(EnumType.STRING)
+  private Set<PsychologicalSupportTag> tags = new HashSet<>();
 
-
-	@ManyToMany(mappedBy = "psychologicalSupports")
-	private List<UserEntity> user;
-
-
+  @ManyToMany(mappedBy = "psychologicalSupports")
+  @JsonBackReference
+  private List<UserEntity> user;
 }

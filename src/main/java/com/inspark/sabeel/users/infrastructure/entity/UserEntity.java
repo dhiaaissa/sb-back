@@ -1,6 +1,6 @@
 package com.inspark.sabeel.users.infrastructure.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.inspark.sabeel.favorite.infrastructure.entity.FavoriteEntity;
 import com.inspark.sabeel.gamification.infra.entities.PointsEntity;
 import com.inspark.sabeel.partners.infrastructure.entity.*;
@@ -9,7 +9,6 @@ import com.inspark.sabeel.users.domain.enums.Gender;
 import com.inspark.sabeel.users.domain.enums.MaritalState;
 import jakarta.persistence.*;
 import java.time.LocalDate;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import lombok.AllArgsConstructor;
@@ -65,7 +64,8 @@ public class UserEntity extends BaseUserEntity {
 		name = "user_financial_support",
 		joinColumns = @JoinColumn(name = "user_id"),
 		inverseJoinColumns = @JoinColumn(name = "financial_support_id"))
-	@JsonIgnore
+
+	@JsonManagedReference
 	private List<FinancialSupportEntity> financialSupports;
 
 	@ManyToMany
@@ -73,6 +73,8 @@ public class UserEntity extends BaseUserEntity {
 		name = "user_social_support",
 		joinColumns = @JoinColumn(name = "user_id"),
 		inverseJoinColumns = @JoinColumn(name = "social_support_id"))
+
+	@JsonManagedReference
 	private List<SocialSupportEntity> socialSupports;
 
 	@ManyToMany
@@ -80,6 +82,8 @@ public class UserEntity extends BaseUserEntity {
 		name = "user_psychological_support",
 		joinColumns = @JoinColumn(name = "user_id"),
 		inverseJoinColumns = @JoinColumn(name = "psychological_support_id"))
+
+	@JsonManagedReference
 	private List<PsychologicalSupportEntity> psychologicalSupports;
 
 }

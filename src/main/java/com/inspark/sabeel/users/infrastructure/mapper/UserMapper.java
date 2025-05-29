@@ -6,7 +6,6 @@ import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.purchase.infra.dto.response.UserPurchaseDto;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.shared.DoIgnore;
-import com.inspark.sabeel.survey.infrastructure.dto.response.UserResponseDto;
 import com.inspark.sabeel.users.domain.model.User;
 import com.inspark.sabeel.users.domain.model.UserMetaData;
 import com.inspark.sabeel.users.infrastructure.dto.request.UpdateProfileRequest;
@@ -53,7 +52,6 @@ public abstract class UserMapper {
     public abstract UserEntity updateUserFromProfileUpdateRequest(
             UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
 
-@DoIgnore
 	public UserSupportDto toUserSupportDto(User user) {
 	    return mapToUserSupportDto(user, new CycleAvoidingMappingContext());
 	}

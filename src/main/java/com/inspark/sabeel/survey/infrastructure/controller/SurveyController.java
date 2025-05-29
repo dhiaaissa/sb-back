@@ -215,7 +215,8 @@ public class SurveyController {
       @Parameter(description = "ID of the survey to answer", required = true) @PathVariable
           UUID surveyId) {
     UUID userId = AuthUtils.getCurrentUserId();
-    Points points = userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId);
+    Points points =
+        userAnswerUseCase.saveUserAnswers(requestDto.answers(), surveyId, userId); // type model
     PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(points);
     return ResponseEntity.ok(responseDTO);
   }
