@@ -18,43 +18,49 @@ import org.springframework.data.domain.Pageable;
 @RequiredArgsConstructor
 public class TrainingService implements TrainingUseCases {
 
-    private final Trainings trainings;
-    private final Partners partners;
+  private final Trainings trainings;
+  private final Partners partners;
 
-    @Override
-    public Training create(Training training, UUID partnerId) {
-        Partner partner = this.partners
-                .findById(partnerId)
-                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
-        training.setPartner(partner);
-        training.setType(OpportunityType.TRAINING);
-        return this.trainings.create(training);
-    }
+  @Override
+  public Training create(Training training, UUID partnerId) {
+    Partner partner =
+        this.partners
+            .findById(partnerId)
+            .orElseThrow(
+                () ->
+                    new NotFoundException(
+                        NotFoundException.NotFoundExceptionType.PARTNER_NOT_FOUND));
+    training.setPartner(partner);
+    training.setType(OpportunityType.TRAINING);
+    return this.trainings.create(training);
+  }
 
-    @Override
-    public Training update(Training training) {
-        return this.trainings.update(training);
-    }
+  @Override
+  public Training update(Training training) {
+    return this.trainings.update(training);
+  }
 
-    @Override
-    public Training findById(UUID id) {
-        return this.trainings
-                .findById(id)
-                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
-    }
+  @Override
+  public Training findById(UUID id) {
+    return this.trainings
+        .findById(id)
+        .orElseThrow(
+            () ->
+                new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
+  }
 
-    @Override
-    public List<Training> findAll() {
-        return this.trainings.findAll();
-    }
+  @Override
+  public List<Training> findAll() {
+    return this.trainings.findAll();
+  }
 
-    @Override
-    public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
-        return this.trainings.findAllPaginated(search, pageable, partnerId);
-    }
+  @Override
+  public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+    return this.trainings.findAllPaginated(search, pageable, partnerId);
+  }
 
-    @Override
-    public void deleteById(UUID id) {
-        this.trainings.deleteById(id);
-    }
+  @Override
+  public void deleteById(UUID id) {
+    this.trainings.deleteById(id);
+  }
 }

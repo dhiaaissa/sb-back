@@ -12,21 +12,25 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface SocialSupportRepository
-        extends JpaRepository<SocialSupportEntity, UUID>, JpaSpecificationExecutor<SocialSupportEntity> {
-    List<SocialSupportEntity> findAllByPartnerId(UUID partnerId);
+    extends JpaRepository<SocialSupportEntity, UUID>,
+        JpaSpecificationExecutor<SocialSupportEntity> {
+  List<SocialSupportEntity> findAllByPartnerId(UUID partnerId);
 
-    @Query(
-            value = "SELECT jo FROM SocialSupportEntity jo "
-                    + "JOIN FETCH jo.location loc "
-                    + "WHERE earth_distance("
-                    + "ll_to_earth(:latitude, :longitude), "
-                    + "ll_to_earth(loc.latitude, loc.longitude)) <= :radiusInMeters AND jo.type=:type")
-    Page<SocialSupportEntity> findNearbySocialSupport(
-            @Param("latitude") Double latitude,
-            @Param("longitude") Double longitude,
-            @Param("radiusInMeters") Double radiusInMeters,
-            @Param("type") SocialSupportType type,
-            Pageable pageable);
+  @Query(
+      value =
+          "SELECT jo FROM SocialSupportEntity jo "
+              + "JOIN FETCH jo.location loc "
+              + "WHERE earth_distance("
+              + "ll_to_earth(:latitude, :longitude), "
+              + "ll_to_earth(loc.latitude, loc.longitude)) <= :radiusInMeters AND jo.type=:type")
+  Page<SocialSupportEntity> findNearbySocialSupport(
+      @Param("latitude") Double latitude,
+      @Param("longitude") Double longitude,
+      @Param("radiusInMeters") Double radiusInMeters,
+      @Param("type") SocialSupportType type,
+      Pageable pageable);
 
-    Long countByPartnerId(UUID id);
+  Long countByPartnerId(UUID id);
+
+  List<SocialSupportEntity> findAllByIdIn(List<UUID> ids);
 }

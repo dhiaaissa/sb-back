@@ -17,4 +17,5 @@ public record AddTrainingDto(
         TrainingCost cost,
         LocalDate startDate,
         Integer durationInDays,
-        TrainingRequirement requirement) {}
+        TrainingRequirement requirement,
+		Boolean isFavorite) {}

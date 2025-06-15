@@ -86,12 +86,25 @@ services:
     container_name: grafana-sabeel
     ports:
       - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
     restart: unless-stopped
     volumes:
       - ../monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
       - ../monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
     networks:
       - sabeel-network
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
   loki:
     image: grafana/loki:latest
     container_name: loki-sabeel
@@ -130,3 +143,6 @@ volumes:
     driver: local
   loki-data:
     driver: local
+
+
+

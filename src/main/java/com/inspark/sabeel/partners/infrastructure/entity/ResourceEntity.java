@@ -28,4 +28,9 @@ public class ResourceEntity extends AbstractAuditingEntity {
 
     @ManyToOne
     private PartnerEntity partner;
+
+
+	@Column(name="score")
+	private Integer score;
+
 }

@@ -3,6 +3,7 @@ package com.inspark.sabeel.users.infrastructure.mapper;
 import static org.mapstruct.NullValuePropertyMappingStrategy.IGNORE;
 
 import com.inspark.sabeel.auth.domain.model.AuthUser;
+import com.inspark.sabeel.purchase.infra.dto.response.UserPurchaseDto;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
 import com.inspark.sabeel.shared.DoIgnore;
 import com.inspark.sabeel.users.domain.model.User;
@@ -43,7 +44,19 @@ public abstract class UserMapper {
 
     public abstract UserDto toUserDto(User user);
 
+	public abstract UserDto toUserMetaData(UserMetaData userMetaData);
+
+	public abstract UserPurchaseDto toUserRessourcesDto(User user);
+
     @Mapping(target = "id", ignore = true)
     public abstract UserEntity updateUserFromProfileUpdateRequest(
             UpdateProfileRequest updateProfileRequest, @MappingTarget UserEntity user);
+
+	public UserSupportDto toUserSupportDto(User user) {
+	    return mapToUserSupportDto(user, new CycleAvoidingMappingContext());
+	}
+
+	protected abstract UserSupportDto mapToUserSupportDto(
+	        User user, @Context CycleAvoidingMappingContext cycleAvoidingMappingContext);
+
 }

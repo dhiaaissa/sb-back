@@ -12,33 +12,35 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface Resources {
-    Resource create(Resource resource);
+  Resource create(Resource resource);
 
-    Resource update(Resource resource);
+  Resource update(Resource resource);
 
-    void deleteById(UUID resourceId, ResourceType type);
+  void deleteById(UUID resourceId, ResourceType type);
 
-    void deleteAll();
+  void deleteAll();
 
-    Optional<Resource> getById(UUID id, ResourceType type);
+  Optional<Resource> getById(UUID id, ResourceType type);
 
-    List<Resource> getAllByType(ResourceType type);
+  List<Resource> getAllByType(ResourceType type);
 
-    Map<ResourceType, List<Resource>> getAllByTypeGrouped();
+  Map<ResourceType, List<Resource>> getAllByTypeGrouped();
 
-    Page<SocialSupport> findAllSocialSupportPaginated(String search, Pageable pageable, SocialSupportType type);
+  Page<SocialSupport> findAllSocialSupportPaginated(
+      String search, Pageable pageable, SocialSupportType type);
 
-    Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
+  Page<FinancialSupport> findAllFinancialSupportPaginated(String search, Pageable pageable);
 
-    Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
+  Page<PsychologicalSupport> findAllPsychologicalSupportPaginated(String search, Pageable pageable);
 
-    Map<ResourceType, List<Resource>> getAllByPartnerId(UUID partnerId);
+  Map<ResourceType, List<Resource>> getAllByPartnerId(UUID partnerId);
 
-    Page<PsychologicalSupport> findNearByPsychologicalSupport(
-            Double latitude, Double longitude, Pageable pageable, Double radius);
+  Page<PsychologicalSupport> findNearByPsychologicalSupport(
+      Double latitude, Double longitude, Pageable pageable, Double radius);
 
-    Page<SocialSupport> findNearBySocialSupport(
-            Double latitude, Double longitude, Pageable pageable, Double radius, SocialSupportType type);
+  Page<SocialSupport> findNearBySocialSupport(
+      Double latitude, Double longitude, Pageable pageable, Double radius, SocialSupportType type);
 
-    Page<PsychologicalSupport> findPsychologicalSupportByTags(Set<PsychologicalSupportTag> tags, Pageable pageable);
+  Page<PsychologicalSupport> findPsychologicalSupportByTags(
+      Set<PsychologicalSupportTag> tags, Pageable pageable);
 }

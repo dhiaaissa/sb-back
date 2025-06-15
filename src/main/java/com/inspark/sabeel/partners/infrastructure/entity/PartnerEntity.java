@@ -1,5 +1,7 @@
 package com.inspark.sabeel.partners.infrastructure.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.inspark.sabeel.partners.domain.enums.PartnerCategory;
 import com.inspark.sabeel.partners.domain.enums.PartnerType;
 import com.inspark.sabeel.shared.AbstractAuditingEntity;
@@ -24,18 +26,23 @@ public class PartnerEntity extends AbstractAuditingEntity {
   @Id private UUID id;
 
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  @JsonManagedReference("partner-opportunities")
   private List<JobOfferEntity> jobOffers;
 
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  @JsonManagedReference("partner-opportunities")
   private List<TrainingEntity> trainings;
 
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<FinancialSupportEntity> financialSupports;
 
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<SocialSupportEntity> socialSupports;
 
   @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
+  @JsonIgnore
   private List<PsychologicalSupportEntity> psychologicalSupports;
 
   @Column(name = "name", nullable = false)

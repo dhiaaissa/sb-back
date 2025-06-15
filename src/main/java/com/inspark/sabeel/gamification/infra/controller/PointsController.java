@@ -1,5 +1,6 @@
 package com.inspark.sabeel.gamification.infra.controller;
 
+import com.azure.core.annotation.Patch;
 import com.inspark.sabeel.gamification.domain.model.Points;
 import com.inspark.sabeel.gamification.domain.port.input.PointsUseCase;
 import com.inspark.sabeel.gamification.infra.dto.Response.PointsResponseDTO;
@@ -99,4 +100,34 @@ public class PointsController {
     PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(updatedPoints);
     return ResponseEntity.ok(responseDTO);
   }
+
+  @PatchMapping("calculate-resources-score")
+	  @Operation(summary = "Calculate resources score and update points")
+	  @ApiResponses(
+		  value = {
+			  @ApiResponse(
+				  responseCode = "200",
+				  description = "Resources score calculated successfully",
+				  content =
+				  @Content(
+					  mediaType = "application/json",
+					  schema = @Schema(implementation = PointsResponseDTO.class))),
+			  @ApiResponse(
+				  responseCode = "400",
+				  description = "Bad request",
+				  content = @Content(schema = @Schema(hidden = true))),
+			  @ApiResponse(
+				  responseCode = "500",
+				  description = "Internal server error",
+				  content = @Content(schema = @Schema(hidden = true)))
+		  })
+	  public ResponseEntity<PointsResponseDTO> calculateResourcesScore(
+	  @RequestBody int resourcesScore) {
+	  UUID userId = AuthUtils.getCurrentAuthenticatedUserId();
+	  Points points = pointsUseCase.getUserPoints(userId);
+	  Points updatedPoints = pointsUseCase.calculateResourcesScore(points, resourcesScore);
+	  PointsResponseDTO responseDTO = pointsMapper.toPointsResponseDTO(updatedPoints);
+	  return ResponseEntity.ok(responseDTO);
+  }
+
 }

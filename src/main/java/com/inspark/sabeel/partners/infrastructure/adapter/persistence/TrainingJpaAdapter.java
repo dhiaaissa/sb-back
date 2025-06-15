@@ -21,54 +21,57 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Transactional
 public class TrainingJpaAdapter implements Trainings {
-    private final TrainingRepository trainingRepository;
-    private final TrainingMapper trainingMapper;
+  private final TrainingRepository trainingRepository;
+  private final TrainingMapper trainingMapper;
 
-    @Override
-    public Training create(Training training) {
-        TrainingEntity trainingEntity = trainingMapper.toEntity(training);
-        TrainingEntity savedEntity = trainingRepository.save(trainingEntity);
-        return trainingMapper.toModel(savedEntity);
-    }
+  @Override
+  public Training create(Training training) {
+    TrainingEntity trainingEntity = trainingMapper.toEntity(training);
+    TrainingEntity savedEntity = trainingRepository.save(trainingEntity);
+    return trainingMapper.toModel(savedEntity);
+  }
 
-    @Override
-    public Training update(Training training) {
-        TrainingEntity oldTrainingEntity = trainingRepository
-                .findById(training.getId())
-                .orElseThrow(() -> new NotFoundException(NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
-        TrainingEntity trainingEntity = trainingMapper.toEntity(training);
-        TrainingEntity newTrainingEntity =
-                trainingRepository.save(trainingMapper.partialUpdate(trainingEntity, oldTrainingEntity));
-        return trainingMapper.toModel(newTrainingEntity);
-    }
+  @Override
+  public Training update(Training training) {
+    TrainingEntity oldTrainingEntity =
+        trainingRepository
+            .findById(training.getId())
+            .orElseThrow(
+                () ->
+                    new NotFoundException(
+                        NotFoundException.NotFoundExceptionType.TRAINING_NOT_FOUND));
+    TrainingEntity trainingEntity = trainingMapper.toEntity(training);
+    TrainingEntity newTrainingEntity =
+        trainingRepository.save(trainingMapper.partialUpdate(trainingEntity, oldTrainingEntity));
+    return trainingMapper.toModel(newTrainingEntity);
+  }
 
-    @Override
-    public Optional<Training> findById(UUID id) {
-        return trainingRepository.findById(id).map(trainingMapper::toModel);
-    }
+  @Override
+  public Optional<Training> findById(UUID id) {
+    return trainingRepository.findById(id).map(trainingMapper::toModel);
+  }
 
-    @Override
-    public List<Training> findAll() {
-        return this.trainingRepository.findAll().stream()
-                .map(trainingMapper::toModel)
-                .toList();
-    }
+  @Override
+  public List<Training> findAll() {
+    return this.trainingRepository.findAll().stream().map(trainingMapper::toModel).toList();
+  }
 
-    @Override
-    public Page<Training> findNearbyTrainings(double latitude, double longitude, double distance, Pageable pageable) {
-        return trainingRepository
-                .findNearbyTrainings(latitude, longitude, distance, pageable)
-                .map(trainingMapper::toModel);
-    }
+  @Override
+  public Page<Training> findNearbyTrainings(
+      double latitude, double longitude, double distance, Pageable pageable) {
+    return trainingRepository
+        .findNearbyTrainings(latitude, longitude, distance, pageable)
+        .map(trainingMapper::toModel);
+  }
 
-    @Override
-    public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
-        Specification<TrainingEntity> spec = TrainingSpecification.search(search, partnerId);
-        return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
-    }
+  @Override
+  public Page<Training> findAllPaginated(String search, Pageable pageable, UUID partnerId) {
+    Specification<TrainingEntity> spec = TrainingSpecification.search(search, partnerId);
+    return trainingRepository.findAll(spec, pageable).map(trainingMapper::toModel);
+  }
 
-    @Override
-    public void deleteById(UUID id) {
-        trainingRepository.deleteById(id);
-    }
+  @Override
+  public void deleteById(UUID id) {
+    trainingRepository.deleteById(id);
+  }
 }

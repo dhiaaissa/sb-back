@@ -2,6 +2,7 @@ package com.inspark.sabeel.partners.infrastructure.mapper;
 
 import com.inspark.sabeel.partners.domain.model.Training;
 import com.inspark.sabeel.partners.infrastructure.dto.request.AddTrainingDto;
+import com.inspark.sabeel.partners.infrastructure.dto.request.ModifyTrainingDto;
 import com.inspark.sabeel.partners.infrastructure.dto.response.TrainingDto;
 import com.inspark.sabeel.partners.infrastructure.entity.TrainingEntity;
 import com.inspark.sabeel.shared.CycleAvoidingMappingContext;
@@ -28,6 +29,8 @@ public interface TrainingMapper {
     }
 
     Training toModelFromTrainingDto(AddTrainingDto trainingDto);
+
+	Training toModelFromTrainingDto(ModifyTrainingDto trainingDto);
 
     TrainingDto toDto(Training opportunity);
 

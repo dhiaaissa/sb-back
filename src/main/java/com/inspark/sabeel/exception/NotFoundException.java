@@ -124,10 +124,47 @@ public class NotFoundException extends ApplicationException {
         "error.server.not-found.invalid-category.title",
         "error.server.not-found.invalid-category.msg",
         "Invalid category : {0}"),
+    INVALID_TYPE(
+        "error.server.not-found.invalid-type.title",
+        "error.server.not-found.invalid-type.msg",
+        "Invalid type : {0}"),
+    FAVORITE_ITEM_NOT_FOUND(
+        "error.server.not-found.favorite.title",
+        "error.server.not-found.favorite.msg",
+        "Favorite item not found : {0}"),
     POINTS_NOT_FOUND(
         "error.server.not-found.points.title",
         "error.server.not-found.points.msg",
-        "Points not found : {0}");
+        "Points not found : {0}"),
+	  FINANCIAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.financial-support.title",
+		"error.server.not-found.financial-support.msg",
+		"Financial Support not found : {0}"),
+	  SOCIAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.social-support.title",
+		"error.server.not-found.social-support.msg",
+		"Social Support not found : {0}"),
+	  PSYCHOLOGICAL_SUPPORT_NOT_FOUND(
+		"error.server.not-found.psychological-support.title",
+		"error.server.not-found.psychological-support.msg",
+		"Psychological Support not found : {0}"
+	  ),
+	  INSUFFICIENT_POINTS(
+		"error.server.not-found.insufficient-points.title",
+		"error.server.not-found.insufficient-points.msg",
+		"Insufficient points : {0}"),
+    NOT_AllOWED_TO_DELETE_FAVORITE(
+        "error.server.not-found.not-allowed-to-delete-favorite.title",
+        "error.server.not-found.not-allowed-to-delete-favorite.msg",
+        "Not allowed to delete favorite : {0}"),
+    INVALID_ITEM_ID(
+        "error.server.not-found.invalid-item-id.title",
+        "error.server.not-found.invalid-item-id.msg",
+        "Invalid item id : {0}"),
+    FAVORITE_ITEM_ALREADY_EXISTS(
+        "error.server.not-found.favorite-item-already-exists.title",
+        "error.server.not-found.favorite-item-already-exists.msg",
+        "Favorite item already exists : {0}");
 
     private final String messageKey;
     private final String titleKey;

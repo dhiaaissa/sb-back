@@ -51,7 +51,7 @@ public class CreateDefaultUsers {
   }
 
   private void createDefaultAdmin(Keycloak keycloak, AdminRepository adminRepository) {
-    Locale locale = Locale.ar;
+    Locale locale = Locale.fr;
     String adminPhoneNumber = "54750526";
     String adminEmail = "admin@sabeel.com";
     String adminFirstName = "Admin";
@@ -129,7 +129,7 @@ public class CreateDefaultUsers {
   }
 
   private void createDefaultUser(Keycloak keycloak, UserRepository userRepository) {
-    Locale locale = Locale.ar;
+    Locale locale = Locale.fr;
     String userPhoneNumber = "54750527";
     String userEmail = "user@sabeel.com";
     String userFirstName = "User";
@@ -225,7 +225,7 @@ public class CreateDefaultUsers {
   }
 
   private void createDefaultPartner(Keycloak keycloak, PartnerRepository partnerRepository) {
-    Locale locale = Locale.ar;
+    Locale locale = Locale.fr;
     String contactPhoneNumber = "54750528";
     String contactEmail = "sabeel@contact.tn";
     String contactFirstName = "Sabeel";

@@ -56,4 +56,6 @@ public class JobOfferService implements JobOfferUseCases {
     public void deleteById(UUID id) {
         this.joboffers.deleteById(id);
     }
+
+
 }

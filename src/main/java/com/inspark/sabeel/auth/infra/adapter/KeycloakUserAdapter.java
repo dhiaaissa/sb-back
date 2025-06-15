@@ -35,7 +35,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class KeycloakUserAdapter implements IdentityProvider {
 
-    private static final String DEFAULT_LOCALE = "ar";
+    private static final String DEFAULT_LOCALE = "fr";
     private final Keycloak keycloak;
     private final AuthMapper authMapper;
 
@@ -211,7 +211,7 @@ public class KeycloakUserAdapter implements IdentityProvider {
             boolean sendUpdatePasswordEmail) {
         log.info("Creating user with email: {}", authUser.getEmail());
         try {
-            Locale locale = Locale.ar;
+            Locale locale = Locale.fr;
             UserRepresentation userRepresentation = authMapper.toUserRepresentation(authUser);
             Map<String, List<String>> attributes = new HashMap<>();
             attributes.put("phoneNumber", List.of(authUser.getPhoneNumber()));

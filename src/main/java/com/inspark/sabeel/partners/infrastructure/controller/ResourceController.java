@@ -325,14 +325,4 @@ public class ResourceController {
         return ResponseEntity.ok(PageMapper.toCustomPage(psychologicalSupports));
     }
 
-    //  @GetMapping("/grouped/{partnerId}")
-    //  @Operation(
-    //      summary = "Group resources by type for a specific partner",
-    //      description =
-    //          "Group resources by type for a specific partner, returning a list of resources for
-    // each type.")
-    //  public ResponseEntity<Map<String, List<Resource>>> getGroupedByPartnerId(
-    //      @PathVariable UUID partnerId) {
-    //    return ResponseEntity.ok(resourceUseCases.getAllByPartnerId(partnerId));
-    //  }
 }

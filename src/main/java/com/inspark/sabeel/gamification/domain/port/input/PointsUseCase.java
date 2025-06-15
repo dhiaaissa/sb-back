@@ -17,4 +17,6 @@ public interface PointsUseCase {
   void updateProfileCompletionPoints(UUID userId, int profileScore);
 
   Points initializeNewPoints(User user);
+
+  Points calculateResourcesScore(Points points , int resourcesScore);
 }

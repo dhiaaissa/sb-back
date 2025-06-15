@@ -55,4 +55,6 @@ public interface JobOfferUseCases {
      * @param id the ID of the JobOffer to delete
      */
     void deleteById(UUID id);
+
+
 }

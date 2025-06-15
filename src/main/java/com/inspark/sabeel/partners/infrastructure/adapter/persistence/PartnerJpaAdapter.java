@@ -102,4 +102,6 @@ public class PartnerJpaAdapter implements Partners {
         Specification<PartnerEntity> spec = PartnerSpecification.searchByCity(city);
         return partnerRepository.findAll(spec, pageable).map(partnerMapper::toModel);
     }
+
+
 }

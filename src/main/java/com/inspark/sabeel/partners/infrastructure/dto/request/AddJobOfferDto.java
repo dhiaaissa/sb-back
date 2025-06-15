@@ -15,4 +15,5 @@ public record AddJobOfferDto(
         Integer score,
         Location location,
         JobOfferType jobOfferType,
+		Boolean isFavorite,
         DiplomaType requiredDiploma) {}

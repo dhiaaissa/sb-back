@@ -41,7 +41,15 @@ public interface ResourceMapper {
 
     SocialSupportResponseDto toSocialSupportDto(SocialSupport socialSupport);
 
-    List<SocialSupport> toSocialSupports(List<SocialSupportEntity> socialSupportEntities);
+    default List<SocialSupport> toSocialSupports(List<SocialSupportEntity> socialSupportEntities) {
+        if (socialSupportEntities == null) {
+            return null;
+        }
+        CycleAvoidingMappingContext context = new CycleAvoidingMappingContext();
+        return socialSupportEntities.stream()
+            .map(entity -> mapToSocialSupport(entity, context))
+            .toList();
+    }
 
     List<SocialSupportResponseDto> toSocialSupportDtos(List<SocialSupport> socialSupports);
 
@@ -72,7 +80,15 @@ public interface ResourceMapper {
 
     PsychologicalSupportResponseDto toPsychologicalSupportResponseDto(PsychologicalSupport psychologicalSupport);
 
-    List<PsychologicalSupport> toPsychologicalSupports(List<PsychologicalSupportEntity> psychologicalSupportEntities);
+    default List<PsychologicalSupport> toPsychologicalSupports(List<PsychologicalSupportEntity> psychologicalSupportEntities) {
+        if (psychologicalSupportEntities == null) {
+            return null;
+        }
+        CycleAvoidingMappingContext context = new CycleAvoidingMappingContext();
+        return psychologicalSupportEntities.stream()
+            .map(entity -> mapToPsychologicalSupport(entity, context))
+            .toList();
+    }
 
     List<PsychologicalSupportResponseDto> toPsychologicalSupportDtos(List<PsychologicalSupport> psychologicalSupport);
 
@@ -103,7 +119,15 @@ public interface ResourceMapper {
 
     FinancialSupportResponseDto toFinancialSupportResponseDto(FinancialSupport financialSupport);
 
-    List<FinancialSupport> toFinancialSupports(List<FinancialSupportEntity> financialSupportEntities);
+    default List<FinancialSupport> toFinancialSupports(List<FinancialSupportEntity> financialSupportEntities) {
+        if (financialSupportEntities == null) {
+            return null;
+        }
+        CycleAvoidingMappingContext context = new CycleAvoidingMappingContext();
+        return financialSupportEntities.stream()
+            .map(entity -> mapToFinancialSupport(entity, context))
+            .toList();
+    }
 
     List<FinancialSupportResponseDto> toFinancialSupportDtos(List<FinancialSupport> financialSupports);
 

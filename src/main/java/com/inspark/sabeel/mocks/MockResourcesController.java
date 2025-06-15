@@ -65,6 +65,7 @@ public class MockResourcesController {
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .date(today)
+					.score(random.nextInt(1000))
                     .organizer(faker.naruto().character())
                     .link(faker.internet().url())
                     .partner(partner)
@@ -79,6 +80,7 @@ public class MockResourcesController {
                     .description(faker.lorem().sentence())
                     .name(faker.company().name())
                     .date(today)
+					.score(random.nextInt(1000))
                     .offeredServices(faker.lorem().words(3).toString())
                     .organizer(faker.leagueOfLegends().champion())
                     .link(faker.internet().url())
@@ -101,6 +103,7 @@ public class MockResourcesController {
                     .endDate(today)
                     .name(faker.company().name())
                     .description(faker.lorem().sentence())
+					.score( random.nextInt(1000))
                     .partner(partner)
                     .link(faker.internet().url())
                     .build());
@@ -121,6 +124,7 @@ public class MockResourcesController {
                     .responsible(faker.englandfootball().team())
                     .name(faker.company().name())
                     .date(today)
+					.score( random.nextInt(1000))
                     .duration(faker.number().numberBetween(1, 30))
                     .location(getRandomNabeulLocation())
                     .build());

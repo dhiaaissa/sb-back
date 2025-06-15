@@ -5,6 +5,7 @@ import static jakarta.persistence.EnumType.STRING;
 import com.inspark.sabeel.partners.domain.enums.DiplomaType;
 import com.inspark.sabeel.partners.domain.enums.EmploymentType;
 import com.inspark.sabeel.partners.domain.enums.JobOfferType;
+import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,4 +31,6 @@ public class JobOfferEntity extends OpportunityEntity {
     @Enumerated(STRING)
     @Column(name = "required_diploma", nullable = false)
     private DiplomaType requiredDiploma;
+
+
 }

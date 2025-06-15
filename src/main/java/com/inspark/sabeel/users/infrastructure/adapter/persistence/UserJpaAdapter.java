@@ -4,6 +4,16 @@ import com.inspark.sabeel.auth.domain.enums.Locale;
 import com.inspark.sabeel.auth.domain.model.AuthUser;
 import com.inspark.sabeel.exception.ConflictException;
 import com.inspark.sabeel.exception.NotFoundException;
+import com.inspark.sabeel.partners.domain.model.FinancialSupport;
+import com.inspark.sabeel.partners.domain.model.PsychologicalSupport;
+import com.inspark.sabeel.partners.domain.model.SocialSupport;
+import com.inspark.sabeel.partners.infrastructure.entity.FinancialSupportEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.PsychologicalSupportEntity;
+import com.inspark.sabeel.partners.infrastructure.entity.SocialSupportEntity;
+import com.inspark.sabeel.partners.infrastructure.mapper.ResourceMapper;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.FinancialSupportRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.PsychologicalSupportRepository;
+import com.inspark.sabeel.partners.infrastructure.repository.resources.SocialSupportRepository;
 import com.inspark.sabeel.shared.annotation.PersistenceAdapter;
 import com.inspark.sabeel.users.domain.enums.NotificationPreference;
 import com.inspark.sabeel.users.domain.model.User;
@@ -14,6 +24,8 @@ import com.inspark.sabeel.users.infrastructure.entity.UserEntity;
 import com.inspark.sabeel.users.infrastructure.mapper.UserMapper;
 import com.inspark.sabeel.users.infrastructure.repository.AdminRepository;
 import com.inspark.sabeel.users.infrastructure.repository.UserRepository;
+
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -111,4 +123,5 @@ public class UserJpaAdapter implements Users {
         adminEntity.setLocale(locale);
         adminRepository.save(adminEntity);
     }
+
 }
